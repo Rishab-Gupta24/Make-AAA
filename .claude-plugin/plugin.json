@@ -1,0 +1,10 @@
+{
+  "name": "make-aaa",
+  "description": "Teaches Claude Code to make complete games from scratch, in any genre and engine: plan, prototype, design, story, code, art, sound, testing and release. It starts by itself in game projects and remembers where you stopped.",
+  "version": "1.0.0",
+  "author": { "name": "Rishab-Gupta24" },
+  "homepage": "https://github.com/Rishab-Gupta24/Make-AAA",
+  "repository": "https://github.com/Rishab-Gupta24/Make-AAA",
+  "license": "MIT",
+  "keywords": ["gamedev", "game-design", "unreal", "unity", "godot", "animation", "storytelling", "production"]
+}

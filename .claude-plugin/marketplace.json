@@ -1,0 +1,8 @@
+{
+  "name": "make-aaa",
+  "description": "Make-AAA: complete games from scratch with Claude Code.",
+  "owner": { "name": "Rishab-Gupta24" },
+  "plugins": [
+    { "name": "make-aaa", "source": "./", "description": "Make complete games from scratch with Claude Code, in any genre and engine." }
+  ]
+}
