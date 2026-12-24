@@ -19,6 +19,10 @@ Each cost time in a real project. **Read the headings now, the lines when you ge
 | We saw | It was | Now |
 | :--- | :--- | :--- |
 | "Build done", but old code running | The exit code of a pipe, not of the build | Read the line that says the build succeeded |
+| Every person in a checker pattern | Lists read from the engine by script are copies. The script changed the copy and never wrote it back | Write the list back, save, then **read it again** and compare |
+| Trees made of white cards | The material was made before its pictures were in, so the slots were empty. Nothing complained | After an import, ask every material which picture slots are empty |
+| An hour lost on a wrong suspicion | Guessing at causes: broken links, shaders still compiling | Ask the engine what it really holds: a ten-line script that prints the material, parent and pictures of one bad object |
+| Saving took minutes and then blocked everything | Gigabytes of generated files went into the history | Ignore generated folders on day one. Look at the size of what will be saved before saving |
 | Half the forest missing | Import stopped at its time limit without anyone noticing | Print how many are left. New things first, changed ones after |
 | Floor invisible | Faces pointing down. Modelling programs show both sides, engines one | Automatic check: ground looks up, closed shapes have positive volume |
 | Grey checkered clothes in pictures | Materials still compiling | Wait until the engine says it's finished, then take the picture |
