@@ -99,3 +99,23 @@ start: 3 to 6 different stains, dark red about 90 10 10 of 255
 proof: Direction on the wall fits the blow
 not: The moment is stronger without it. Often it is
 cost: low
+
+## Marks where it hits
+also: bullet holes, impact decal, sparks by material, surface response, scratches
+wrong: wall is untouched after shots; every surface gives the same puff; blade passes through a door without a trace
+do: Ask what was hit: wood splinters, concrete dusts, metal sparks and rings, flesh neither. Mark, dust, sound and pieces belong together
+unreal: `UPhysicalMaterial` with `EPhysicalSurface`, `UGameplayStatics::SpawnDecalAttached`
+start: one mark, 3 to 8 pieces, dust under a second, marks stay for the whole fight
+proof: Hit five materials with closed eyes and again without sound: you know which
+not: Training weapons, bare hands on stone
+cost: low
+
+## Flash that lights
+also: muzzle flash, explosion light, lightning, spark light
+wrong: shot or blast has fire but the walls stay dark; explosion looks like a sticker
+do: For a moment a real light stands there and reaches walls, smoke and faces, then the eye needs a moment
+unreal: `UPointLightComponent` for one to three frames, a Niagara light renderer for many
+start: muzzle 0.03 to 0.05 s, blast 0.1 s bright and 0.5 s falling, warm
+proof: Step frame by frame: in one the shadows jump, in the next it's over
+not: Silenced weapons, far away shots
+cost: low

@@ -1,11 +1,11 @@
 # Light
 
 ## Global illumination
-also: GI, bounce light, indirect light, Lumen, light bouncing
+also: GI, bounce light, indirect light, Lumen, light bouncing, colour bleeding, radiosity
 wrong: light is flat; shadows are black holes; objects look pasted in; a red wall doesn't colour the floor; rooms look dead
 do: Let light bounce from surfaces to others. Live if doors, lamps or time change, otherwise baked beforehand. Keep base colours true, or nothing bounces
 unreal: `r.DynamicGlobalIlluminationMethod=1` and `r.GenerateMeshDistanceFields=1`. Quality: `LumenFinalGatherQuality`, `LumenSceneLightingQuality`. Outdoors `sg.GlobalIlluminationQuality 2` is often enough
-start: quality 1, bounce strength `IndirectLightingIntensity` 1. Raising it means something else is wrong
+start: quality 1, bounce strength `IndirectLightingIntensity` 1. Raising it means something else is wrong, usually surfaces painted too dark. How much comes back: references/noise-texture-light.md
 proof: `ShowFlag.GlobalIllumination 0` and 1: undersides, corners and faces in shade get colour from what is near them
 not: The scene has no strong light at all. Bounce of nothing is nothing
 cost: high
@@ -111,11 +111,11 @@ not: To hide an empty place. It becomes an empty grey place
 cost: medium
 
 ## God rays
-also: light shafts, sun beams, volumetric rays
-wrong: strong light through a window or trees leaves no trace; big moment has no focus
-do: One strong light, something with gaps in front of it, a little haze, dark behind
-unreal: Volumetric fog with a shadow casting light. Cheap for the sun: `bEnableLightShaftBloom`
-start: one per picture
+also: god ray, light shafts, sun beams, volumetric rays, crepuscular rays, light beams
+wrong: strong light through a window or trees leaves no trace; big moment has no focus; rays are blurry, flicker or can't be seen
+do: One strong light, something with gaps in front of it, a little haze, dark behind. You don't see the beam but the difference between lit and shaded air, so without shadows in the haze there is only a glow
+unreal: `bEnableVolumetricFog`, on the light `bCastVolumetricShadow` and `VolumetricScatteringIntensity`, `VolumetricFogScatteringDistribution` near 0 from the side and to 0.9 against the light. Finer: `r.VolumetricFog.GridPixelSize`. Cheap, only with the sun in the picture: `bEnableLightShaftBloom`
+start: one per picture. Light 3 to 10 times its normal share in the haze, haze itself thin. Gaps of 20 cm or more
 proof: The beam points at what matters
 not: In every room. Then it's an effect, not light
 cost: medium
@@ -189,3 +189,53 @@ start: at night 50 to 70% of the picture dark, though not plain black
 proof: Squint: two or three large shapes are left
 not: Players can't find the way. Light the goal, not the room
 cost: free
+
+## Bounce helper
+also: fill light, bounce card, fake bounce, reflector, light bouncing
+wrong: face or corner stays black although a bright wall is near; bounced light is too weak or noisy; indirect light flickers
+do: First give the bounce something: a strong patch of light on a bright floor or wall. Only if that isn't enough, a large weak light without a visible source, in the colour of the surface it pretends to be
+unreal: `URectLightComponent`, large, `SetCastShadows` off or soft, `SpecularScale` 0 so that nobody sees its reflection
+start: 5 to 15% of the main light, colour taken from the wall
+proof: Switch it off: the shape gets lost. On: nobody asks where it comes from
+not: The surfaces are too dark to send light back. Look at True albedo first
+cost: low
+
+## Light leaks
+also: light leaking, light bleeding, bright seams, glowing corners
+wrong: light shines through walls or under floors; closed room is not dark; bright line where wall and ceiling meet
+do: Walls with real thickness, every wall, floor and ceiling a piece of its own, no gaps at the joints, a black block behind
+unreal: Lumen can only see objects with a simple inside. `LumenSkylightLeaking` 0, `LumenSceneDetail` and `LumenMaxTraceDistance` up in caves. Look with `r.Lumen.Visualize`
+start: walls 20 cm, never under 10
+proof: All lamps off, sky on: the closed room is black
+not: The light comes through a door or a window that should let it in
+cost: free
+
+## Negative fill
+also: flags, black card, light blocking, taking light away, shadow side
+wrong: face is flat although the lamps are right; bright room without mood; everything has the same brightness
+do: Take light away on one side: a dark curtain, wall or person beside the face, or one lamp fewer
+unreal: A dark object with `bAffectDynamicIndirectLighting`, off camera. No light with negative strength
+start: shadow side two to three stops under the bright side
+proof: Squint: one bright side, one dark side, an edge between
+not: It's already too dark to read the face
+cost: free
+
+## Caustics
+also: water light, light through glass, dancing light, refraction light
+wrong: walls beside water are dead; pool, glass or bottle in the sun leaves only a dark shadow
+do: Bright moving lines where water throws light, a bright spot in the shadow of glass
+unreal: A moving light function or an animated decal in a light material. Under water: `UMaterialExpressionNoise` twice, multiplied
+start: lines 10 to 40 cm, slow, two layers moving against each other
+proof: Off and on: you know there is water without seeing it
+not: No strong single light reaches the water
+cost: low
+
+## Cloud shadows
+also: moving shadows, sky shadows, landscape light, patches of sun
+wrong: wide land has the same light everywhere; far hills are flat; daylight looks dead
+do: Large soft shadows wander over the land. The place that matters lies in the sun
+unreal: `UVolumetricCloudComponent` with `bCastCloudShadows`, or a light function on the sun
+start: patches of 200 to 800 m, speed of real wind, 20 to 40% darker
+proof: Three pictures over a minute look different
+not: Covered sky, night, inside
+cost: medium

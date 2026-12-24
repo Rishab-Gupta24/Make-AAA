@@ -39,3 +39,33 @@ start: at 60: shadows 3 ms, bounce and reflection 4, everything else 7
 proof: Same camera before and after, nothing else running
 not: Guessing. Without measuring, no change
 cost: free
+
+## Baked light
+also: lightmaps, static lighting, precomputed light, light baking
+wrong: light bounce costs too much; laptop is slow in rooms with many lamps; still place, still expensive light
+do: What never changes is worked out beforehand and only read while playing. Moving people get light from stored points
+unreal: `ULightmassPortalComponent`, GPU Lightmass, stationary and static lights, `r.AllowStaticLighting=1`. Then Lumen off
+start: 20 to 40 texels per metre near the player
+proof: Frame time before and after, with the same picture beside it
+not: Doors, lamps, daytime or walls change
+cost: free
+
+## Instances
+also: instancing, draw calls, batching, merged meshes
+wrong: many small things make it slow; processor waits for drawing; hundreds of same props
+do: Same model, same material: drawn as one group. Few materials for each object
+unreal: `UHierarchicalInstancedStaticMeshComponent`, Nanite does it by itself. Look with `stat RHI`
+start: one to three materials for each object
+proof: Draw calls and frame time before and after in the worst place
+not: The graphics card is the limit, not the processor
+cost: free
+
+## Hidden things
+also: occlusion culling, culling, draw distance, visibility
+wrong: slow although hardly anything is in the picture; slow when looking at a wall
+do: What nobody sees isn't drawn, moved or thought about. Build corners and doors so that views end
+unreal: `stat InitViews`, `CullDistanceVolume` for small things, `r.HZBOcclusion`. Lower animation and AI rates far away
+start: things under 30 cm gone at 30 m, never something that is moving
+proof: Freeze the view with `FreezeRendering` and fly out: only what was in view is there
+not: Light and shadow are the dear part. See Light budget
+cost: free

@@ -155,7 +155,7 @@ def feet_that_slide_are_measured(d):
 def keywords_leads_from_a_complaint_to_the_word(d):
     tool = path('keywords', 'scripts', 'keywords.py'); assert 'all complete' in run(PY, tool, 'check'); sys.path.insert(0, os.path.dirname(tool)); import keywords as k; E = k.load(); n = len(E)
     for f in (path('keywords', 'SKILL.md'), os.path.join(ROOT, 'README.md')): assert f'{n} build words' in read(f), f'{os.path.basename(f)} names another number than {n}'
-    asks = {'skin looks like plastic': 'Subsurface scattering', 'the light is flat and fake': 'Global illumination', 'feet are sliding': 'Foot locking', 'you can see the texture repeating on the ground': 'Macro variation noise', 'hair looks like a helmet': 'Strand hair', 'punch feels light': 'Hit stop', 'it feels choppy': 'Even pace', 'objects float above the ground': 'Contact shadows', 'street looks empty': 'Set dressing', 'he never blinks': 'Gaze', 'corpse twitches': 'Living fall', 'neon sign doesnt light the street': 'Glow that lights', 'metal looks like plastic': 'Metal or not', 'night is too blue, no tension': 'Darkness', 'i hear the enemy through the wall': 'Sound behind walls'}
+    asks = {'skin looks like plastic': 'Subsurface scattering', 'the light is flat and fake': 'Global illumination', 'feet are sliding': 'Foot locking', 'you can see the texture repeating on the ground': 'Macro variation noise', 'hair looks like a helmet': 'Strand hair', 'punch feels light': 'Hit stop', 'it feels choppy': 'Even pace', 'objects float above the ground': 'Contact shadows', 'street looks empty': 'Set dressing', 'he never blinks': 'Gaze', 'corpse twitches': 'Living fall', 'neon sign doesnt light the street': 'Glow that lights', 'god rays cant be seen': 'God rays', 'light leaks through the wall': 'Light leaks', 'dark sky shows steps': 'Colour bands', 'wood grain runs across the plank': 'Grain direction', 'all barrels look the same': 'No two copies', 'cracks look like scribbles': 'Cell noise', 'dirt is evenly spread': 'Shaped noise', 'fingers like sausages': 'Living hands', 'corner stays black although the wall is bright': 'Bounce helper', 'attack slides like on ice': 'Root motion', 'metal looks like plastic': 'Metal or not', 'night is too blue, no tension': 'Darkness', 'i hear the enemy through the wall': 'Sound behind walls'}
     bad = [f'{a}: {[e["name"] for e in k.find(E, a, 3)]}' for a, w in asks.items() if w not in [e['name'] for e in k.find(E, a, 3)]]; assert not bad, '\n'.join(bad)
     known = {e['name'].lower() for e in E}; text = read(path('realism', 'references', 'giveaways.md')); lost = [w for g in re.findall(r'\*\(([^)]+)\)\*', text) for w in re.split(r', (?=[A-Z])', g) if w.lower() not in known]; assert not lost, f'realism names words that are not in the library: {lost}'
     out = run(PY, tool, 'show', 'noise'); assert out.count('## ') >= 4 and 'NOT the answer' in out; run(PY, tool, 'find', 'xyzzy', code=1)
@@ -171,6 +171,87 @@ def the_blind_test_hides_and_counts(d):
     key = json.loads(read(out + '_answers.json')); every = put(os.path.join(d, 'a.txt'), '\n'.join(f'{k} {v["is"]} 90' for k, v in key.items())); assert '12 of 12 right' in run(PY, tool, 'score', out, every)
     half = put(os.path.join(d, 'b.txt'), '\n'.join(f'{k} photo 60' for k in key)); assert 'hardly be told' in run(PY, tool, 'score', out, half); run(PY, tool, 'score', out, put(os.path.join(d, 'c.txt'), 'A made 50\n'), code=1)
     n = run(PY, tool, 'numbers', made[0], '--with', *photo); assert re.search(r'LOOK .*fine structure', n); assert not re.search(r'LOOK .*fine structure', run(PY, tool, 'numbers', photo[2], '--with', *photo)); run(PY, tool, 'crops', made[0], '--out', os.path.join(d, 'near')); assert len(os.listdir(os.path.join(d, 'near'))) == 10; run(PY, tool, 'blind', made[0], code=1)
+
+
+def inside(tool, *a, code=0):
+    """Runs a tool in this process: fifty starts of Python would take minutes."""
+    import contextlib, io; out, was = io.TextIOWrapper(io.BytesIO(), 'utf-8'), sys.argv; sys.argv = [tool.__name__ + '.py', *a]; end = 0
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+        try: end = tool.main()
+        except SystemExit as e: end = e.code if isinstance(e.code, int) else print(e.code) or 1
+    sys.argv = was; out.flush(); text = out.buffer.getvalue().decode('utf-8').replace('\r', ''); assert (end or 0) == code, f'{tool.__name__} {a}: ended with {end}, expected {code}: {text}'; return text
+
+
+def package(cls, needs=(), may=(), facts=(), md5=''):
+    """A tiny Unreal package, built here byte by byte, so that no file of the engine lies in the toolkit. Names are (text, number)."""
+    import struct; I = lambda *v: struct.pack(f'<{len(v)}i', *v); T = lambda s: I(len(s) + 1) + s.encode() + b'\0'
+    split = lambda n: (m[1], int(m[2]) + 1) if (m := re.fullmatch(r'(.+)_(0|[1-9]\d*)', n)) else (n, 0); names = ['None', 'Class', 'Package', '/Script/CoreUObject', cls]; ref = lambda n: (names.index(split(n)[0]) if split(n)[0] in names else names.append(split(n)[0]) or len(names) - 1, split(n)[1])
+    imp = [('/Script/CoreUObject', 'Class', cls)] + [('/Script/CoreUObject', 'Package', n) for n in needs]; imports = b''.join(I(*ref(a), *ref(b), 0, *ref(c)) + bytes(12) for a, b, c in imp); exports = I(-1, 0, 0, 0, *ref(cls)) + bytes(80); soft = b''.join(I(*ref(n)) for n in may); table = b''.join(T(n) + bytes(4) for n in names)
+    def head(at): n, i, e, s = at; return struct.pack('<I', 0x9e2a83c1) + I(-8, 864, 522, 1009, 0, 0, 0) + T('None') + I(0, len(names), n, 0, 0) + T('id') + I(0, 0, 1, e, len(imp), i, s, len(may), s)
+    z = len(head((0, 0, 0, 0))); at = (z, z + len(table), z + len(table) + len(imports), z + len(table) + len(imports) + len(exports)); return head(at) + table + imports + exports + soft + b''.join(T(k) + T(v) for k, v in facts) + (f'"FileMD5" : "{md5}"'.encode() if md5 else b'')
+
+
+@test
+def stock_knows_what_is_there_and_who_uses_it(d):
+    tool = path('assets', 'scripts', 'stock.py'); C = os.path.join(d, 'G', 'Content')
+    def pack(n, *a, **k):
+        p = os.path.join(C, *n.split('/')); os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, 'wb') as f: f.write(package(*a, **k))
+    put(os.path.join(d, 'G', 'G.uproject'), '{}'); pack('Tex/T_Brick_1.uasset', 'Texture2D', facts=[('Dimensions', '8192x8192')]); pack('M_Wall.uasset', 'Material', needs=['/Game/Tex/T_Brick_1', '/Game/Tex/T_Gone']); pack('SM_Wall.uasset', 'StaticMesh', needs=['/Game/M_Wall'], facts=[('Triangles', '900000'), ('NaniteEnabled', 'False')])
+    pack('L_Town.umap', 'World', needs=['/Game/SM_Wall'], may=['/Game/SM_Late']); pack('SM_Late.uasset', 'StaticMesh'); pack('SKM_Rook.uasset', 'SkeletalMesh'); pack('A_Kneel.uasset', 'AnimSequence'); pack('SM_Alone.uasset', 'StaticMesh', facts=[('Triangles', '12')]); put(os.path.join(d, 'G', 'Source', 'Body.cpp'), 'Load(TEXT("/Game/SKM_") + Name);'); put(os.path.join(C, 'Data', 'scene.json'), '{"clip": "Kneel"}')
+    g = os.path.join(d, 'G'); out = run(PY, tool, 'check', '--in', g, code=1); assert 'M_Wall: needs /Game/Tex/T_Gone, not there' in out and 'T_Brick' not in out.split('Heavy')[0] and '900,000 triangles' in out and '8192 x 8192' in out, out
+    alone = out.split('Nothing names it')[1]; assert 'SM_Alone' in alone and not re.search('SM_Late|SKM_Rook|A_Kneel|SM_Wall|T_Brick', alone), alone
+    assert 'L_Town.umap' in run(PY, tool, 'uses', 'SM_Wall', '--in', g) and 'Perhaps' in run(PY, tool, 'uses', 'SKM_Rook', '--in', g) and 'not "safe to delete"' in run(PY, tool, 'uses', 'SM_Alone', '--in', g); assert 'T_Brick_1' in run(PY, tool, 'find', 'bricks', '--in', g); run(PY, tool, 'find', 'zeppelin', '--in', g, code=1)
+    w = os.path.join(d, 'W'); put(os.path.join(w, 'a.gltf'), json.dumps({'images': [{'uri': 'gone.png'}]})); put(os.path.join(w, 'main.js'), 'load("a.gltf")'); out = run(PY, tool, 'check', '--in', w, code=1); assert 'gone.png' in out and 'Nothing names it' not in out
+    run(PY, tool, 'check', '--in', os.path.join(d, 'none'), code=1)
+
+
+@test
+def noise_has_no_seam_and_covers_what_it_should(d):
+    need('numpy', 'PIL'); import numpy as np; from PIL import Image; tool = path('keywords', 'scripts', 'noise.py')
+    for k in ('soft', 'ridge', 'pebble', 'crack', 'streak', 'grain'):
+        o = os.path.join(d, k + '.png'); run(PY, tool, k, o, '--size', '256', '--cells', '3', '--octaves', '3'); z = np.asarray(Image.open(o), float); assert z.std() > 8, f'{k} is empty'
+        for ax in (0, 1): step = np.abs(np.diff(z, axis=ax)).mean(); seam = np.abs(np.take(z, 0, ax) - np.take(z, -1, ax)).mean(); assert seam < step * 2.2 + 2, f'{k}: seam {seam:.1f}, inside {step:.1f}'
+    o = os.path.join(d, 's.png'); run(PY, tool, 'soft', o, '--size', '256', '--octaves', '4', '--cover', '0.25', '--normal', '2'); assert .15 < (np.asarray(Image.open(o)) > 127).mean() < .35 and os.path.exists(os.path.join(d, 's_N.png')); run(PY, tool, 'pack', o, '--size', '256', '--octaves', '4'); assert Image.open(o).mode == 'RGBA'; run(PY, tool, 'soft', o, '--size', '300', code=1)
+
+
+@test
+def every_environment_can_be_kept_under_control(d):
+    tool = path('keywords', 'scripts', 'environment.py'); assert 'all in order' in run(PY, tool, 'check'); names = [l.split()[1] for l in run(PY, tool, 'list').splitlines()]; assert len(names) >= 20, names
+    o = os.path.join(d, 'env', 'DOCK.md'); run(PY, tool, 'sheet', 'street', 'night', 'rain', '--out', o); t = read(o); rows = [l for l in t.splitlines() if l.startswith('| ⬜')]; assert len(rows) > 90; heads = [r.split('|')[3].strip().lower() for r in rows]
+    run(PY, tool, 'sheet', 'street', '--out', o, code=1); run(PY, tool, 'sheet', 'night', '--out', o + 'x', code=1); assert 'red and open' in run(PY, tool, 'state', os.path.join(d, 'env'), code=1); put(o, t.replace('| ⬜ | 🔴', '| ✅ | 🔴')); run(PY, tool, 'state', os.path.join(d, 'env')); run(PY, tool, 'state', os.path.join(d, 'none'), code=1)
+
+
+@test
+def parts_of_different_makers_fit(d):
+    tool = path('workshop', 'scripts', 'kit.py'); sys.path.insert(0, os.path.dirname(tool)); import kit; run(PY, tool, 'plan', os.path.join(d, 'none.json'), code=1)
+    f = os.path.join(d, 'a', 'kit.json'); inside(kit, 'example', f); out = inside(kit, 'plan', f); assert '16 places' in out and 'Hint' not in out, out; b = inside(kit, 'brief', f, 'door'); assert 'ONE part and nothing else: "door"' in b and '0.3 m' in b and 'Fit to the part "shop", lintel' in b and 'Others count on this' in inside(kit, 'brief', f, 'shop')
+    inside(kit, 'grey', f); assert 'Still grey' in inside(kit, 'place', f); g, _ = kit.read_glb(os.path.join(d, 'a', 'whole.glb')); assert sum(n['name'].startswith('window_') for n in g['nodes']) == 8
+    p = {'only': 'x', 'size': [2, 3, .3], 'left': 'w', 'right': 'w', 'bottom': 'w', 'top': None, 'materials': ['TMP_Grey'], 'triangles': 50}; K = {'name': 'k', 'what': 'x', 'look': ['x'], 'metres_per_texture': 2, 'materials': {'TMP_Grey': 'x'}, 'joints': {'w': [-.3, 0], 'v': [-.2, 0]}, 'parts': {'wall': p, 'post': {**p, 'size': [.3, 3, .3]}}, 'faces': [{'at': [0, 0, 0], 'turn': 0, 'rows': [['wall', 'post']]}, {'at': [2.3, 0, -.3], 'turn': 90, 'rows': [['wall']]}]}
+    f = os.path.join(d, 'b', 'kit.json'); put(f, json.dumps(K)); inside(kit, 'plan', f); inside(kit, 'grey', f)
+    for n in ('wall', 'post'): os.replace(os.path.join(d, 'b', n + '.grey.glb'), os.path.join(d, 'b', n + '.glb'))
+    out = inside(kit, 'check', f); assert out.count('fits') == 2, out; inside(kit, 'place', f); g, b = kit.read_glb(os.path.join(d, 'b', 'whole.glb')); V = [q for _, t, _ in kit.triangles(g, b) for q in t]; assert [round(max(q[i] for q in V), 3) for i in (0, 2)] == [2.3, 0] and round(min(q[2] for q in V), 3) == -2.3
+    g, b = kit.read_glb(os.path.join(d, 'b', 'wall.glb')); a = g['bufferViews'][3]; at = a['byteOffset']; import struct; I = struct.unpack_from('<36I', b, at); flip = b[:at] + struct.pack('<36I', *(x for t in range(0, 36, 3) for x in (I[t], I[t + 2], I[t + 1]))); w = os.path.join(d, 'b', 'wall.glb'); kit.write_glb(w, g, flip); assert 'inside out' in inside(kit, 'check', f, 'wall', code=1)
+    def bad(word, part='wall', do='check', **new): L = json.loads(json.dumps(K)); L['parts']['wall'].update(new); put(f, json.dumps(L)); kit.write_glb(w, g, b); out = inside(kit, do, f, part, code=1); assert word in out, (word, out)
+    bad('allowed is', size=[2, 3, .2]); bad('triangles, allowed', triangles=5); bad('ends in "v"', do='plan', right='v')
+    bad('its card doesn\'t say that', do='plan', reads={'post': ['width']}); L = json.loads(json.dumps(K)); L['faces'][1]['at'] = [2.3, 0, 0]; put(f, json.dumps(L)); assert 'stand inside each other' in inside(kit, 'plan', f, code=1); L = json.loads(json.dumps(K)); L['metres_per_texture'] = 1; put(f, json.dumps(L)); assert 'one texture covers 2.00 m' in inside(kit, 'check', f, 'post', code=1)
+
+
+@test
+def the_asset_tree_means_one_thing(d):
+    tool = path('workshop', 'scripts', 'tree.py'); T = ['--tree', os.path.join(d, 'docs', 'TREE.md')]; run(PY, tool, 'find', 'x', *T, code=1); sys.path.insert(0, os.path.dirname(tool)); import tree
+    go = lambda *a, code=0: inside(tree, *a, *T, code=code)
+    go('find', 'x', code=1); go('add', 'House 1', 'SM_House'); assert 'House 1/Room 2' in go('add', 'House 1/Room', '-n', '2'); go('add', 'House 1/Corridor'); go('add', 'House 1/Room 1/Sofa', 'SM_Sofa'); assert go('add', 'House 1/Room 2/Sofa', 'SM_Sofa', '-n', '2').split() == 'House 1/Room 2/Sofa 2.1 House 1/Room 2/Sofa 2.2'.split()
+    go('add', 'Room 1/Lamp', 'SM_Lamp'); assert 'Lamp 1.2' in go('add', 'Corridor 1/Lamp', 'SM_Lamp'), 'a name twice in one house'; go('add', 'Sofa 2.1/Cushion', 'SM_Cushion'); out = go('find', 'sofa_2.1'); assert 'House 1/Room 2/Sofa 2.1' in out and 'in 2 more' in out and 'Cushion 2.1.1' in out
+    go('set', 'sofa 2.1', 'SM_Red', '--note', 'torn'); assert 'stands 2 times' in go('uses', 'SM_Sofa'); assert '2 changed' in go('set', 'sofa 2.2', 'SM_Old', '--all'); go('uses', 'SM_Sofa', code=1); assert 'Sofa 1.2, and 1 inside' in go('move', 'sofa 2.1', 'Room 1') and 'Cushion 1.2.1' in go('show', 'Room 1')
+    go('add', 'House 2/Room', code=1); go('add', 'House 2'); go('add', 'House 2/Room'); assert 'can mean 2' in go('find', 'Room 1', code=1); go('find', 'House 2/Room 1'); go('add', 'House 2/Room 1/Bed', 'SM_Bed'); go('check'); n = os.path.join(d, 'n.txt'); L = go('names').splitlines(); put(n, '\n'.join(L)); go('check', '--seen', n); put(n, '\n'.join(L[:-1] + ['House_2/Ghost\tSM_X'])); out = go('check', '--seen', n, code=1); assert 'Bed 1.1: is in the tree, not in the running game' in out and 'ghost: is in the running game' in out
+    g = os.path.join(d, 'G'); put(os.path.join(g, 'SM_House.obj'), 'v 0 0 0'); put(os.path.join(g, 'SM_Lost.obj'), 'v 0 0 0'); out = go('check', '--game', g, code=1); assert 'SM_Bed: stands 1 times' in out and 'SM_Lost' in out.split('Open')[1] and 'SM_House' not in out.replace('House 1', '')
+    go('add', 'House 4'); go('add', 'House 4/Room', '-n', '3'); go('add', 'House 4/Room 1/Sofa', 'SM_Sofa'); go('add', 'House 4/Room 3/Curtain', 'SM_C'); go('link', 'Curtain 3.1', 'House 4/Room 1/Sofa 1.1', 'colour', code=1); go('card', 'House 4', 'wear: old'); go('card', 'House 4/Room 1/Sofa 1.1', 'colour: red', 'height: 0.8 m'); b = go('link', 'Curtain 3.1', 'House 4/Room 1/Sofa 1.1', 'colour'); assert 'colour: red' in b and 'wear: old' in b and 'height' not in b, b
+    assert 'Curtain 3.1 was made for the old colour' in go('card', 'House 4/Room 1/Sofa 1.1', 'colour: green'); assert 'now it is "green"' in go('check', code=1); go('move', 'House 4/Room 1/Sofa 1.1', 'House 4/Room 2'); assert 'House 4/Room 2/Sofa 2.1, colour: green (was red' in go('brief', 'Curtain 3.1'); go('link', 'Curtain 3.1', 'House 4/Room 2/Sofa 2.1', 'colour'); go('check')
+    go('card', 'House 4', 'a: 1', 'b: 1', 'c: 1', 'd: 1', 'e: 1', code=1); go('card', 'House 4', 'a: ' + 'x' * 99, code=1); assert 'look at it again' in go('drop', 'House 4/Room 2'); go('check')
+    kit = path('workshop', 'scripts', 'kit.py'); k = os.path.join(d, 'k', 'kit.json')
+    for a in ('example', 'grey', 'place'): run(PY, kit, a, k)
+    assert 'Shop 1 to Cornice 4' in go('take', os.path.join(d, 'k', 'placed.json'), 'House 3'); go('drop', 'House 3'); go('find', 'cornice 4', code=1)
 
 
 @test

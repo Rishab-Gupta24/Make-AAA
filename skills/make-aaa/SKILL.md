@@ -23,6 +23,8 @@ Not sure which one? Think with them. If they hear this and still want another lo
 | | Makes | Owns these files |
 | :--- | :--- | :--- |
 | `make-aaa:writer` | Story, people, every line of text | `docs/STORY.md`, text tables |
+| `make-aaa:scout` | Many small clear items on a cheaper model: factors of a place, facts, long checks. Never taste | The sheets in `docs/env`, lists you name |
+| `make-aaa:maker` | Exactly one repeating part and nothing else. Up to four at the same time | The one part its brief names |
 | `make-aaa:designer` | Rules, numbers, levels, enemies, teaching | `docs/DESIGN.md`, `docs/METRICS.md`, level data |
 | `make-aaa:developer` | The game itself, art and sound by script | Code, scenes, scripts, assets |
 | `make-aaa:tester` | Plays it like a stranger, says what to fix | `docs/FIXES.md`, test pictures |
@@ -54,6 +56,12 @@ First ready the project: `make-aaa:make-game`, parts 2 to 4 (at most four questi
 7. **Shared names:** places, people, actions, files, units. Fixed here before anyone starts, so parts fit later.
 
 **Show the person ten lines and ask once: is this your game?** The one question that saves the most work. If they are away or said "just make it", go on and leave it for them.
+
+**Every place under control.** For each place of the game one sheet: `python "${CLAUDE_PLUGIN_ROOT}/skills/keywords/scripts/environment.py" sheet street night rain --out docs/env/DOCK_STREET.md` puts a place and its conditions together into one list of factors: light, air, ground, buildings, plants, things, people, water, distance, sound, movement, camera. Give two or three sheets at a time to `make-aaa:scout`, a cheaper model, who fills in the values for this game. **You read what comes back and decide:** strike what doesn't serve the vision, make values agree across places, at most twelve 🔴 for a place. Then the developer builds red first, the tester sets ✅ in the running game, and `environment.py state docs/env` tells what is open. No place is finished with a red factor open.
+
+**Large things come from the workshop.** A building, a street, a vehicle, a set of moves: cut it into parts that repeat, one `make-aaa:maker` for each part ("you do this one task and nothing else"), all started in one message. You write the shared sheet before, the developer places the parts, you judge the whole. Load `make-aaa:workshop`, it has the tool that makes the parts fit.
+
+**The asset tree is a must.** Every thing in the game has one place and one name in `docs/TREE.md`: House 1, in it Room 2, in it Sofa 2.1. Nobody builds, moves or changes a thing without it. Use these names in every brief and every fix ("Sofa 2.1 stands in the wall"), and when the person names a thing, find it first. What must agree far apart (a colour, a height, a scar) goes on a card and is read from there, so a change reports itself everywhere: `python "${CLAUDE_PLUGIN_ROOT}/skills/workshop/scripts/tree.py" find "sofa 2.1"`. A piece isn't done while `tree.py check` shows something red.
 
 ## 3. The first meeting
 

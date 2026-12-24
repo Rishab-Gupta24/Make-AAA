@@ -119,3 +119,23 @@ start: turning 0.2 to 0.5 degrees, 0.3 to 1 times a second
 proof: Beside a real handheld clip with the sound off
 not: Strong shaking as excitement. People feel sick
 cost: free
+
+## Colour bands
+also: banding, dithering, blue noise, stripes in the sky, gradient steps
+wrong: dark sky, fog or walls show steps and rings; glow has visible edges
+do: Add a trace of noise before the picture is rounded to steps, and never save such pictures small
+unreal: `r.BackbufferQuantizationDitheringOverride`. Gradient textures without compression, `TC_HDR` for skies
+start: noise half a step strong
+proof: Dark fog on the real screen: no rings
+not: The video or screenshot is compressed, and the game itself is clean
+cost: free
+
+## Honest sharpness
+also: sharpening, oversharpened, halo, crispy picture, soft picture
+wrong: white lines around dark edges; picture looks like a phone filter; everything looks a bit soft
+do: Repair the cause first: resolution, upscaling, texture size. Then sharpen by a trace or not at all
+unreal: `r.Tonemapper.Sharpen`, `r.ScreenPercentage`
+start: 0 to 0.5
+proof: Dark branch before the sky at 200%: no white border
+not: Softness is blur from movement or focus and meant so
+cost: free

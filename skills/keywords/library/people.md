@@ -159,3 +159,23 @@ start: height 7 to 7.5 heads, hand as long as chin to hairline, fingertips at th
 proof: Black outline beside the outline of a real person
 not: Clothes make the shape. Check without them
 cost: free
+
+## Living hands
+also: hands, fingers, knuckles, nails, tendons
+wrong: fingers like sausages; hands are stiff or flat; fist looks like a mitten
+do: Nails, folds over joints, tendons that show when the hand spreads, redder knuckles. Each finger curls differently, little finger most
+unreal: MetaHuman hands or a scan. Curl by finger in the animation, `UPoseAsset` for grips
+start: resting: index finger straightest, little finger most bent
+proof: Close picture of the grip: no gap, no cutting through, skin pressed flat
+not: Hands are never nearer than 5 m
+cost: medium
+
+## Inside the mouth
+also: teeth, tongue, gums, mouth shading, saliva
+wrong: teeth glow white; open mouth is a black hole; speaking looks like a puppet
+do: Teeth yellowish and wet, darker towards the back, tongue that moves with the sounds, lips that stick a moment before they open
+unreal: Darken by depth in the mouth material, own occlusion mesh, `MSM_Subsurface` for gums and tongue
+start: teeth colour 0.5 to 0.6, never white
+proof: Say "la, th, oh" in a close shot with lamp from above
+not: The mouth is always closed or far away
+cost: medium

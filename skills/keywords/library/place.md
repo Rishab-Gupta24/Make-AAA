@@ -129,3 +129,113 @@ start: captured sky, turned so that its sun fits the light
 proof: Shadows, sun and brightest cloud agree
 not: Hardly any sky in the picture
 cost: low
+
+## Snow cover
+also: snow, winter, frost, snowdrift, powder
+wrong: snow is white paint; trees and roofs have no snow; winter looks flat and grey
+do: Thickness on tops, drifts against walls, holes under trees, dirt on roads. It is slightly blue in shade, glitters near and is never pure white
+unreal: Slope mask for thin snow, `r.Nanite.Tessellation` or modelled drifts for deep. Skin like depth: `MSM_Subsurface`
+start: colour 0.8 to 0.9, shade towards blue, glitter only within 5 m
+proof: Low sun from the side: the surface has waves and steps have depth
+not: Slush in a town. That is water, grey and brown
+cost: medium
+
+## Tracks
+also: footprints, tyre tracks, trails, deformation, pressed ground
+wrong: nobody leaves traces in mud or snow; ground stays new after a fight
+do: Feet, wheels and bodies press the ground down, water fills it, wind closes it. Old tracks lie there before the player comes
+unreal: `UNiagaraComponent` or a render target that lowers the ground, decals for hard floors. See the skill surfaces
+start: print 2 to 4 cm deep, edge raised, stays at least until the player is back
+proof: Walk in a circle and look back
+not: Dry stone and asphalt. There only wet shoes leave marks
+cost: medium
+
+## Rooms behind windows
+also: interior mapping, fake interiors, window parallax
+wrong: windows are flat black or grey glass; every lit window shows the same yellow; buildings look like cardboard
+do: A picture of a room with depth behind the glass, calculated in the material. Curtains and blinds in front of it, one light state for each window
+unreal: Material on the pane: `UMaterialExpressionCameraVectorWS` and a room cube map, `UMaterialExpressionPerInstanceRandom` picks room and lamp
+start: 6 to 12 rooms, 15 to 40% lit in the evening, room 3 to 5 m deep
+proof: Walk past a front: ceiling and back wall move behind the frame, no two neighbours alike
+not: Windows the player can look into from a metre: build a shallow real room
+cost: low
+
+## Daily clock
+also: routines, schedule, time of day life
+wrong: the same people stand there day and night; shops never close; the street feels frozen
+do: One clock of the game drives lamps, shop shutters, number of people, traffic, sounds
+unreal: One subsystem holds the hour, everything else asks it. Crowds: `UMassEntitySubsystem`, paths: `UZoneGraphSubsystem`
+start: four states are enough: morning, day, evening, night
+proof: Same corner at four hours: four different pictures and sounds
+not: The whole game plays within one hour
+cost: low
+
+## Traffic that behaves
+also: cars drive on rails, vehicle ai, queueing
+wrong: cars slide along lines; nobody brakes; traffic drives through people
+do: Each car keeps a gap in seconds, brakes for what is ahead, slows in bends, body pitches when braking
+unreal: `UZoneGraphSubsystem` lanes, near cars with `UChaosWheeledVehicleMovementComponent`, far ones simple
+start: 2 s gap, brakes at 2 to 3 m/s2, 8 to 15 real cars near the camera
+proof: Step into the road: the first stops, the second stops behind it
+not: Parked cars and far lights would do
+cost: medium
+
+## Things that react
+also: physics props, clutter that moves, interactive props
+wrong: bottles stand like glued; walking into a chair does nothing; bullets leave the table untouched
+do: What a body or a shot can reach gets weight, moves, falls and sounds. It goes to sleep when still
+unreal: `SetSimulatePhysics`, `SetMassOverrideInKg`, sound by `UPhysicalMaterial`
+start: everything under 15 kg within reach, real weights, at most 40 awake
+proof: Run through the room: chairs shift, glasses fall, each with its own sound
+not: Things a level needs in their place, for example cover
+cost: low
+
+## Plants that give way
+also: bending grass, foliage interaction, walking through ferns
+wrong: legs go through ferns; grass stands straight around boots
+do: Position of each body goes to the plants, they bend away from it and come back slowly
+unreal: `UMaterialParameterCollection` for one body, a small `UTextureRenderTarget2D` for many, the bend goes into World Position Offset of the material
+start: radius 0.5 to 0.8 m, back in 0.3 to 2 s, stems first
+proof: Walk through: a gap opens and closes behind you, no leaf inside the leg
+not: Thick branches: they need to block or break
+cost: low
+
+## Shore foam
+also: hard water edge, water line, foam at rocks
+wrong: water cuts land in a straight hard line; rocks stand in water like glued in
+do: Where water gets shallow: clearer, foam, small moving edge. Above it a dark wet band that dries
+unreal: Depth of the scene behind the surface: `UMaterialExpressionDepthFade`, `UMaterialExpressionSceneDepth`, wet band on the land by height
+start: soft over 10 to 40 cm of depth, wet band 0.3 to 2 m
+proof: Follow the shore: no straight line for 5 m, foam comes and goes
+not: A canal or a basin with walls: only a stain line
+cost: low
+
+## Layered waves
+also: ocean waves, tiling water, repeating waves
+wrong: sea looks like a sliding picture; all waves the same; water like jelly
+do: Three sizes at different speeds and directions: swell moves the surface, chop and ripples only the normals. Lower in shallow water
+unreal: `UGerstnerWaterWaves` for the swell, two normal maps that move apart
+start: swell 20 to 80 m long, chop 1 to 5 m, ripples 5 to 20 cm, directions 15 to 40 degrees apart
+proof: From a cliff: no pattern repeats, long waves pass through short ones
+not: A pond without wind: ripples alone
+cost: medium
+
+## Floating right
+also: buoyancy, boat physics, boat stands still on waves
+wrong: boat is stiff in the water; boat hovers or sinks through waves
+do: Ask the wave height at several points of the hull and push up there. Damping against rocking for ever
+unreal: `UBuoyancyComponent` with at least four points, or read the height yourself
+start: 4 to 8 points, small boat rocks once in 2 to 3 s, large ship in 8 to 15 s
+proof: Step on one side: it leans, comes back twice and rests
+not: Boats in the far view: a slow curve is enough
+cost: low
+
+## Drift against things
+also: snow drift, sand drift, piled by wind
+wrong: snow lies equally thick everywhere; objects stand on sand like placed there
+do: Behind and in front of everything that stands in the wind a slope of sand, snow or leaves, long on the lee side
+unreal: Few mounds as meshes that take the ground material, `UMaterialExpressionRuntimeVirtualTextureSample` for the blend
+start: lee side 3 to 7 times as long as the thing is high, all in one direction
+proof: From above all drifts point the same way
+not: Places without wind, a cellar or thick wood
+cost: low

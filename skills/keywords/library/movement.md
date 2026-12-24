@@ -119,3 +119,23 @@ start: gust every 5 to 12 seconds, trunk 1 to 3 cm, leaf 5 to 10 cm
 proof: Ten seconds from a fixed camera: you see the gust come
 not: Indoors, except draught at an open door
 cost: low
+
+## Root motion
+also: animation drives movement, capsule drives animation, sliding attacks
+wrong: attack slides forward like on ice; character moves before the foot pushes; stop has no step
+do: For single actions such as attacks, dodges, vaults and falls the clip decides the path. For walking the game decides and the clip follows
+unreal: `bEnableRootMotion` in the clip, `UAnimMontage`. Aim it at a target: `UMotionWarpingComponent`
+start: turn it towards the target by at most 30 degrees, stretch the way by at most 20%
+proof: Mark one foot on the ground in the side view: it stays while it carries
+not: The game needs instant control. Then short clips and foot locking
+cost: free
+
+## Out of step
+also: crowd offset, desynchronise, animation variation, same time loop
+wrong: guards breathe together; crowd moves like one; every enemy walks in step
+do: Each starts at another moment, at slightly another speed, with another small habit
+unreal: Start position by chance: `UAnimInstance` or `UAnimSequenceBase` play position, rate by person
+start: start anywhere, speed plus and minus 6%, three or more idle clips
+proof: Eight people in a row, ten seconds: no wave, no twin
+not: Soldiers on parade
+cost: free

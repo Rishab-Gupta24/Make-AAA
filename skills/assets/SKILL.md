@@ -9,6 +9,19 @@ description: Gets models, textures, sounds, fonts and pictures into a game the r
 
 Grey blocks, plain bodies, simple tones. They have the **right size and timing,** and `TMP` in the name, so a search finds them all before release. Never let a placeholder's look decide the design.
 
+## Two rules before you touch anything
+
+**1. Look before you make.** The game, or an older one of yours, may have it already. Ask with two or three different words before deciding that nothing fits, and look at the candidates in one picture:
+
+```
+python "${CLAUDE_SKILL_DIR}/scripts/stock.py" find "wooden barrel" --in <game> <older game>
+python "${CLAUDE_SKILL_DIR}/scripts/stock.py" sheet "barrel" --in <game> --out captures/stock.jpg
+```
+
+**2. Ask who uses it before you change it.** `stock.py uses SM_Barrel --in <game>` names every asset, level and line of code. The names of parts and materials that others ask for must survive. Change the source it was made from, not the exported file, or the next export undoes it. Look at it in the game afterwards.
+
+It reads Unreal files without Unreal, in seconds, and knows triangles, texture sizes and lengths. Two limits: a name put together while the game runs shows only as "perhaps", and one typed by a person or built in Blueprint not at all. So **"nothing names it" never means "safe to delete".** Report it, ask, and run the game without it first.
+
 ## Where assets come from
 
 | Way | Good for | Think of |
@@ -59,6 +72,8 @@ One line in `CREDITS.md` **before** the file enters the project.
 ## One look from many sources
 
 Things from ten places look like ten places. Pull them together: the same range of colour and roughness, the same amount of detail per metre, the same kind of dirt, the same edges. If one can't be pulled in, leave it out, however good it is.
+
+`stock.py check --in <game>` finds what is broken, too heavy, there twice, or named by nothing. Run it after each import and before a release.
 
 Then `python "${CLAUDE_SKILL_DIR}/scripts/credits.py" <project>`: which files has nobody written down, and which placeholders are left?
 

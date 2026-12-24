@@ -43,12 +43,14 @@ You can also call the lead skill yourself: `/make-aaa:make-game`.
 | `writer` | Story, people, every line |
 | `designer` | Rules, numbers, levels, enemies |
 | `developer` | The running game |
+| `maker` | Makes exactly one part and nothing else, up to four at the same time |
+| `scout` | Works through long lists on a cheaper model: factors of a place, facts, checks |
 | `tester` | Plays from start to end, tries to break it, measures, ranks what to fix |
 
 - **At the same time, one step apart:** while the tester plays piece 1, the developer builds piece 2 and the writer is at piece 3. Each file has one owner.
-- **Careful with tokens:** a small game is made by one Claude with the tester at the end. Never more than three helpers at once, short briefs, short reports, and scripts that read logs and pictures. More helpers cost more, not less, so they are used only where they pay.
+- **Careful with tokens:** a small game is made by one Claude with the tester at the end. Never more than three studio roles at once, or four makers with one part each, short briefs, short reports, and scripts that read logs and pictures. More helpers cost more, not less, so they are used only where they pay.
 - **In rounds:** eleven marks, each with a proof, and the lowest is worked on next. That is how a working game becomes a good one.
-- The roles ask for the model `opus`. Change `model:` in [agents](agents) if you want another.
+- The roles ask for the model `opus`, scout and maker for `sonnet`. Change `model:` in [agents](agents) if you want another.
 
 What this is based on, with sources: [what works](skills/make-aaa/references/what-works.md).
 
@@ -88,7 +90,7 @@ You choose how to work. **Together:** Claude stops at every gate. **Build it for
 | `game-code` | Structure, enemies, level flow, saving, tests |
 | `game-ui` | Screen, menus, settings, teaching, accessibility |
 | `action-feel` | Attacks, shots and jumps that feel heavy and quick, the camera in a fight. With a **playable room** to feel the difference |
-| `keywords` | **118 build words, found by what looks wrong:** "skin looks like plastic" leads to subsurface scattering, with how to build it, start values, proof and cost |
+| `keywords` | **160 build words, found by what looks wrong:** "skin looks like plastic" leads to subsurface scattering, with how to build it, start values, proof and cost |
 | `realism` | **Real or a game?** Blind comparison with real photos, 11 zones to check, and a memory of what you called fake |
 | `enemies` | Who may attack, distance, flanking, warnings, groups, bosses |
 | `effects` | Fire, smoke, embers, hits, weather |
@@ -100,6 +102,7 @@ You choose how to work. **Together:** Claude stops at every gate. **Build it for
 | `integration` | Joining all parts without chaos: contract, order, checks |
 | `cinematics` | Shot lists, timing, lenses, skipping safely |
 | `game-audio` | Sound, music, voices |
+| `workshop` | **One helper, one part:** a building from four parts made at the same time that fit. And the asset tree: House 1, Room 2, Sofa 2.1, where the curtain of room 5 knows the colour of that sofa |
 | `assets` | Making, finding and importing, licences. With 15 free materials and a sky |
 | `performance` | Budgets and a speed test you can repeat |
 | `playtest` | Bots, pictures, measurements, tests with people, nine weak spots every first version has |
@@ -128,6 +131,12 @@ Python 3 is needed. Those with a star also need `pip install -r requirements.txt
 | `realism/scripts/eye.py` * | Mixes your pictures with photos for a blind test, cuts out details, counts the result |
 | `performance/scripts/pace.py` | Does it feel smooth in a real session? |
 | `assets/scripts/library.py` | The free materials, each with source, licence and checksum |
+| `assets/scripts/stock.py` * | What the game already has, what uses it, what is broken, heavy or there twice. Reads Unreal files without Unreal |
+| `workshop/scripts/kit.py` | One sheet for a kit of parts: plan, grey blocks, briefs, checks, the finished whole |
+| `workshop/scripts/tree.py` | The asset tree: add, find, change one or all, compare with the running game |
+| `workshop/scripts/shot.py` | Three views of a model in one picture (needs Blender) |
+| `keywords/scripts/environment.py` | One control sheet for each place: every factor, its value, its state |
+| `keywords/scripts/noise.py` * | Seamless noise for stains, cracks, streaks and grain |
 | `assets/scripts/credits.py` | Finds files without a source, and placeholders left behind |
 | `animation-from-footage/scripts/fast_moments.py` * | Finds the fast moments in a video |
 | `animation-from-footage/scripts/strip.py` * | Puts every frame of a move on one sheet |
@@ -151,4 +160,4 @@ The character creator stands on the [MakeHuman](https://static.makehumancommunit
 
 ## Licence
 
-MIT. See [LICENSE](LICENSE). The games you make are yours.
+MIT. See [LICENSE](LICENSE). One file, [uasset.py](skills/assets/scripts/uasset.py), is adapted from [Lexicon](https://github.com/MakersWorkbench/lexicon) by TheMakersWorkbench and stays under the [Apache License 2.0](skills/assets/scripts/licences/Lexicon-Apache-2.0.txt). The games you make are yours.

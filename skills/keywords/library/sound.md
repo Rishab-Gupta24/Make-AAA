@@ -99,3 +99,23 @@ start: three takes per line, choose by ear
 proof: Only the voice, no picture: age, mood and distance are right
 not: Bad text. Read it aloud first
 cost: low
+
+## Music that follows
+also: adaptive music, layers, stems, vertical mixing, stinger
+wrong: music plays on although the fight is over; music starts like a switch; same loop for an hour
+do: Same piece in layers: bed, pulse, full. Change on the beat, and let the end ring out. Often no music
+unreal: `UMetaSoundSource`, or the Quartz clock: `UQuartzSubsystem`
+start: in within one bar, out within two to four, silence after a fight at least 20 s
+proof: Eyes closed: you know when danger comes and when it's gone, and you never hear a cut
+not: Music from a radio in the place. It doesn't know about the fight
+cost: low
+
+## Echo of the place
+also: outdoor echo, slap back, gunshot outdoors sounds dry
+wrong: shots outside sound like in a cupboard; canyon sounds like a field; no tail after a loud noise
+do: One dulled copy after the time sound needs to the wall and back, several in a street, none on open land. Loud things get their own recorded tail
+unreal: `USubmixEffectReverbPreset` for each kind of place, tail as an own layer picked by place
+start: 0.6 s for each 100 m to the wall, 12 to 20 dB quieter, high tones gone
+proof: Clap at a wall 50 m away: it comes back after a third of a second
+not: Quiet sounds: nobody hears their echo
+cost: free

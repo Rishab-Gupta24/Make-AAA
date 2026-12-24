@@ -34,7 +34,7 @@ cost: low
 also: stochastic tiling, hex tiling, cell bombing, voronoi tiling, random rotation, noise
 wrong: repeat still visible after noise; the same stone or leaf again and again; grass or gravel in rows
 do: Cut the surface into random cells and shift or turn the texture in each. Turn the bumps the same way, or the light on them is wrong
-unreal: Engine function TextureBombing, or three reads weighted by a hexagon grid
+unreal: Engine functions Texture_Bombing or TextureVariation, or three reads weighted by a hexagon grid
 start: Only for irregular things: earth, gravel, bark, plaster
 proof: From above over 30 m no row can be found
 not: Bricks, planks, tiles, cloth. Their pattern is meant to be regular. Swap single pieces instead
@@ -83,7 +83,7 @@ cost: low
 ## Height blend
 also: material blend, vertex paint, terrain blend, transition
 wrong: grass ends in a hard line; road meets earth like cut paper; soft airbrushed border between two materials
-do: Let the deeper material fill the gaps of the higher one: sand between stones, moss in joints. The height texture decides who wins
+do: Let the deeper material fill the gaps of the higher one: sand between stones, moss in joints. The height texture decides who wins: weight = clamp((height + paint - 0.5) / edge + 0.5)
 unreal: Engine function HeightLerp with `UMaterialExpressionVertexColor`. For objects standing on land `URuntimeVirtualTexture`
 start: transition 5 to 20 cm wide and never straight
 proof: A picture from 1 m shows single stones with sand between them
@@ -219,3 +219,133 @@ start: 1,500 to 3,000 MB on a card with 8 GB, measured with everything else runn
 proof: First frame after each cut is sharp
 not: Still blurry after ten seconds. Then the texture is too small
 cost: medium
+
+## Shaped noise
+also: noise, noise contrast, levels, remap, threshold, noise mask, noise manipulation, smoothstep
+wrong: noise looks like grey fog over everything; dirt is evenly spread; stains have no edge; noise is there but does nothing
+do: Raw noise is all middle grey. Cut it: everything below one value is clean, above another is dirty, a short soft edge between. Then multiply by a cause, such as low down, in corners, below windows
+unreal: `UMaterialExpressionNoise` with `OutputMin` and `OutputMax`, or a baked texture, then the node SmoothStep. Recipe: references/noise-texture-light.md
+start: clean below 0.55, dirty above 0.7, so about a quarter is covered
+proof: Show the mask alone in black and white: clear islands of different sizes, with calm areas between
+not: The surface is evenly dirty in life too, such as dusty earth
+cost: low
+
+## Cell noise
+also: noise, worley, voronoi, cellular noise, cracked, pebbles, scales
+wrong: cracks look like scribbles; dried mud, leather or pebbles look like clouds; soft noise where there should be pieces
+do: Noise from random points: distance to the nearest gives pebbles and dents, the difference between nearest and second gives cracks. Bend it with soft noise, or the cracks are straight as glass
+unreal: `NOISEFUNCTION_VoronoiALU` in `UMaterialExpressionNoise` is dear. Bake it with scripts/noise.py
+start: cracks 1 to 3% of the cell size wide, two sizes, only in a third of the surface
+proof: Beside a photo of dried mud: pieces of different sizes, no straight lines, cracks end somewhere
+not: Wood grain, cloth and smears. They run in one direction
+cost: low
+
+## Material layers
+also: layered material, texture layers, smart material, ageing, substance layers, texturing
+wrong: texture looks like one flat picture; material has no history; everything was made yesterday
+do: Build it in the order in which it happened: raw material, how it was made, paint, wear on edges, dirt in hollows, water from above, one single event such as a stain. Each layer changes colour, shine and bumps together
+unreal: One base material with masks in one packed texture. `UMaterialExpressionMaterialAttributeLayers`, or simple blends
+start: raw 100%, wear 5 to 10%, dirt 20 to 30%, single events 1 to 3 per object
+proof: Hide one layer at a time: each tells something, and no layer covers all of another
+not: Seen only from far. Colour and shine are enough there
+cost: medium
+
+## World aligned texture
+also: triplanar, box projection, world space uv, stretched texture, texturing
+wrong: texture is stretched on slopes or cliffs; bricks change size from wall to wall; seam between two pieces
+do: Lay the texture on from three sides by position in the world, not by the model. All pieces share one scale and join without a seam
+unreal: Engine functions WorldAlignedTexture and WorldAlignedNormal
+start: same number of metres per repeat as the texture was photographed, blend zone sharp
+proof: Put two pieces side by side and scale one: the pattern runs through
+not: Things that move or turn: the texture would swim through them
+cost: medium
+
+## Trim sheet
+also: trims, trim texture, edge texture, moulding, border texture, texturing
+wrong: window frames, kerbs and pipes are blurry; edges have no detail; every small part needs its own texture
+do: One texture with stripes: edges, mouldings, seams, rivets, worn borders. Every long narrow part takes its stripe
+unreal: Second texture layout or a second material slot. One sheet for the whole street
+start: 10 to 14 stripes, no single striking mark, because it would repeat
+proof: Ten different props share one sheet and nobody notices
+not: Large flat walls and organic things
+cost: low
+
+## Weighted normals
+also: face weighted normals, smooth shading fault, shading gradient, hard surface shading
+wrong: flat sides look swollen or shaded like a pillow; strange dark gradients on boxes and walls
+do: Round the edge a little and let the large flat faces decide the direction of the light at every corner
+unreal: In Blender the modifier Weighted Normal, export with normals. Import with `FBXNIM_ImportNormals`
+start: bevel 0.5 to 2 cm, one or two steps
+proof: Plain grey material, lamp from the side: flat is flat, and only the edge catches a line of light
+not: The object is truly round
+cost: free
+
+## Grain direction
+also: wood grain, fibre direction, uv direction, texture orientation, texturing
+wrong: wood grain runs across the plank; bricks stand upright; cloth threads run wrong; all planks show the same knots
+do: Turn the layout so that grain runs along the length, threads follow the cut of the cloth and rows of bricks lie level. Shift every plank to another place in the texture
+unreal: Turn the layout in Blender, or by object: `UMaterialExpressionPerInstanceRandom` shifts it
+start: every plank shifted at random, every third one mirrored
+proof: You can say how the piece was sawn or sewn
+not: Cast things: concrete, metal, plastic
+cost: free
+
+## Brushed metal
+also: anisotropy, anisotropic highlight, brushed steel, satin, hair like shine
+wrong: steel looks like grey plastic; pans, lifts and records have a round highlight; satin looks like cotton
+do: Fine scratches in one direction pull the highlight into a line across them
+unreal: Material inputs Anisotropy and Tangent, `r.AnisotropicMaterials=1`
+start: 0.5 to 0.8, roughness 0.25 to 0.4
+proof: Walk round it: the highlight is a band that turns with you
+not: Cast, painted or rusty metal
+cost: low
+
+## Slope mask
+also: moss on top, dust on top, snow on top, up facing mask, world normal mask
+wrong: dust, moss or snow lies on walls and undersides; tops are as clean as the sides
+do: Take the direction of the surface: what lies down falls on tops, what drips runs down sides, undersides stay dry and dark. Break the border with noise
+unreal: Engine function SlopeMask, or `UMaterialExpressionPixelNormalWS`, then shaped noise
+start: starts at 50 degrees, full at 20 degrees from level
+proof: Turn the object: the dust stays on top
+not: Things that are used or wiped every day
+cost: low
+
+## No two copies
+also: instance variation, random tint, per object variation, clones, colour variation
+wrong: all barrels, trees or cars look the same; you see copies in a row
+do: Each copy gets another turn, size, colour and dirt by chance, decided by its place so that it stays the same tomorrow
+unreal: `UMaterialExpressionPerInstanceRandom`, `UHierarchicalInstancedStaticMeshComponent`
+start: turn free where life allows, size plus and minus 8%, brightness plus and minus 10%, colour plus and minus 3%
+proof: Ten in one picture, and nobody finds a pair in five seconds
+not: Things from one machine in one box. There one or two stand crooked
+cost: free
+
+## Baked detail
+also: normal bake, high to low, curvature bake, baked normals, texturing
+wrong: model has no small shape; edges, screws and folds are painted; low polygon model looks cheap
+do: Model it finely once, then write its small shapes, hollows and edges into textures for the simple model
+unreal: Not needed for static things with Nanite: use the fine model. For people, clothes and moving things yes
+start: 2K for a person's clothes, a cage of 1 to 2 cm
+proof: Light from the side moves over the folds, and no lines show at seams
+not: The outline is wrong. Bumps never change an outline
+cost: free
+
+## Worn paths
+also: wear map, foot traffic, walking lines
+wrong: floor is equally dirty everywhere; new carpet in an old house; grass grows on the path
+do: Paint where people really walk: door to table, round the bar, before the sink. There smoother or bare, beside it dirt
+unreal: Vertex paint or one mask for the room, `UMaterialExpressionVertexColor`
+start: path 40 to 70 cm wide, 30% paler or barer, strongest at doors and steps
+proof: Picture from above without furniture: you can read who walks where
+not: New buildings
+cost: free
+
+## Marks from running water
+also: run off streaks, leaks, stains below windows, drips
+wrong: walls are clean below sills; rust sits in the middle of a plate; walls look new
+do: Dark or pale streaks begin at a cause: sill end, pipe, screw, gutter joint. Wide on top, thin below
+unreal: `UDecalComponent` or a mask from above, one picture with 4 to 6 streaks
+start: 20 cm to 2 m long, below about half of all sills, darker and smoother than the wall
+proof: Every streak has something above it
+not: Dry rooms and deserts
+cost: low
