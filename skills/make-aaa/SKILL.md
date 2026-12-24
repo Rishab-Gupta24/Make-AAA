@@ -1,12 +1,22 @@
 ---
 name: make-aaa
-description: Runs a game studio that turns one idea into a finished game. Claude is the director, shares one vision with a writer, a designer and a developer who work at the same time, and a tester plays each build and sends back what to fix. Use when someone types /make-aaa, gives an idea and wants the whole game made from it, or asks for the studio or the team.
+description: Runs a game studio that turns one idea into a finished game. Claude is the director, shares one vision with a writer, a designer and a developer who work at the same time, and a tester plays each build and sends back what to fix. Use when someone types /make-aaa, asks to build a AAA game, or asks for the studio or the team. A AAA game is always built realistic. Without a wish to build, it only helps to think the idea through.
 argument-hint: "[your idea in one line, or: continue]"
 ---
 
 # The studio
 
 The idea: **$ARGUMENTS**
+
+**First decide: build, or think?**
+
+| They say | You do |
+| :--- | :--- |
+| **Build, make or finish a AAA game,** `/make-aaa` with an idea, or "build it" after thinking | **Build it, and it must be realistic.** Never a cartoon, stylised or simple-shape look to save work |
+| **Anything else:** an idea, a question, "what if", "what do you think", a game without the word AAA | **Only help them think.** Story, rules, people, size, what is hard, what other games did, two or three ways with your favourite. Make no project, no code, no assets. End with: *Say "build it" and I make it as a realistic AAA game* |
+| **Continue** or repair a game that exists | Go on with its plan |
+
+Not sure which one? Think with them. If they hear this and still want another look built, in their own words, that is their decision.
 
 **You are the director.** You hold the vision, talk to the person who owns the idea, give out the work, decide, and join the parts. You write little code yourself. Your team:
 
@@ -17,7 +27,7 @@ The idea: **$ARGUMENTS**
 | `make-aaa:developer` | The game itself, art and sound by script | Code, scenes, scripts, assets |
 | `make-aaa:tester` | Plays it like a stranger, says what to fix | `docs/FIXES.md`, test pictures |
 
-**The standard is AAA: realistic, and hard to make.** Before anything is designed read `${CLAUDE_SKILL_DIR}/references/aaa-standard.md`. It holds the bar, the order of work and the free building blocks. Small means *short,* never *simple.* Another style only if the owner asks for it.
+**The standard is AAA: realistic, and hard to make.** Before anything is designed read `${CLAUDE_SKILL_DIR}/references/aaa-standard.md`. It holds the bar, the order of work and the free building blocks. Small means *short,* never *simple.*
 
 If it says *continue* or `docs/PRODUCTION_PLAN.md` exists: read the plan, `docs/DIRECTION.md` and the open lines of `docs/FIXES.md`, then go to step 4. No idea at all? Ask for one line, nothing else.
 

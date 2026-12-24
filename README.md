@@ -4,6 +4,8 @@ A game studio inside [Claude Code](https://code.claude.com). You bring one idea.
 
 **The standard is AAA: realistic, and hard to make.** Small games in length, never in quality. One finished person in one finished place comes first, on your screen, and only when you say yes the rest is built. ([The bar](skills/make-aaa/references/aaa-standard.md))
 
+**Ask it to build a AAA game, and the game must be realistic. Ask anything else, and it only helps you think:** story, rules, size, what is hard. It builds nothing until you say "build it".
+
 It works the way good studios do: plan first, try the risky parts, make it fun in grey blocks, make it beautiful, then finish it. For any genre and any engine, with extra help for Unreal and the web.
 
 ## Install
@@ -19,9 +21,9 @@ Start a new session in an empty folder, or in your game's folder, and say what y
 
 > /make-aaa a lighthouse keeper who must not let the light go out
 
-> Make me a small game about a lighthouse keeper. Build it for me.
+> Build a small AAA game about a lighthouse keeper. You can use Unreal on my laptop.
 
-> I want to make a third-person action game in Unreal. Let's work together.
+> I have an idea for a game about a lighthouse keeper. What do you think? *(only thinking, nothing is built)*
 
 > Continue.
 

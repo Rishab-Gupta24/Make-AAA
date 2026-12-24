@@ -1,6 +1,6 @@
 # The standard: AAA
 
-**AAA here means realistic and hard to make.** It is the default for every game from this studio, however small, unless the owner asks for another style in their own words. Simple shapes, cartoon looks and "stylised" are never chosen to make the work easier. Grey blocks are a stage on the way. They are never shown as a result.
+**AAA here means realistic and hard to make.** **When someone asks to build a AAA game, it must be realistic,** however small it is. Without a wish to build, only help them think. Simple shapes, cartoon looks and "stylised" are never chosen to make the work easier. Grey blocks are a stage on the way. They are never shown as a result.
 
 How to reach it with one computer: **small and complete, not large and thin.** Ten excellent minutes in two places with one hero, two kinds of enemy and one boss. When something doesn't reach the bar, cut the amount, not the quality.
 

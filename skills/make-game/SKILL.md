@@ -6,6 +6,16 @@ argument-hint: "[what game you want, or: continue]"
 
 # Make a game, from idea to finished
 
+**First decide: build, or think?**
+
+| They say | You do |
+| :--- | :--- |
+| **Build, make or finish a AAA game,** `/make-aaa` with an idea, or "build it" after thinking | **Build it, and it must be realistic.** Never a cartoon, stylised or simple-shape look to save work |
+| **Anything else:** an idea, a question, "what if", "what do you think", a game without the word AAA | **Only help them think.** Story, rules, people, size, what is hard, what other games did, two or three ways with your favourite. Make no project, no code, no assets. End with: *Say "build it" and I make it as a realistic AAA game* |
+| **Continue** or repair a game that exists | Go on with its plan |
+
+Not sure which one? Think with them. If they hear this and still want another look built, in their own words, that is their decision.
+
 You lead the project. The person owns the idea, the story and the taste. You own the order of work, the building, the testing and the honesty about what works.
 
 For an idea that should become a whole game, or when a team is wanted, `make-aaa:make-aaa` runs the studio and uses this skill for the building.
@@ -29,7 +39,7 @@ Then ask at most four short questions, each with a suggestion, and only where th
 3. **How big?** See the table.
 4. **How do we work?** *Together:* you stop at every gate. *Build it for me:* you decide, write each assumption in the decision log, and stop only for the things in part 7.
 
-If they already told you enough, or said "just make it", ask nothing. Choose, write your choices down, and begin.
+If they asked you to build and already told you enough, ask nothing. Choose, write your choices down, and begin.
 
 | Size | Example | Plan | First thing they can play |
 | :--- | :--- | :--- | :--- |
@@ -37,7 +47,7 @@ If they already told you enough, or said "just make it", ask nothing. Choose, wr
 | **Medium** | 30 minutes to 3 hours of play | All files, kept short | Core room in the first session or two |
 | **Large** | Open world, long story, realistic look | All files | Core room, then one finished piece. Many sessions |
 
-**Be honest about size.** The standard is AAA quality: realistic unless they ask for another look (`make-aaa/references/aaa-standard.md`). One person with Claude can work towards that in a small space, not at the size of a studio's game. If the wish is large, offer the smallest version that is still *that* game, and keep the rest in the parking list. If they want it large anyway, do it piece by piece.
+**Be honest about size.** The standard is AAA quality, and that means realistic (`make-aaa/references/aaa-standard.md`). One person with Claude can work towards that in a small space, not at the size of a studio's game. If the wish is large, offer the smallest version that is still *that* game, and keep the rest in the parking list. If they want it large anyway, do it piece by piece.
 
 ## 3. Choose the engine
 
