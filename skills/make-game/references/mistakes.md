@@ -19,6 +19,7 @@ Each cost time in a real project. **Read the headings now, the lines when you ge
 | We saw | It was | Now |
 | :--- | :--- | :--- |
 | "Build done", but old code running | The exit code of a pipe, not of the build | Read the line that says the build succeeded |
+| Wrinkles that were only dark lines | The relief picture was never drawn: the browser rejected its format without a word, and the colour hid it | Look once in clay, without colour, before tuning any detail. If a value can be doubled and nothing changes, it isn't connected |
 | Every person in a checker pattern | Lists read from the engine by script are copies. The script changed the copy and never wrote it back | Write the list back, save, then **read it again** and compare |
 | Trees made of white cards | The material was made before its pictures were in, so the slots were empty. Nothing complained | After an import, ask every material which picture slots are empty |
 | An hour lost on a wrong suspicion | Guessing at causes: broken links, shaders still compiling | Ask the engine what it really holds: a ten-line script that prints the material, parent and pictures of one bad object |
