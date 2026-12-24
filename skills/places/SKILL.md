@@ -51,4 +51,4 @@ Push it until you notice it, then take 30 to 40% back. Change between moods over
 - **Fresh eyes:** switch the finish off and on, look away for a while, look again.
 - **From the player's camera,** moving, in the worst weather, at target speed.
 
-Land, forests and streaming: `worlds`. Footprints, water and mud: `surfaces`.
+Something in the picture still looks wrong and you don't know why: `realism` finds the fault, `keywords` the repair. Land, forests and streaming: `worlds`. Footprints, water and mud: `surfaces`.

@@ -47,7 +47,7 @@ You can also call the lead skill yourself: `/make-aaa:make-game`.
 
 - **At the same time, one step apart:** while the tester plays piece 1, the developer builds piece 2 and the writer is at piece 3. Each file has one owner.
 - **Careful with tokens:** a small game is made by one Claude with the tester at the end. Never more than three helpers at once, short briefs, short reports, and scripts that read logs and pictures. More helpers cost more, not less, so they are used only where they pay.
-- **In rounds:** ten marks, each with a proof, and the lowest is worked on next. That is how a working game becomes a good one.
+- **In rounds:** eleven marks, each with a proof, and the lowest is worked on next. That is how a working game becomes a good one.
 - The roles ask for the model `opus`. Change `model:` in [agents](agents) if you want another.
 
 What this is based on, with sources: [what works](skills/make-aaa/references/what-works.md).
@@ -88,6 +88,8 @@ You choose how to work. **Together:** Claude stops at every gate. **Build it for
 | `game-code` | Structure, enemies, level flow, saving, tests |
 | `game-ui` | Screen, menus, settings, teaching, accessibility |
 | `action-feel` | Attacks, shots and jumps that feel heavy and quick, the camera in a fight. With a **playable room** to feel the difference |
+| `keywords` | **118 build words, found by what looks wrong:** "skin looks like plastic" leads to subsurface scattering, with how to build it, start values, proof and cost |
+| `realism` | **Real or a game?** Blind comparison with real photos, 11 zones to check, and a memory of what you called fake |
 | `enemies` | Who may attack, distance, flanking, warnings, groups, bosses |
 | `effects` | Fire, smoke, embers, hits, weather |
 | `animation-from-footage` | Studying real movement frame by frame, weight, armour |
@@ -122,6 +124,8 @@ Python 3 is needed. Those with a star also need `pip install -r requirements.txt
 | `make-game/scripts/new_project.py` | Puts the plan files and a first running game into your project. Never overwrites |
 | `playtest/scripts/capture.py` * | **Photographs the real game from fixed cameras,** compares with the pictures you approved, reports the frame time |
 | `playtest/scripts/fight_report.py` | Reads the log of a fight: weight, warning, spacing, camera, retry |
+| `keywords/scripts/keywords.py` | From a plain complaint to the word that fixes it. Also checks your Unreal version for the settings |
+| `realism/scripts/eye.py` * | Mixes your pictures with photos for a blind test, cuts out details, counts the result |
 | `performance/scripts/pace.py` | Does it feel smooth in a real session? |
 | `assets/scripts/library.py` | The free materials, each with source, licence and checksum |
 | `assets/scripts/credits.py` | Finds files without a source, and placeholders left behind |

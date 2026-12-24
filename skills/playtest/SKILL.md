@@ -40,6 +40,8 @@ Take one every 0.05 to 0.1 s in the moment that matters, from the side, the fron
 
 **The same places, every day:** `${CLAUDE_SKILL_DIR}/scripts/capture.py` starts the real game, photographs it from fixed cameras, compares with the pictures the person approved, and reports the frame time. The settings are explained at the top of the file.
 
+**Does it look real?** Not by feeling: `make-aaa:realism` mixes your pictures with real photos and tells you which faults gave them away.
+
 ## Doubt your measurements
 
 If a number is terrible but the picture is fine, check the measurement first. If a number is perfect, check that the test really ran. A test with no events must **fail,** not pass.

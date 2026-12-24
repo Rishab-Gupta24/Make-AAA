@@ -6,7 +6,7 @@ p = argparse.ArgumentParser(); p.add_argument('folder'); p.add_argument('--name'
 p.add_argument('--engine', default='other', choices=['unreal', 'unity', 'godot', 'web', 'other']); p.add_argument('--size', default='full', choices=['small', 'full']); p.add_argument('--no-starter', action='store_true', help='only the plan files'); a = p.parse_args()
 
 SOURCE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'templates')
-FULL = ['PRODUCTION_PLAN.md', 'PRD.md', 'DESIGN.md', 'STORY.md', 'METRICS.md', 'ARCHITECTURE.md', 'ART_BIBLE.md', 'GAME_STUDY.md', 'CREDITS.md', 'DIRECTION.md', 'FIXES.md', 'SCORE.md']
+FULL = ['PRODUCTION_PLAN.md', 'PRD.md', 'DESIGN.md', 'STORY.md', 'METRICS.md', 'ARCHITECTURE.md', 'ART_BIBLE.md', 'GAME_STUDY.md', 'CREDITS.md', 'DIRECTION.md', 'FIXES.md', 'SCORE.md', 'KEYWORDS.md', 'EYE.md']
 IGNORE = {
     'unreal': 'Binaries/\nBuild/\nDerivedDataCache/\nIntermediate/\nSaved/\n.vs/\n*.sln\n*.slnx\n',
     'unity': '[Ll]ibrary/\n[Tt]emp/\n[Oo]bj/\n[Bb]uild/\n[Bb]uilds/\n[Ll]ogs/\n[Uu]serSettings/\n*.csproj\n*.sln\n',

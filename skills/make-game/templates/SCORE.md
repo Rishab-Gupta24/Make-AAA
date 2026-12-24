@@ -9,6 +9,7 @@
 | Answers to what you do | | | |
 | Readable | | | |
 | Look | | | |
+| Real or a game? | | | |
 | People and movement | | | |
 | Sound | | | |
 | Story | | | |

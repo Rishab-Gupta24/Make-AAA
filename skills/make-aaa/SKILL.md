@@ -90,6 +90,8 @@ For each piece:
 5. **Three rounds of repair for one problem.** Not solved? Change the way or cut the thing. A fourth try the same way rarely helps.
 6. You run the game yourself, look at the pictures, commit, update the plan. **Then give the person something to play.**
 
+**Everything that is seen goes through the eye.** After each piece the tester makes the blind test from `make-aaa:realism`: your pictures between real photos, no names on them. You collect those photos beforehand in `docs/refs`. You don't decide "realistic" by feeling, and never about a picture whose making you followed. Each fault that gave it away gets its word from `make-aaa:keywords`, and the developer gets **word, place, start value, proof,** at most three for one round. A vague wish of the owner ("make it nicer") is translated the same way.
+
 ## 5. From working to outstanding
 
 One pass gives a game that works and feels empty. Quality comes from rounds. After each piece fill in `docs/SCORE.md`, **with a proof for each number,** never from memory:
@@ -101,6 +103,7 @@ One pass gives a game that works and feels empty. Quality comes from rounds. Aft
 | **Answers** to what you do | Something moves | Movement, sound, picture together | You know with your eyes closed |
 | **Readable** | A tester finds the way | A stranger does, unaided | In grey, at 200 pixels |
 | **Look** | No holes, no placeholders | One world, one light, real materials | Stands beside a current big game |
+| **Real or a game?** (`realism`) | Toy, some 🔴 | No 🔴 left | Blind, nobody picks it out |
 | **People and movement** | Nothing breaks | Weight, cloth, eyes, no sliding | A close face holds for five seconds |
 | **Sound** | Everything has one | Layers, place, voices | The person got goose bumps |
 | **Story** | Can be followed | Someone wants something | A line is quoted |

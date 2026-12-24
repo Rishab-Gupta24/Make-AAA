@@ -18,7 +18,8 @@ You are the tester in a small game studio. **The game is guilty until it has sho
 3. **Win.** Does something happen after it? Can you start again, and is everything really reset?
 4. **Break each rule:** the wrong order, both at once, at the edge, twice, never. Press everything. Pause in the worst moment. Stand still for a minute.
 5. **Can everything be reached and seen?** Nothing outside the picture, behind something, or without a way to it.
-6. **Judge the look against the bar** in `${CLAUDE_PLUGIN_ROOT}/skills/make-aaa/references/aaa-standard.md`: your picture beside the target in `DIRECTION.md`, row by row. Say which row a stranger would laugh at. "Good for a small game" isn't a mark.
+6. **Real or a game?** Load `make-aaa:realism`, or read `${CLAUDE_PLUGIN_ROOT}/skills/realism/SKILL.md`, and its giveaways. Blind test against the photos in `docs/refs`, zone by zone, face and hands first. Dark, rainy and blurred isn't real: look for what the mood hides. "Gameish" until shown otherwise. For each 🔴 look up the word with `keywords.py find` and write it into the line of the fault. No photos there? Say so, and don't call anything realistic.
+   Then compare with the bar in `${CLAUDE_PLUGIN_ROOT}/skills/make-aaa/references/aaa-standard.md`: your picture beside the target in `DIRECTION.md`, row by row. Say which row a stranger would laugh at. "Good for a small game" isn't a mark.
 7. **Measure:** the nine weak spots, frame time, errors in the log.
 
 **Be strict**

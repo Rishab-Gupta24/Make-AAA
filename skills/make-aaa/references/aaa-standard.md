@@ -6,7 +6,7 @@ How to reach it with one computer: **small and complete, not large and thin.** T
 
 ## The bar
 
-Put a picture from a current big game and a real photograph beside each of yours, same kind of place, same light. The tester does that, not the one who built it.
+Put a picture from a current big game and a real photograph beside each of yours, same kind of place, same light. The tester does that, not the one who built it, and **blind:** `make-aaa:realism`. For each row that fails, `make-aaa:keywords` has the words that repair it.
 
 | | At the bar when | Usually fails because |
 | :--- | :--- | :--- |

@@ -62,7 +62,7 @@ def a_new_project_gets_its_files_and_nothing_is_overwritten(d):
             g = os.path.join(d, engine + size); put(os.path.join(g, 'CLAUDE.md'), 'mine'); out = run(PY, tool, g, '--name', 'Test Game', '--engine', engine, '--size', size); assert 'Left as they were: CLAUDE.md' in out and read(os.path.join(g, 'CLAUDE.md')) == 'mine'
             left = [f for b, _, fs in os.walk(g) for f in fs if '{{' in read(os.path.join(b, f)).replace('{{GAME', '{{G') and re.search(r'\{\{(GAME|G|DATE)', read(os.path.join(b, f)))]; assert not left, f'unfilled names in {left}'
             if engine == 'web': assert os.path.exists(os.path.join(g, 'core.js'))
-            if size == 'full': assert all(os.path.exists(os.path.join(g, 'docs', x + '.md')) for x in ('DIRECTION', 'FIXES', 'SCORE'))
+            if size == 'full': assert all(os.path.exists(os.path.join(g, 'docs', x + '.md')) for x in ('DIRECTION', 'FIXES', 'SCORE', 'KEYWORDS', 'EYE'))
     g = os.path.join(d, 'has'); put(os.path.join(g, 'index.html'), 'old'); assert 'no starter' in run(PY, tool, g, '--name', 'x', '--engine', 'web') and not os.path.exists(os.path.join(g, 'core.js'))
 
 
@@ -149,6 +149,28 @@ def feet_that_slide_are_measured(d):
             L.append(','.join(f'{v:.4f}' for v in row))
         return put(os.path.join(d, f'{slip}.csv'), '\n'.join(L))
     worst = lambda slip: int(re.search(r'worst (\d+)%', run(PY, tool, walk(slip))).group(1)); assert worst(0) <= 5 and worst(.4) >= 30
+
+
+@test
+def keywords_leads_from_a_complaint_to_the_word(d):
+    tool = path('keywords', 'scripts', 'keywords.py'); assert 'all complete' in run(PY, tool, 'check'); sys.path.insert(0, os.path.dirname(tool)); import keywords as k; E = k.load(); n = len(E)
+    for f in (path('keywords', 'SKILL.md'), os.path.join(ROOT, 'README.md')): assert f'{n} build words' in read(f), f'{os.path.basename(f)} names another number than {n}'
+    asks = {'skin looks like plastic': 'Subsurface scattering', 'the light is flat and fake': 'Global illumination', 'feet are sliding': 'Foot locking', 'you can see the texture repeating on the ground': 'Macro variation noise', 'hair looks like a helmet': 'Strand hair', 'punch feels light': 'Hit stop', 'it feels choppy': 'Even pace', 'objects float above the ground': 'Contact shadows', 'street looks empty': 'Set dressing', 'he never blinks': 'Gaze', 'corpse twitches': 'Living fall', 'neon sign doesnt light the street': 'Glow that lights', 'metal looks like plastic': 'Metal or not', 'night is too blue, no tension': 'Darkness', 'i hear the enemy through the wall': 'Sound behind walls'}
+    bad = [f'{a}: {[e["name"] for e in k.find(E, a, 3)]}' for a, w in asks.items() if w not in [e['name'] for e in k.find(E, a, 3)]]; assert not bad, '\n'.join(bad)
+    known = {e['name'].lower() for e in E}; text = read(path('realism', 'references', 'giveaways.md')); lost = [w for g in re.findall(r'\*\(([^)]+)\)\*', text) for w in re.split(r', (?=[A-Z])', g) if w.lower() not in known]; assert not lost, f'realism names words that are not in the library: {lost}'
+    out = run(PY, tool, 'show', 'noise'); assert out.count('## ') >= 4 and 'NOT the answer' in out; run(PY, tool, 'find', 'xyzzy', code=1)
+
+
+@test
+def the_blind_test_hides_and_counts(d):
+    need('numpy', 'PIL'); from PIL import Image; import numpy as np; tool = path('realism', 'scripts', 'eye.py'); r = np.random.default_rng(1); made, photo = [], []
+    for i in range(6):
+        for kind, L in (('made', made), ('photo', photo)):
+            a = np.full((360, 640, 3), 60 + i * 20, np.uint8) if kind == 'made' else r.normal(90 + i * 10, 25, (360, 640, 3)).clip(0, 255).astype(np.uint8); L.append(os.path.join(d, f'{kind}{i}.png')); Image.fromarray(a).save(L[-1])
+    out = os.path.join(d, 'blind'); run(PY, tool, 'blind', *made, '--with', *photo, '--out', out, '--seed', 3); names = sorted(os.listdir(out)); assert names == [chr(65 + i) + '.jpg' for i in range(12)] + ['sheet.jpg'], names
+    key = json.loads(read(out + '_answers.json')); every = put(os.path.join(d, 'a.txt'), '\n'.join(f'{k} {v["is"]} 90' for k, v in key.items())); assert '12 of 12 right' in run(PY, tool, 'score', out, every)
+    half = put(os.path.join(d, 'b.txt'), '\n'.join(f'{k} photo 60' for k in key)); assert 'hardly be told' in run(PY, tool, 'score', out, half); run(PY, tool, 'score', out, put(os.path.join(d, 'c.txt'), 'A made 50\n'), code=1)
+    n = run(PY, tool, 'numbers', made[0], '--with', *photo); assert re.search(r'LOOK .*fine structure', n); assert not re.search(r'LOOK .*fine structure', run(PY, tool, 'numbers', photo[2], '--with', *photo)); run(PY, tool, 'crops', made[0], '--out', os.path.join(d, 'near')); assert len(os.listdir(os.path.join(d, 'near'))) == 10; run(PY, tool, 'blind', made[0], code=1)
 
 
 @test
