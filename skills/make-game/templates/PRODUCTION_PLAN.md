@@ -6,6 +6,11 @@
 **State:** Started on {{DATE}}. Nothing is built yet.
 **Waiting for the user:** nothing
 
+**Working now.** One owner for each file:
+
+| Who | On what | Files | Done means |
+| :--- | :--- | :--- | :--- |
+
 | Stage | What | State |
 | :--- | :--- | :--- |
 | 0 | Plan | Open |
@@ -67,6 +72,23 @@
 
 - [ ] List what took longest in stage 4 and make it faster
 - [ ] Estimate for the rest, from real times
+
+## Stage 6: The rest
+
+Each piece goes through stages 3 and 4. One line for each:
+
+- [ ] <piece>: grey, played, finished, fast enough
+
+## Stage 7: Polish and release
+
+- [ ] No new features from here on
+- [ ] Every line of the finished-game list is ticked in the release build
+- [ ] No red line open in FIXES
+- [ ] Every file from outside is in CREDITS
+- [ ] Three people played it to the end without help
+- [ ] The build starts on a computer without the engine
+
+**Gate:** the user says it may go out.
 
 ---
 

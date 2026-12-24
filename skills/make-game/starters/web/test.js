@@ -1,0 +1,6 @@
+// node test.js : one test for each rule in docs. Runs in a second, without a screen
+const { Game, bot, NEED } = require('./core.js'); let bad = 0; const ok = (x, s) => { if (!x) bad++; console.log(x ? 'ok  ' : 'FAIL', s); }, run = (seed, fps, decide, most = 90) => { const g = new Game(seed); for (let i = 0; i < most * fps && g.state === 'play'; i++) g.advance(1 / fps, decide); return g; }, brief = g => JSON.stringify(g.log);
+const seeds = Array.from({ length: 20 }, (_, i) => i + 1), wins = seeds.filter(s => run(s, 60, bot).state === 'won').length; ok(wins >= 10, `R1 it can be won: the bot wins ${wins} of 20`);
+ok(run(1, 60, () => ({})).state === 'lost', 'R2 who does nothing loses'); const g = run(1, 60, () => ({})), n = g.log.length; for (let i = 0; i < 300; i++) g.advance(1 / 60, bot); ok(g.log.length === n && g.state === 'lost', 'R3 after the end nothing goes on');
+ok(seeds.every(s => { const a = run(s, 60, bot); return a.got <= NEED && a.p.x >= 0 && a.p.x <= 16 && a.p.y >= 0 && a.p.y <= 9; }), 'R4 nobody leaves the field, nobody gets too many'); ok(seeds.slice(0, 5).every(s => brief(run(s, 30, bot)) === brief(run(s, 60, bot)) && brief(run(s, 60, bot)) === brief(run(s, 120, bot))), 'R5 same game at 30, 60 and 120 frames a second');
+console.log(bad ? bad + ' FAILED' : 'ALL GOOD'); process.exit(bad ? 1 : 0);

@@ -1,0 +1,3 @@
+# Only some of the helper scripts need these. ffmpeg, for the video tools, is a program of its own.
+numpy
+pillow

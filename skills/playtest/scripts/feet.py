@@ -3,7 +3,9 @@ Let the game write one line per frame, no header, lengths in cm, height last:
 time, frame seconds, velocity x, velocity y, facing x, facing y, left foot x, y, z, right foot x, y, z      (use the ball of the foot)
 A foot counts as planted while it is within --lift cm of its own lowest height. Only steady walking counts."""
 import argparse
-import numpy as np
+try:
+    import numpy as np
+except ImportError as e: raise SystemExit(f'This needs the Python package {e.name}. Install it with:  python -m pip install numpy')
 
 p = argparse.ArgumentParser(); p.add_argument('file'); p.add_argument('--lift', type=float, default=1.5); a = p.parse_args()
 d = np.loadtxt(a.file, delimiter=',', ndmin=2); t, dt, v, face = d[:, 0], d[:, 1], d[:, 2:4], d[:, 4:6]; speed = np.hypot(*v.T)

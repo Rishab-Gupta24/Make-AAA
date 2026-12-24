@@ -14,6 +14,14 @@ Learned on Unreal 5.8 on Windows. **Check each against your version.** Read the 
 - **Before publishing a project, search `Config` for tokens.** The Android file server plugin can write a `SecurityToken` into `DefaultEngine.ini`. Turn the plugin off if you don't need it.
 - Prefer assets made by a script, so they can be made again. Then never edit them by hand.
 
+## Start from something that runs
+
+`new_project.py --engine unreal` (in `make-game`) adds a small fight in C++ without a single asset file: rules in `Rules.h` apart from the engine, a test for them, a bot, a log, fixed cameras. Compile it first. If that works, engine, compiler and picture are proven.
+
+- `-Shot`, `-Cam`, `-At` and `-Frames` are its own options, explained in `StarterGame.h`. `shots.json` uses them with `capture.py`.
+- **Open point:** on the laptop it was made on, a frame is about 6 ms of work, but about 50 a minute were *shown* late in a window from the editor. The cause was not found. Measure your own packaged build with `pace.py` before you trust it.
+- `/Engine/BasicShapes` and its material's `Color` are enough for grey blocks, and even for hills and trees far away.
+
 ## From the command line
 
 | To | Use |

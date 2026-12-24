@@ -26,9 +26,19 @@ description: Tests a game without a person at the controls, using bots, logic te
 - Run once **with sound and graphics on.** Automated modes often turn sound off, and crashes hide there.
 - It never writes over the player's save.
 
+- **At least one run goes from the title to the end without a cut.** Runs that begin at a checkpoint never see what an earlier scene left in someone's hand.
+
+## A finished-looking game that disappoints
+
+Read `${CLAUDE_SKILL_DIR}/references/weak-spots.md`: nine things players said about a game whose tests were all green, what each one usually is, and how to measure it. Check them before every test with people.
+
+`${CLAUDE_SKILL_DIR}/scripts/fight_report.py` reads the log of a fight and says what to fix: weight, reach, warning, spacing, camera, retry.
+
 ## Look at the pictures
 
 Take one every 0.05 to 0.1 s in the moment that matters, from the side, the front and the game camera. Join them with `${CLAUDE_SKILL_DIR}/scripts/contact_sheet.py` and really look at each one: hands on the grip, feet on the ground, nothing passing through anything, text readable.
+
+**The same places, every day:** `${CLAUDE_SKILL_DIR}/scripts/capture.py` starts the real game, photographs it from fixed cameras, compares with the pictures the person approved, and reports the frame time. The settings are explained at the top of the file.
 
 ## Doubt your measurements
 

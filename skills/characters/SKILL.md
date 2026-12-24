@@ -9,6 +9,8 @@ Start with `imagine`: who is this, and what did life do to them? Faces and bodie
 
 Bodies and faces: read `${CLAUDE_SKILL_DIR}/references/anatomy.md` first.
 
+**One finished person first.** Before you build a chapter, a town or a crowd, finish one character in one lit place with cloth that moves, and let the person see it on their own screen. A whole game built around people they don't like is lost work.
+
 ## References before shapes
 
 - **At least two for each piece, one of them reliable:** a museum record, an archive, a maker's documentation. Shops, replicas and fan pages come second.

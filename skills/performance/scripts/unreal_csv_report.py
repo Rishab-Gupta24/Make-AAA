@@ -10,9 +10,12 @@ if os.path.isdir(f):
     files = glob.glob(os.path.join(f, '*.csv'))
     if not files: sys.exit(f'No CSV files in {f}')
     f = max(files, key=os.path.getmtime)
-rows = list(csv.reader(open(f, encoding='utf-8', errors='ignore')))
+try:
+    with open(f, encoding='utf-8', errors='ignore', newline='') as h: rows = list(csv.reader(h))
+except OSError as e: sys.exit(f'cannot read the profile: {e}')
 if not rows: sys.exit(f'{f} is empty')
 head = rows[0]; data = [r for r in rows[1:] if len(r) >= len(head) - 1 and r != head][a.skip:]; bad = False
+if len(data) < 30: sys.exit(f'NOTHING MEASURED: {len(data)} frames after the first {a.skip}')
 print(os.path.basename(f), len(data), 'frames')
 for name, label, limit in (('FrameTime', 'whole frame', a.frame), ('GPUTime', 'graphics card', a.gpu), ('GameThreadTime', 'game code', a.game)):
     if name not in head: print(f'{label:14} not recorded'); continue

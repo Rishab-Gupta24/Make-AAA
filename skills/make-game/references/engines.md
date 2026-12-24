@@ -12,6 +12,7 @@ Commands change between versions. Check them with `--help` or the documentation 
 | **Unreal 5** | Realistic 3D, action, large land | Possible. C++ and Python, long builds | Heavy: wants a strong graphics card and over 100 GB of disk. Assets are binary |
 | **Others** (Bevy, LOVE, Pygame, GameMaker) | When the person knows it | Mostly good | Smaller libraries |
 
+- **For the AAA standard take Unreal 5** if the computer can carry it.
 - **What the person already has and knows beats this table.**
 - A laptop with 8 GB of graphics memory runs Unreal, with limits. With less, or an older machine, choose Godot or web.
 - If two fit, take the one you can test without the person at the keyboard.

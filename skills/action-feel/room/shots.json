@@ -1,0 +1,10 @@
+{
+ "run": ["{chrome}", "--headless=new", "--disable-gpu", "--no-first-run", "--hide-scrollbars", "--allow-file-access-from-files", "--user-data-dir={temp}", "--screenshot={out}", "--window-size={width},{height}", "--virtual-time-budget=900", "{file:index.html}?bot=1&panel=0&at={at}&off={off}"],
+ "size": [1280, 720], "timeout": 60, "together": 4, "difference": 14,
+ "shots": [
+  {"name": "start", "at": 0.5, "off": ""},
+  {"name": "fight", "at": 6, "off": ""},
+  {"name": "later", "at": 9, "off": ""},
+  {"name": "everything_off", "at": 26, "off": "weight,spacing,camera,fire,move,sound,prompts,retry"}
+ ]
+}

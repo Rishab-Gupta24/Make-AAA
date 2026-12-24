@@ -1,6 +1,10 @@
 # Make-AAA
 
-A plugin for [Claude Code](https://code.claude.com) that teaches it to make **complete games from scratch,** the way good studios work: plan first, test the risky parts, make it fun in grey blocks, make it beautiful, then finish it. For any genre and any engine, with extra notes for Unreal.
+A game studio inside [Claude Code](https://code.claude.com). You bring one idea. A **director** turns it into a vision and shares it with a **writer,** a **designer** and a **developer,** who work at the same time. A **tester** plays every build like a stranger and sends back what to fix. You play, and say what you think.
+
+**The standard is AAA: realistic, and hard to make.** Small games in length, never in quality. One finished person in one finished place comes first, on your screen, and only when you say yes the rest is built. ([The bar](skills/make-aaa/references/aaa-standard.md))
+
+It works the way good studios do: plan first, try the risky parts, make it fun in grey blocks, make it beautiful, then finish it. For any genre and any engine, with extra help for Unreal and the web.
 
 ## Install
 
@@ -12,6 +16,8 @@ In Claude Code:
 ```
 
 Start a new session in an empty folder, or in your game's folder, and say what you want:
+
+> /make-aaa a lighthouse keeper who must not let the light go out
 
 > Make me a small game about a lighthouse keeper. Build it for me.
 
@@ -26,6 +32,23 @@ Start a new session in an empty folder, or in your game's folder, and say what y
 - **Anywhere else** it stays silent.
 
 You can also call the lead skill yourself: `/make-aaa:make-game`.
+
+## The studio
+
+| Role | Does |
+| :--- | :--- |
+| Director: Claude itself, talking to you | Vision, decisions, joining the parts |
+| `writer` | Story, people, every line |
+| `designer` | Rules, numbers, levels, enemies |
+| `developer` | The running game |
+| `tester` | Plays from start to end, tries to break it, measures, ranks what to fix |
+
+- **At the same time, one step apart:** while the tester plays piece 1, the developer builds piece 2 and the writer is at piece 3. Each file has one owner.
+- **Careful with tokens:** a small game is made by one Claude with the tester at the end. Never more than three helpers at once, short briefs, short reports, and scripts that read logs and pictures. More helpers cost more, not less, so they are used only where they pay.
+- **In rounds:** ten marks, each with a proof, and the lowest is worked on next. That is how a working game becomes a good one.
+- The roles ask for the model `opus`. Change `model:` in [agents](agents) if you want another.
+
+What this is based on, with sources: [what works](skills/make-aaa/references/what-works.md).
 
 ## How a game gets made
 
@@ -45,14 +68,14 @@ You choose how to work. **Together:** Claude stops at every gate. **Build it for
 
 - A **small game** aims to be playable in the first session.
 - A **large game** takes many sessions. The plan files remember everything between them.
-- One person with Claude can reach a high standard in a **small space.** Not the size of a studio's game, and Claude will say so.
+- One person with Claude can work towards AAA quality in a **small space,** in many rounds. Not at the size of a studio's game. Lifelike faces and acting are the hardest part, and Claude will say what falls short.
 - Claude can't hear sound or feel a controller. It will ask you to.
 
 ## The skills
 
 | Skill | Helps with |
 | :--- | :--- |
-| `make-aaa` | **Type `/make-aaa` and your idea in one line.** Claude becomes writer, director, designer and developer in turn |
+| `make-aaa` | **Type `/make-aaa` and your idea in one line.** Leads the studio from the idea to the finished game |
 | `imagine` | Stepping inside a character at one moment, and designing from what is felt there |
 | `character-creator` | Our own free character creator: body, face sculpting, wrinkles, scars, expressions, rigged model |
 | `places` | Building any scene in eight steps, from model to picture finish, with a mood |
@@ -62,7 +85,9 @@ You choose how to work. **Together:** Claude stops at every gate. **Build it for
 | `story-and-dialogue` | Story, people, scenes, lines that don't sound false |
 | `game-code` | Structure, enemies, level flow, saving, tests |
 | `game-ui` | Screen, menus, settings, teaching, accessibility |
-| `action-feel` | Attacks, shots and jumps that feel heavy and quick |
+| `action-feel` | Attacks, shots and jumps that feel heavy and quick, the camera in a fight. With a **playable room** to feel the difference |
+| `enemies` | Who may attack, distance, flanking, warnings, groups, bosses |
+| `effects` | Fire, smoke, embers, hits, weather |
 | `animation-from-footage` | Studying real movement frame by frame, weight, armour |
 | `characters` | People, clothes, armour, weapons |
 | `worlds` | Land, buildings, light |
@@ -71,35 +96,48 @@ You choose how to work. **Together:** Claude stops at every gate. **Build it for
 | `integration` | Joining all parts without chaos: contract, order, checks |
 | `cinematics` | Shot lists, timing, lenses, skipping safely |
 | `game-audio` | Sound, music, voices |
-| `assets` | Making, finding and importing, licences |
+| `assets` | Making, finding and importing, licences. With 15 free materials and a sky |
 | `performance` | Budgets and a speed test you can repeat |
-| `playtest` | Bots, pictures, measurements, tests with people |
+| `playtest` | Bots, pictures, measurements, tests with people, nine weak spots every first version has |
 | `release` | Freeze, bugs, builds, store page, updates |
 | `unreal-notes` | Practical traps in Unreal 5 |
 
 Claude picks the right one by itself.
 
+## Try something now
+
+Open [skills/action-feel/room/index.html](skills/action-feel/room/index.html) in a browser: a small fight with switches for weight, spacing, camera, fire, movement, sound, prompts and retry. Turn one off and feel what it did.
+
+New web and Unreal projects start from a **small game that already runs,** with rules apart from the picture, a bot, a log, tests and fixed cameras. The Unreal one uses only the engine's own shapes, so there is nothing to download.
+
 ## Small tools
 
-Python 3 is needed. All but the first and the last also need `numpy` or `Pillow`, and the video tools need `ffmpeg`. Without them, Claude does the same work by hand.
+Python 3 is needed. Those with a star also need `pip install -r requirements.txt`, and the video tools need `ffmpeg`. If something is missing, they say what. Without them, Claude does the same work by hand.
 
 | Script | Does |
 | :--- | :--- |
 | `character-creator/scripts/creator.py` | Opens the character creator, or makes pictures and a model from a recipe. Needs Chrome or Edge |
-| `make-game/scripts/new_project.py` | Puts the plan files into your project. Never overwrites |
-| `animation-from-footage/scripts/fast_moments.py` | Finds the fast moments in a video |
-| `animation-from-footage/scripts/strip.py` | Puts every frame of a move on one sheet |
-| `playtest/scripts/contact_sheet.py` | Joins screenshots |
-| `playtest/scripts/feet.py` | Measures sliding feet |
+| `make-game/scripts/new_project.py` | Puts the plan files and a first running game into your project. Never overwrites |
+| `playtest/scripts/capture.py` * | **Photographs the real game from fixed cameras,** compares with the pictures you approved, reports the frame time |
+| `playtest/scripts/fight_report.py` | Reads the log of a fight: weight, warning, spacing, camera, retry |
+| `performance/scripts/pace.py` | Does it feel smooth in a real session? |
+| `assets/scripts/library.py` | The free materials, each with source, licence and checksum |
+| `assets/scripts/credits.py` | Finds files without a source, and placeholders left behind |
+| `animation-from-footage/scripts/fast_moments.py` * | Finds the fast moments in a video |
+| `animation-from-footage/scripts/strip.py` * | Puts every frame of a move on one sheet |
+| `playtest/scripts/contact_sheet.py` * | Joins screenshots |
+| `playtest/scripts/feet.py` * | Measures sliding feet |
 | `performance/scripts/unreal_csv_report.py` | Compares an Unreal profile with your limits |
 
 ## What runs on your computer
 
-One small script at the start of a session, [hooks/session-start.sh](hooks/session-start.sh). It only reads: is this a game project, and what does its plan say? It sends nothing anywhere. On Windows it uses Git Bash, which comes with Git.
+One small script at the start of a session, [hooks/session-start.sh](hooks/session-start.sh). It only reads: is this a game project, and what does its plan say? It sends nothing anywhere. On Windows it uses Git Bash, which comes with Git. Without it, say `/make-aaa continue`.
+
+Other coding tools can use the same knowledge: see [AGENTS.md](AGENTS.md).
 
 ## Not included
 
-No game assets, footage, engine files or music. The numbers in the guides are starting points: play, then change them. Check prices, licences and shop rules yourself, because they change.
+No footage, engine files or music. The only assets are 15 materials and a sky from [Poly Haven](https://polyhaven.com), all CC0, with their makers in [CREDITS](skills/assets/library/CREDITS.md). The numbers in the guides are starting points: play, then change them. Check prices, licences and shop rules yourself, because they change.
 
 ## Thanks
 

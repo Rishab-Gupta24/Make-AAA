@@ -1,0 +1,9 @@
+{
+ "run": ["{chrome}", "--headless=new", "--disable-gpu", "--no-first-run", "--hide-scrollbars", "--user-data-dir={temp}", "--screenshot={out}", "--window-size={width},{height}", "--virtual-time-budget=600", "{file:index.html}?{ask}"],
+ "size": [1280, 720], "timeout": 60, "together": 3, "difference": 6,
+ "shots": [
+  {"name": "title", "ask": "seed=1"},
+  {"name": "play", "ask": "bot=1&seed=1&at=3"},
+  {"name": "end", "ask": "bot=1&seed=1&at=120"}
+ ]
+}

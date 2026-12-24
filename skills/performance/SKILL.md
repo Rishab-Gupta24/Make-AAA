@@ -28,11 +28,23 @@ description: Measures and improves game speed and memory, with frame budgets, a 
 
 For Unreal, `${CLAUDE_SKILL_DIR}/scripts/unreal_csv_report.py` reads the engine's CSV profile and compares it with your limits. It explains how to record one at the top of the file.
 
+## Work and smoothness are two questions
+
+**Measure alone.** Look first whether another game, editor or build is running, maybe from another chat. A second Unreal made the same scene go from 8 to 27 ms. Wait for it, never close it: it belongs to somebody.
+
+- **How much work is a frame?** A bot, off screen, always the same. Good for comparing yesterday with today.
+- **Does it feel smooth?** Only a real session answers that: the real window, full size, with sound, a free clock, the power setting the person uses, from the title on. `${CLAUDE_SKILL_DIR}/scripts/pace.py` judges such a recording and refuses one made with a fixed clock.
+
+If a slow frame shows normal game, drawing and graphics times and only the whole frame and the input delay rise, the picture waits to be **shown.** Making the game lighter won't help. Look at the window mode, vertical sync, frame limit, power mode, a laptop with two graphics cards, and other programs.
+
+The two can differ by half. Before you say "it runs at 60", have the second one. Print the size that was really drawn too: engines shrink windows without a word. And run nothing heavy yourself while the person plays.
+
 ## Read the numbers carefully
 
 - **Exactly 16.7 or 33.3 ms while the graphics card is half idle** is a frame cap, not your game. Look for vertical sync, a laptop on battery or a driver setting.
 - Graphics time high: resolution, shadows, see-through layers, fog, reflections. Lower the resolution. If the time falls, it is the pixels.
 - Game code high: count what runs every frame. Most of it doesn't need to.
+- Hitches only the first time something happens: a sound, effect or shader is loaded at that moment. Load it before, and play each once behind the loading screen.
 - Both low, but it still stutters: loading, shader compiling, memory clean-up.
 - Editor numbers are worse than the finished game. Compare like with like.
 

@@ -36,10 +36,17 @@ Each cost time in a real project. **Read the headings now, the lines when you ge
 | Crash only with sound | All tests ran silently | One run with sound after touching sound or plugins |
 | Scene cuts to an empty room | A person, clip or prop in the script that doesn't exist | A list of needed things, compared with what is there, before looking at any scene |
 | A tool's licence was free, its data wasn't | Code and content have separate terms | Read the licence of the code **and** of each model, picture and font, before building on it |
+| The hero held a bucket instead of a weapon | Both used the same hand slot, and the bucket never gave it back | One owner for each slot. Whoever takes it puts back what was there |
+| Tests said 60 fps, the player saw half | Off screen, fixed clock, no sound, other power mode | Record a real session, judge it with `pace.py` |
+| The picture flew off the screen on slow machines | A spring for camera shake, calculated in one big step | Springs in small fixed steps |
+| Distant trees became solid blobs | Smaller versions of the leaf picture lost their gaps | Keep the share of leaf in every smaller version, and draw wider gaps |
+| Stutter at the first hit of a fight | Sounds and effects loaded when first used | Load before, play once behind the loading screen |
 
 ## Judging your own work
 
 - **"It runs" isn't "it's good".** Look at pictures from the player's camera and compare them with a reference.
 - **Say what nobody has tested.** A bot can't feel rhythm, and you can't hear.
 - **One finished room beats ten started ones.** Parts were made for weeks here before the first one stood in the game. Join early.
+- **A chapter was built around characters nobody had approved.** Show one finished person in one finished place first, on the player's own screen.
+- Nine things a player disliked while every test was green: `../../playtest/references/weak-spots.md`.
 - A pretty preview in another program proves nothing about the game.

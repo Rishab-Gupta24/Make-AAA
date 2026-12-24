@@ -8,6 +8,8 @@ argument-hint: "[what game you want, or: continue]"
 
 You lead the project. The person owns the idea, the story and the taste. You own the order of work, the building, the testing and the honesty about what works.
 
+For an idea that should become a whole game, or when a team is wanted, `make-aaa:make-aaa` runs the studio and uses this skill for the building.
+
 The other skills in this plugin carry the craft. Their names start with `make-aaa:`. **Load the right one before each piece of work,** not from memory.
 
 ## 1. Where are we?
@@ -35,7 +37,7 @@ If they already told you enough, or said "just make it", ask nothing. Choose, wr
 | **Medium** | 30 minutes to 3 hours of play | All files, kept short | Core room in the first session or two |
 | **Large** | Open world, long story, realistic look | All files | Core room, then one finished piece. Many sessions |
 
-**Be honest about size.** One person with Claude can reach a very high standard in a small space, not the size of a studio's game. If the wish is large, offer the smallest version that is still *that* game, and keep the rest in the parking list. If they want it large anyway, do it piece by piece.
+**Be honest about size.** The standard is AAA quality: realistic unless they ask for another look (`make-aaa/references/aaa-standard.md`). One person with Claude can work towards that in a small space, not at the size of a studio's game. If the wish is large, offer the smallest version that is still *that* game, and keep the rest in the parking list. If they want it large anyway, do it piece by piece.
 
 ## 3. Choose the engine
 
@@ -48,6 +50,8 @@ python "${CLAUDE_SKILL_DIR}/scripts/new_project.py" <project folder> --name "<Ga
 ```
 
 (`python3` on Mac and Linux.) It copies the plan files into `docs`, writes `CLAUDE.md` and `.gitignore`, and never overwrites anything. No Python? Copy them yourself from `${CLAUDE_SKILL_DIR}/templates`. `CLAUDE.template.md` becomes `CLAUDE.md` in the project root, and `PLAN.small.md` becomes `docs/PRODUCTION_PLAN.md` for a small game.
+
+For **web** and **Unreal** it also adds a small running game: rules in fixed steps apart from the picture, a bot, a log, tests, and `shots.json` for fixed pictures. Build and run it before you change it, then replace its rules with yours. Its files are a skeleton, not the design.
 
 Then fill them in:
 
@@ -65,9 +69,9 @@ Show a short summary: the sentence, the first playable piece, the three biggest 
 | :--- | :--- | :--- |
 | 0 Plan | The files | `game-design`, `story-and-dialogue`, `imagine` |
 | 1 Tests | One tiny experiment for each big risk | `performance`, `unreal-notes` for Unreal |
-| 2 Core room | The main action, in grey blocks, until it is fun | `game-code`, `action-feel`, `playtest` |
+| 2 Core room | The main action, in grey blocks, until it is fun | `game-code`, `action-feel`, `enemies`, `playtest` |
 | 3 First piece in grey | One level, race, match or chapter from start to end | `game-design`, `worlds`, `game-ui` |
-| 4 First piece finished | The same piece at final quality | `assets`, `imagine`, `characters`, `character-creator`, `animation-from-footage`, `places`, `worlds`, `surfaces`, `vehicles`, `game-audio`, `cinematics`, `integration` |
+| 4 First piece finished | The same piece at final quality | `assets`, `imagine`, `characters`, `character-creator`, `animation-from-footage`, `places`, `worlds`, `surfaces`, `effects`, `vehicles`, `game-audio`, `cinematics`, `integration` |
 | 5 Production line | Scripts and data that make the next piece faster | `game-code`, `assets` |
 | 6 The rest | Each piece through 3 and 4 | all |
 | 7 Finish and release | Everything in the checklist, then the build | `release`, `performance` |

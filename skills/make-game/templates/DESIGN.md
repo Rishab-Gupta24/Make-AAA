@@ -18,6 +18,17 @@ Three sentences that settle arguments. Each must rule something out.
 
 ## Controls
 
+## Rules
+
+Each one sentence that is true or false, so that it can be tested. R1 to R4 come first, because endings are what breaks most often.
+
+| | Rule | Test |
+| :--- | :--- | :--- |
+| R1 | You win when | |
+| R2 | You lose when | |
+| R3 | After winning or losing | |
+| R4 | It can never happen that | |
+
 ## Main action
 
 What it asks from the player, how it answers, how someone gets better at it.

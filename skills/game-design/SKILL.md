@@ -28,9 +28,21 @@ description: Designs how a game plays for any genre, including studying referenc
 - After failing, the player can say why.
 - Harder means more to read and decide. More health only means longer.
 
+## Dying and trying again
+
+The player should be thinking about the enemy, not about the walk.
+
+- **Moving again within 3 s, back at the danger within 15 s.** Fade, set back, fade. No menu, no loading screen: keep the level in memory and reset only what changed.
+- A checkpoint **before every fight** that can be lost, after every talk or scene, and at the door of a boss. Never before a scene that can't be skipped.
+- Kept: what was found, learned, opened and heard. Set back: enemies, health, the tools the fight needs. Never bring someone back without what they need to win.
+- Say in one short line what killed them, if it wasn't plain to see.
+- After several losses at one place offer help, openly: more time to react, a hint, a shorter fight.
+- A long way back is only right when the way itself is the game.
+- Test it: let the bot lose ten times in a row at each place, and measure the seconds.
+
 ## Enemies and bosses
 
-Each enemy asks **one question** the others don't. A group is a mix of questions. A boss tests everything learned, in phases that change the question, and shows its story through how it moves.
+Who attacks when, distance and warnings are in `enemies`. Each enemy asks **one question** the others don't. A group is a mix of questions. A boss tests everything learned, in phases that change the question, and shows its story through how it moves.
 
 ## Levels
 

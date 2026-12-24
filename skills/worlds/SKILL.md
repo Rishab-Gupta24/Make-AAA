@@ -24,6 +24,23 @@ description: Guides building game environments, including terrain and open world
 - Rules place 80% of plants and stones. The 20% people remember is placed by hand.
 - One wind for grass, trees, cloth and smoke.
 
+## When land looks unfinished
+
+Take three pictures from the player's eye height: down the path, across the open, back where they came from. Then go down this list. The first missing line is the one to fix.
+
+| Missing | Do |
+| :--- | :--- |
+| **Far** | Three rows behind the last place anyone can go: wooded hill, ridge, mountains. Each paler, cooler and softer than the one before. Simple models or pictures, no collision. The outline has one highest point and is never even |
+| **Middle** | Groups of trees with gaps between, not a carpet. Thick edges, open inside. The tops at three heights |
+| **Near** | Grass right up to the edge of the path, taller at stones, walls and trunks where no foot goes. Four sizes: tall grass, low plants, litter, pebbles |
+| **Joins** | No line between two grounds. Mix by height with noise, so that earth lies in the gaps of the stones. Models that stand in the ground take its colour at the foot |
+| **Against repeats** | Change of brightness and colour over 20 to 50 m, a second scale of the same texture far away, one large feature every few steps |
+| **Reasons** | Wet and green where water gathers, bare where people walk, rubble below cliffs, moss on the shaded side |
+
+- **Dense where it is seen:** full within 20 to 30 m, half to 60 m, then ground colour that matches the grass. Leave places empty on purpose, or nothing stands out.
+- Leaf pictures need gaps as wide as the shoots, and smaller versions that **keep the same share of leaf.** Otherwise distant trees turn into solid blobs or vanish.
+- Check in the darkest mood of the game. A dark picture hides an unfinished land from you, not from the player.
+
 ## Buildings
 
 - **Never model a house. Model a kit** of 10 to 30 pieces on a strict grid, with the pivot in the same corner. Doors and ceilings are larger than in life, because the camera needs room.

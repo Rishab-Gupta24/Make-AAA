@@ -1,7 +1,9 @@
 """When does the picture move fast? The peaks are usually the swings, kicks or jumps. Camera cuts are skipped.
 python fast_moments.py video.mp4 [more videos]   prints: seconds(strength)"""
-import subprocess, sys
-import numpy as np
+import shutil, subprocess, sys
+try:
+    import numpy as np
+except ImportError as e: raise SystemExit(f'This needs the Python package {e.name}. Install it with:  python -m pip install numpy')
 
 W, H, FPS = 96, 54, 30
 
@@ -21,5 +23,6 @@ def moments(video, count=18):
 
 if __name__ == '__main__':
     if len(sys.argv) < 2: raise SystemExit(__doc__)
+    if not shutil.which('ffmpeg'): raise SystemExit('This needs ffmpeg, which was not found. Get it from ffmpeg.org or your package manager')
     for v in sys.argv[1:]:
         length, found = moments(v); print(f'{v}  {length:.0f} s:', ' '.join(f'{t:.1f}({k:.1f})' for t, k in found) or 'no movement found')

@@ -38,6 +38,20 @@ Then change the pose too, because a loaded body moves **differently**, not only 
 
 **Work all this out beforehand** and store clips and multipliers. In play it costs almost nothing.
 
+## Moving between moves
+
+Players see the joins more than the clips.
+
+- **Start, stop, turn, pivot** are movements of their own. Without them the walk begins like a slide. Weight goes over the foot before the first step.
+- **Blend with memory:** keep the speed of each limb and let the difference fade out in 0.15 to 0.25 s (inertial blending). Don't cross-fade a walk into a stop with other feet in front.
+- Walk, jog and run change length and rhythm of the step with speed. The clip follows the real speed of the body.
+- The body turns a little late: eyes, head, chest, hips. Lean into curves and against braking.
+- **Feet on the ground (foot IK):** one look down per foot, move the foot, tilt it with the slope, and **lower the hips** to the lower foot. Off while the foot is in the air, eased in when it lands. Hold a planted foot until the body has really left.
+- **Cloth and loose things:** coat, sleeves, belt ends, hair, sheath. Real cloth simulation for the hero's large pieces, small spring bones for the rest. Give it wind, weight at the hem, and capsules for legs. Look at run, sudden stop, crouch and roll. Pieces that never move make a good body look like a doll.
+- Still is not frozen: breath, a shift of weight every 4 to 8 s, eyes.
+
+Test strip: start, run, sharp turn, stop, stairs, slope. Take a picture every 0.05 s and look at each. `feet.py` in `playtest` measures sliding.
+
 ## Keep speed adjustable
 
 Store the times as data, separate from the clip. Offer live control in the test room, 50 to 150%, with the value on screen.

@@ -1,0 +1,6 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.8",
+	"Description": "{{GAME}}",
+	"Modules": [ { "Name": "Starter", "Type": "Runtime", "LoadingPhase": "Default" } ]
+}

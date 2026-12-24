@@ -20,6 +20,9 @@ Tick each line only after seeing it in the **release build,** not in the editor.
 - [ ] There is an ending, and something happens after it: credits, a result, a reason to play again
 - [ ] No dead ends. The bot can finish it from every save point
 
+- [ ] The nine weak spots in the `playtest` skill are checked, all red ones closed
+- [ ] After dying: moving again within 3 s, back at the danger within 15 s
+
 ## Saving
 
 - [ ] Saves at the right moments and shows it

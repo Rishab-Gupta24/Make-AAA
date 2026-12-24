@@ -60,6 +60,23 @@ Within a tenth of a second: a short slow-down to about 5 to 15% speed and smooth
 
 Push distance and the next step must match, or the second hit of a chain misses.
 
+**Give it weight:** a hit is a short argument between two bodies. The slow-down grows with the blow (0.05 s light, 0.11 s heavy, half as long again for the last one). The one who is hit leans, steps and is pushed the way the weapon went. The weapon itself is slowed by what it meets. If all hits stop for the same time, heavy and light feel the same.
+
+## The camera in a fight
+
+The walking camera is wrong for a fight. Blend to another one within about 0.5 s when it begins, back within 1.5 s after it ends.
+
+- **Pull back** until the player, the target and every enemy within about 8 m fit, up to a limit. Out fast, in slowly, or it pumps.
+- **Lean to the group:** look at a point 30 to 40% of the way from the player to their middle, not at the player's back.
+- **Wider view:** 5 to 10° more for groups. More bends the edges and makes everything small.
+- **Soft lock:** help the aim, turn gently towards the target, let go at once when the player moves the stick. A hard lock only by button, for duels, with left and right to change target.
+- Raise it a little with many enemies, so that the first doesn't hide the second.
+- Walls: slide in quickly, out slowly, never through. What stands between camera and player fades.
+- An attack from outside the picture needs a sound from that side and a small mark at the edge.
+- Nudges are along the blow, die within 0.2 s, and can be switched off.
+
+Test: five enemies, back to a wall. `fight_report.py` in `playtest` counts how often someone near is out of the picture.
+
 ## Shooters, platformers, driving
 
 - **Shooting:** shot on the frame of the press, recoil that recovers by itself, a different sound and mark for hit, armour and kill.
@@ -73,5 +90,9 @@ Push distance and the next step must match, or the second hit of a chain misses.
 3. **Eyes closed:** is the rhythm even?
 4. **Press 0.1 s early and late:** nothing gets lost.
 5. **30 fps:** same hits and same results as at 60 and 120.
+
+Then measure a fight with `fight_report.py` from the `playtest` skill.
+
+**Feel the difference:** open `${CLAUDE_SKILL_DIR}/room/index.html` in a browser. A small fight with switches for weight, spacing, camera, fire, movement, sound, prompts and retry. The rules are in `core.js`, `node test.js` checks them. How enemies choose their moment is in `enemies`.
 
 Lock the player's movement and reach first. Tune enemies to it afterwards.

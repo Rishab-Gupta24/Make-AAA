@@ -50,6 +50,18 @@ Settings  Sound · Picture · Controls · Language and text · Help
 - No wall of text. No taking away the controls to explain them.
 - Test: someone new, and you say nothing.
 
+## Prompts
+
+A list of keys in the corner says "unfinished" more clearly than any missing texture.
+
+- **A picture of the button** for the device used last, changed at once when the player picks up another. Show what they have mapped, never what you had in mind. Free button pictures: Kenney's input prompts were CC0 when last looked at, check the page.
+- **Button, then one verb:** `[Space] Dodge`. Four words at most. A reason only if it isn't clear: "Heavy strike, while they recover".
+- **At the moment it helps:** the dodge when the first blow is coming, slowed down once if it has to be. Never before the player can use it.
+- **Near the action,** beside the player or the thing, always at the same height, never over an enemy.
+- One at a time. In within 0.15 s, out as soon as it was done, gone after two successes. Back again after three failures.
+- **Type:** one readable family, two weights, the size from the *Text* part, enough space around, a quiet dark band behind. Numbers and signs from the same family. Test on snow and at night.
+- The same teaching is in the world too: a dummy with cuts at the right height, an enemy who shows the move first.
+
 ## For more people
 
 Cheap and valued: remapping, subtitles, text size, hold or press, no fast repeated pressing, camera shake off, slower game speed, clear contrast, signs in sound **and** picture. Ask people who need them, if you can.

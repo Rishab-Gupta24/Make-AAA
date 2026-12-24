@@ -1,0 +1,430 @@
+{
+ "aerial_rocks_02": {
+  "about": "Rocky ground",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "fetched": "2026-12-24",
+  "files": {
+   "ARM": {
+    "file": "aerial_rocks_02/aerial_rocks_02_ARM.jpg",
+    "sha256": "de3ffa2b107d3b9144979a1f683028c74ec86823b2b8eefe16bf5bb9a655ad0c"
+   },
+   "D": {
+    "file": "aerial_rocks_02/aerial_rocks_02_D.jpg",
+    "sha256": "708373b2af7fd07ac8de1500556006aaf904c41a99985a849cacc78874f38eac"
+   },
+   "N": {
+    "file": "aerial_rocks_02/aerial_rocks_02_N.jpg",
+    "sha256": "eb3ead4a3334e27aa4222276a6b9f6ace0f4de5cbfc764d10e5bf0522d53ecaf"
+   }
+  },
+  "kind": "texture",
+  "licence": "CC0-1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "resolution": "1k",
+  "size_m": 50.0,
+  "source": "https://polyhaven.com/a/aerial_rocks_02"
+ },
+ "asphalt_02": {
+  "about": "Road asphalt",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "fetched": "2026-12-24",
+  "files": {
+   "ARM": {
+    "file": "asphalt_02/asphalt_02_ARM.jpg",
+    "sha256": "56bd8e591a3db579846fcb5185f60b0651e0bd4ea85c3529c339e6746243c9cf"
+   },
+   "D": {
+    "file": "asphalt_02/asphalt_02_D.jpg",
+    "sha256": "1aa5ce99f58a625c71d48cfc3e68b65ca85ccb00f39e045c0a928608a0ea25ed"
+   },
+   "N": {
+    "file": "asphalt_02/asphalt_02_N.jpg",
+    "sha256": "789ceaee56f6e85b7e5837e8b0fd472ff3637ec7c72b1002b7b56eaf667d9b8c"
+   }
+  },
+  "kind": "texture",
+  "licence": "CC0-1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "resolution": "1k",
+  "size_m": 3.0,
+  "source": "https://polyhaven.com/a/asphalt_02"
+ },
+ "brown_leather": {
+  "about": "Brown leather",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "fetched": "2026-12-24",
+  "files": {
+   "ARM": {
+    "file": "brown_leather/brown_leather_ARM.jpg",
+    "sha256": "8f40d242830b2c1310470abfaf2df15f52658d01c21d97dd96f0679589677de1"
+   },
+   "D": {
+    "file": "brown_leather/brown_leather_D.jpg",
+    "sha256": "7e9e1d6566d1fd91d4ceb4966c4820361e85d53a7a828b6bab3b2a093a876cd1"
+   },
+   "N": {
+    "file": "brown_leather/brown_leather_N.jpg",
+    "sha256": "4262b981d5485419908bca32bf9e4e7063e3f7f0f4206f80cd2a6ebaf79fc845"
+   }
+  },
+  "kind": "texture",
+  "licence": "CC0-1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "resolution": "1k",
+  "size_m": 0.4,
+  "source": "https://polyhaven.com/a/brown_leather"
+ },
+ "brown_mud_leaves_01": {
+  "about": "Mud with leaves",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "fetched": "2026-12-24",
+  "files": {
+   "ARM": {
+    "file": "brown_mud_leaves_01/brown_mud_leaves_01_ARM.jpg",
+    "sha256": "136cbc6870e1d4d818f739af077b0c0700536b7eb4663c3b68bdb112d1940c82"
+   },
+   "D": {
+    "file": "brown_mud_leaves_01/brown_mud_leaves_01_D.jpg",
+    "sha256": "c598c555f13cd5328409fd5e2a45496a26e319e52299e3959042f1449c2f1b06"
+   },
+   "N": {
+    "file": "brown_mud_leaves_01/brown_mud_leaves_01_N.jpg",
+    "sha256": "c87a37c4b01d23d52cbdfecfde8214988342eacf9e5e1a8da509ee3c65358be1"
+   }
+  },
+  "kind": "texture",
+  "licence": "CC0-1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "resolution": "1k",
+  "size_m": 1.3,
+  "source": "https://polyhaven.com/a/brown_mud_leaves_01"
+ },
+ "concrete_floor_worn_001": {
+  "about": "Worn concrete floor",
+  "authors": [
+   "Dimitrios Savva",
+   "Rico Cilliers"
+  ],
+  "fetched": "2026-12-24",
+  "files": {
+   "ARM": {
+    "file": "concrete_floor_worn_001/concrete_floor_worn_001_ARM.jpg",
+    "sha256": "b21e63637d04b969894bd40a45df185d77671ed74b8955cd6e403c34ed465043"
+   },
+   "D": {
+    "file": "concrete_floor_worn_001/concrete_floor_worn_001_D.jpg",
+    "sha256": "6e40c0fc908f4d66431836f5abe203f3a4eb064e88824378a91a46a26e2f464c"
+   },
+   "N": {
+    "file": "concrete_floor_worn_001/concrete_floor_worn_001_N.jpg",
+    "sha256": "12398ad024177b05d4f316baefa785fb96b7195e5f1ccbee7fac75f4f7054c95"
+   }
+  },
+  "kind": "texture",
+  "licence": "CC0-1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "resolution": "1k",
+  "size_m": 3.0,
+  "source": "https://polyhaven.com/a/concrete_floor_worn_001"
+ },
+ "concrete_wall_003": {
+  "about": "Cast concrete wall",
+  "authors": [
+   "Dimitrios Savva",
+   "Rico Cilliers"
+  ],
+  "fetched": "2026-12-24",
+  "files": {
+   "ARM": {
+    "file": "concrete_wall_003/concrete_wall_003_ARM.jpg",
+    "sha256": "55987cae8c5d6eb0bb09bf4cf65d45267a747294eb63b291757501e1664af51f"
+   },
+   "D": {
+    "file": "concrete_wall_003/concrete_wall_003_D.jpg",
+    "sha256": "7d1d4b9f5ed1aa3e6385ef3232e26e123a3dac5f364e44f9f34784e39bf8d6bb"
+   },
+   "N": {
+    "file": "concrete_wall_003/concrete_wall_003_N.jpg",
+    "sha256": "a3cdcc0fd917cc78275db54d336d09dbbd9166a55d8b505216f7a5cb8f406296"
+   }
+  },
+  "kind": "texture",
+  "licence": "CC0-1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "resolution": "1k",
+  "size_m": 3.0,
+  "source": "https://polyhaven.com/a/concrete_wall_003"
+ },
+ "corrugated_iron": {
+  "about": "Corrugated iron sheet",
+  "authors": [
+   "Dimitrios Savva",
+   "Jenelle van Heerden"
+  ],
+  "fetched": "2026-12-24",
+  "files": {
+   "ARM": {
+    "file": "corrugated_iron/corrugated_iron_ARM.jpg",
+    "sha256": "5502fae08a0b530cff8608951dc180d45c06b2f2f92f2f893c894710b7ee1792"
+   },
+   "D": {
+    "file": "corrugated_iron/corrugated_iron_D.jpg",
+    "sha256": "7f3649dd0d056a55a910146f09b1d5298370696a90f511a255fb4c5715bb4b58"
+   },
+   "N": {
+    "file": "corrugated_iron/corrugated_iron_N.jpg",
+    "sha256": "c4128f6553f1cbd805bc14c2cf74587a2173c519671368942e1a5097dba29aee"
+   }
+  },
+  "kind": "texture",
+  "licence": "CC0-1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "resolution": "1k",
+  "size_m": 1.12,
+  "source": "https://polyhaven.com/a/corrugated_iron"
+ },
+ "denmin_fabric_02": {
+  "about": "Denim cloth",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "fetched": "2026-12-24",
+  "files": {
+   "ARM": {
+    "file": "denmin_fabric_02/denmin_fabric_02_ARM.jpg",
+    "sha256": "26ee418b8d97e954969df656b9dbf17e338f4a4fc93ab0d26bd194cafe8c56ca"
+   },
+   "D": {
+    "file": "denmin_fabric_02/denmin_fabric_02_D.jpg",
+    "sha256": "fba56bdb36b4a68cd5b01e8afa69c59f52970508e0042d4189562a08c77021cc"
+   },
+   "N": {
+    "file": "denmin_fabric_02/denmin_fabric_02_N.jpg",
+    "sha256": "c0276bee2067821b1d6121770abb2532d8ed0823ae6c36c48287f486c04b482c"
+   }
+  },
+  "kind": "texture",
+  "licence": "CC0-1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "resolution": "1k",
+  "size_m": 0.1,
+  "source": "https://polyhaven.com/a/denmin_fabric_02"
+ },
+ "kloofendal_48d_partly_cloudy_puresky": {
+  "about": "Blue sky with clouds, sun at 48 degrees",
+  "authors": [
+   "Greg Zaal",
+   "Jarod Guest"
+  ],
+  "fetched": "2026-12-24",
+  "files": {
+   "SKY": {
+    "file": "kloofendal_48d_partly_cloudy_puresky/kloofendal_48d_partly_cloudy_puresky_SKY.hdr",
+    "sha256": "fd94c84997b8a3c353b62c2125a9b44e19509956986a126e472684432a02d798"
+   }
+  },
+  "kind": "hdri",
+  "licence": "CC0-1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "resolution": "1k",
+  "source": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky"
+ },
+ "leafy_grass": {
+  "about": "Grass with leaves",
+  "authors": [
+   "Charlotte Baglioni"
+  ],
+  "fetched": "2026-12-24",
+  "files": {
+   "ARM": {
+    "file": "leafy_grass/leafy_grass_ARM.jpg",
+    "sha256": "95432451cb2693794459fe7ea339ea9ffdb5959c40373740f80a4aa1703f089d"
+   },
+   "D": {
+    "file": "leafy_grass/leafy_grass_D.jpg",
+    "sha256": "cfa40bc9d9417d1852db8753a8d5917f110c40101179f63543c382e39bc05e4a"
+   },
+   "N": {
+    "file": "leafy_grass/leafy_grass_N.jpg",
+    "sha256": "333befd124e76c0686dfeb32d5bdfa0c80f38aa25193a12e6d6f9b5efa5bfdc8"
+   }
+  },
+  "kind": "texture",
+  "licence": "CC0-1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "resolution": "1k",
+  "size_m": 2.0,
+  "source": "https://polyhaven.com/a/leafy_grass"
+ },
+ "metal_plate": {
+  "about": "Bare metal plate",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "fetched": "2026-12-24",
+  "files": {
+   "ARM": {
+    "file": "metal_plate/metal_plate_ARM.jpg",
+    "sha256": "fc4708b6700a2cc387654b693091dd0ac0cd1797ae803d75c894e62554fbef07"
+   },
+   "D": {
+    "file": "metal_plate/metal_plate_D.jpg",
+    "sha256": "c6b6739eac2c75ccc898e753d7833df24eafbdb9aa92fb6eabfb92abd1a680a5"
+   },
+   "N": {
+    "file": "metal_plate/metal_plate_N.jpg",
+    "sha256": "25b0cff20c06bd12877276bdff95e7bf1fa21b5cb1cb34264b39bea2b6b0c025"
+   }
+  },
+  "kind": "texture",
+  "licence": "CC0-1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "resolution": "1k",
+  "size_m": 0.5,
+  "source": "https://polyhaven.com/a/metal_plate"
+ },
+ "painted_plaster_wall": {
+  "about": "Painted plaster wall",
+  "authors": [
+   "Amal Kumar"
+  ],
+  "fetched": "2026-12-24",
+  "files": {
+   "ARM": {
+    "file": "painted_plaster_wall/painted_plaster_wall_ARM.jpg",
+    "sha256": "2f13ed444e3e8f13087bca0890969d30795ed074bcfb11737d1ad6f5f0b53992"
+   },
+   "D": {
+    "file": "painted_plaster_wall/painted_plaster_wall_D.jpg",
+    "sha256": "440310f05af089f2c93353167573403cbc3f805948203237b5d26431eeb9e19c"
+   },
+   "N": {
+    "file": "painted_plaster_wall/painted_plaster_wall_N.jpg",
+    "sha256": "9e6d5ee04ece7b491eafa68042a7f8e42537c678cd1ceeaf2bcb4f34cdddec9b"
+   }
+  },
+  "kind": "texture",
+  "licence": "CC0-1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "resolution": "1k",
+  "size_m": 2.0,
+  "source": "https://polyhaven.com/a/painted_plaster_wall"
+ },
+ "red_brick_03": {
+  "about": "Red brick wall",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "fetched": "2026-12-24",
+  "files": {
+   "ARM": {
+    "file": "red_brick_03/red_brick_03_ARM.jpg",
+    "sha256": "31d8d33a9c44af49cd082eae8f49016aaca6d55f2fd80be2183e2ba9185bd8cf"
+   },
+   "D": {
+    "file": "red_brick_03/red_brick_03_D.jpg",
+    "sha256": "9c58254c099b2d211478f50a427fcdde622af24249ff2e94da41fb836f8c857f"
+   },
+   "N": {
+    "file": "red_brick_03/red_brick_03_N.jpg",
+    "sha256": "a94e7704129bca961a18064db62955ed8cc3ea83f851899bd95d942fc6bb43d7"
+   }
+  },
+  "kind": "texture",
+  "licence": "CC0-1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "resolution": "1k",
+  "size_m": 1.0,
+  "source": "https://polyhaven.com/a/red_brick_03"
+ },
+ "rusty_metal_02": {
+  "about": "Rusted metal",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "fetched": "2026-12-24",
+  "files": {
+   "ARM": {
+    "file": "rusty_metal_02/rusty_metal_02_ARM.jpg",
+    "sha256": "2982943ffe3273a65bf788b77fc0c7a4fd8227824386d065d13a8c8c0e07db10"
+   },
+   "D": {
+    "file": "rusty_metal_02/rusty_metal_02_D.jpg",
+    "sha256": "adaf094391518b6afe787a123942110aa88ef521c844f970b124420f5ed5d3d9"
+   },
+   "N": {
+    "file": "rusty_metal_02/rusty_metal_02_N.jpg",
+    "sha256": "afd328ebf39147708f1e19f1386475c8703ce2e67ef87553f37e1fd8aa4af2eb"
+   }
+  },
+  "kind": "texture",
+  "licence": "CC0-1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "resolution": "1k",
+  "size_m": 1.0,
+  "source": "https://polyhaven.com/a/rusty_metal_02"
+ },
+ "weathered_brown_planks": {
+  "about": "Weathered planks",
+  "authors": [
+   "Dimitrios Savva",
+   "Rico Cilliers"
+  ],
+  "fetched": "2026-12-24",
+  "files": {
+   "ARM": {
+    "file": "weathered_brown_planks/weathered_brown_planks_ARM.jpg",
+    "sha256": "a428a3a6f89f7bb5c945c9668f2ac6ec268736fda7a4a421fd3ec80d3946929c"
+   },
+   "D": {
+    "file": "weathered_brown_planks/weathered_brown_planks_D.jpg",
+    "sha256": "94833feda44e025a9139f7b5723ea84e4f0258d3b54939a79e1013c133085e29"
+   },
+   "N": {
+    "file": "weathered_brown_planks/weathered_brown_planks_N.jpg",
+    "sha256": "20c09b411e8ef3e620a31bed0184cf2709336982c9c0c4c1ade05e386e3c9ede"
+   }
+  },
+  "kind": "texture",
+  "licence": "CC0-1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "resolution": "1k",
+  "size_m": 1.8,
+  "source": "https://polyhaven.com/a/weathered_brown_planks"
+ },
+ "wood_floor": {
+  "about": "Wooden floor",
+  "authors": [
+   "Dimitrios Savva"
+  ],
+  "fetched": "2026-12-24",
+  "files": {
+   "ARM": {
+    "file": "wood_floor/wood_floor_ARM.jpg",
+    "sha256": "a84d9457fa35a76cf8a41da8bcef55387230c6b236819de878799585eda76059"
+   },
+   "D": {
+    "file": "wood_floor/wood_floor_D.jpg",
+    "sha256": "2a1c07687b6dbb214c4b9213739c6d92d425f1f0fc8ab3ac157f105d78240789"
+   },
+   "N": {
+    "file": "wood_floor/wood_floor_N.jpg",
+    "sha256": "a093cc19cbbcabe7400e33abd1b26e140c3cbc17ba5f50f0df63de845b6896c8"
+   }
+  },
+  "kind": "texture",
+  "licence": "CC0-1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "resolution": "1k",
+  "size_m": 1.7,
+  "source": "https://polyhaven.com/a/wood_floor"
+ }
+}
