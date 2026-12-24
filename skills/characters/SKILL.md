@@ -7,6 +7,8 @@ description: Guides making game characters, creatures, clothing, armour, hair, w
 
 Start with `imagine`: who is this, and what did life do to them? Faces and bodies are made with `character-creator`.
 
+Bodies and faces: read `${CLAUDE_SKILL_DIR}/references/anatomy.md` first.
+
 ## References before shapes
 
 - **At least two for each piece, one of them reliable:** a museum record, an archive, a maker's documentation. Shops, replicas and fan pages come second.

@@ -12,7 +12,7 @@ python "${CLAUDE_SKILL_DIR}/scripts/creator.py" open <recipe.json>             t
 python "${CLAUDE_SKILL_DIR}/scripts/creator.py" make <recipe.json> <folder>    pictures and a GLB, without clicking
 ```
 
-Useful: `--shots three,front:angry,close:calm:side,side:calm:side:clay,body`, `--level 0|1|2|-1`, `--texture 2048`, `--textures`. Needs Python 3 and Chrome, Edge or Chromium. People without Python open `studio/index.html` by double-click.
+Useful: `--shots three,front:angry,close:calm:side,body,back,torso,arm,hand,legs`, `--level 0|1|2|-1`, `--texture 2048`, `--textures`. Needs Python 3 and Chrome, Edge or Chromium. People without Python open `studio/index.html` by double-click.
 
 ## Work like this
 
@@ -23,6 +23,16 @@ Useful: `--shots three,front:angry,close:calm:side,side:calm:side:clay,body`, `-
 5. Try `angry` and `smile`: wrinkles must deepen where they should.
 6. For fine sculpting, let the person use `open`.
 7. Export. Level 0 with 2048 textures for ordinary people, level 1 for heroes.
+
+## Built like a body
+
+Four layers, in the order of life: **bone** gives marks that never move, **muscle** gives volume, **fat** softens and sinks with age, **skin** folds, reddens and shows veins. About 150 named forms sit on the skeleton, so every person has the same anatomy at a different strength. `studio/anatomy.js` holds them, one line each.
+
+- `muscle`, `weight`, `years` and `gender` decide how much of each layer shows. Lean shows ribs and tendons, heavy hides them under fat, old lets fat pads slide.
+- Push a layer: `"anatomy": { "bone": 1.2, "muscle": 0.8, "tendon": 1, "fat": 1, "plane": 1.2, "age": 1, "vein": 1.3, "uneven": 0.5 }`. 1 is natural.
+- Push one form: `"anatomy": { "forms": { "collarbone": 1.6, "neck strap": 1.3 } }`. All names: `node "${CLAUDE_SKILL_DIR}/scripts/names.js" --forms`.
+- Left and right always differ a little. `seed` changes how.
+- **Check in clay:** `body:calm:side:clay,back:calm:side:clay,torso:calm:side:clay,legs:calm:side:clay,hand`. Collarbones, kneecaps, knuckles and ankles must be readable, but nobody ordinary looks like an anatomy chart.
 
 ## The recipe
 
@@ -46,11 +56,12 @@ Useful: `--shots three,front:angry,close:calm:side,side:calm:side:clay,body`, `-
 | `skin` | `tone` light to dark, `warmth`, `red`, `spots`, `pores`, `oil`, `stubble`, `brow`, `photo` (`auto young_man man old_man young_woman`) |
 | `marks` | `scar` (`cut deep torn stitched fresh burn`), `wrinkle`, `patch` (`bruise burn mole dirt blood red pock`). Millimetres. `age` 0 new to 1 old |
 | Places | `[a, b]` seen from the front: a = 1 is the middle of their left eye, −1 the right. b = 0 the line of the eyes, −1 where the lips meet, 0.3 the brows, 1 the hairline. Or a name: `"left cheek"`, `chin`, `"right brow"` |
+| Body marks | Add `on` and `side`: `{ "type": "scar", "kind": "deep", "on": "forearm", "side": "left", "width": 3, "path": [[0.2, 110], [0.7, 118]] }`. On `upperarm forearm thigh shin neck` a place is [0 upper joint to 1 lower joint, angle: 0 front or palm, 90 outside or thumb, 180 back]. On `front back` it is [x, y] in decimetres, hips 0.5, shoulders 5 |
 | `sculpt` | Written by the brush. Don't edit |
 
 ## What it can't do
 
-**No hair, clothes, eyelashes, teeth or tongue.** Make hair and clothes in Blender or the engine. Marks work on the face and front of the neck, not yet on hands or body. Child faces are weaker than adult ones. In the engine, give the skin a real skin material: the GLB brings only colour, roughness and normals, and moving wrinkles stay as they are at rest.
+**No hair, clothes, eyelashes, teeth or tongue.** Make hair and clothes in Blender or the engine. Muscles don't swell when they work. Child faces are weaker than adult ones. In the engine, give the skin a real skin material: the GLB brings only colour, roughness and normals, and moving wrinkles stay as they are at rest.
 
 After changing the code: `node scripts/test.js`. Data is rebuilt with `scripts/pack.py`.
 
