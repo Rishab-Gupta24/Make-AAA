@@ -26,13 +26,14 @@ python "${CLAUDE_SKILL_DIR}/scripts/land.py" make  art/land/valley/land.json    
 python "${CLAUDE_SKILL_DIR}/scripts/land.py" view  art/land/valley/land.json --from 850,1500 --to 1000,300
 ```
 
-The ground rises, every stream cuts down to the river, rain makes gullies, loose stone slides, and only then come the road and the level places. The land makes room for them. Out come a height map in 16 bit, tiles that meet, masks for ground and woods, places for trees, and pictures from eye height.
+The ground rises, every stream cuts down to the river, side valleys join it, rain makes gullies, loose stone slides, and only then come the road and the level places. The land makes room for them, and the road looks for the least steep way between its points. Out come a height map in 16 bit, tiles that meet, masks for ground and woods, places for trees, the lines of river, streams and roads (`paths.json`), and pictures from eye height.
 
 - **The sheet is the source,** some hundred bytes. The land comes from it again at any time, always the same. So change the sheet, never the picture.
 - **`check` must be clean:** tiles meet, river runs downhill, road can be driven, village is level, not too steep.
 - **A lot of land?** One sheet for a region of 2 to 8 km and cut it with `tiles`. Never make neighbours separately, their edges won't meet. Several regions: a mountain or the sea between them, or one sheet with more points.
 - **Points:** 1 to 2 m each where one walks, 4 to 8 m for what is only seen. 1009, 2017 and 4033 fit Unreal. `info.json` has the scale to type in.
 - **It is the base, not the finished place.** Cliffs, stones, plants, water and materials come on top, and those decide how close to real it looks. Its pictures show shape and light only.
+- **How good is it?** Judges who didn't know the maker gave its valley 5.7 of 10, and 4.7 to one a helper programmed in eight minutes without it. What they still missed: fans of rubble where side valleys meet the floor, old river beds, ridges of clearly different size. Put fans and gravel banks there as models and materials, and look at every ridge that repeats.
 - Many regions: one maker for each, all with the same numbers for sun, treeline, snow and trees. See `make-aaa:workshop`.
 
 - Height maps in **16 bit**. In 8 bit slopes turn into steps. Add erosion: water cuts channels, rubble gathers under cliffs.

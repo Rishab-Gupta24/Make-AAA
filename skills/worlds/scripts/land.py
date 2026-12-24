@@ -14,7 +14,7 @@ import noise                                                                    
 import numpy as np
 from PIL import Image
 EXAMPLE = {'name': 'valley', 'kind': 'mountains', 'seed': 7, 'size': 2016, 'points': 1009, 'tiles': 2, 'low': 0, 'high': 420, 'erosion': 1.0, 'sun': [-0.6, -0.5, 0.45],
-           'river': {'path': [[1150, 0], [1020, 420], [1180, 900], [960, 1350], [1080, 2016]], 'width': 14, 'from': 95, 'to': 22, 'valley': 420},
+           'river': {'path': [[1150, 0], [1020, 420], [1180, 900], [960, 1350], [1080, 2016]], 'width': 14, 'from': 95, 'to': 22, 'valley': 560, 'bends': 1},
            'roads': [{'path': [[760, 2016], [850, 1500], [800, 1120], [860, 700], [780, 300]], 'width': 5}], 'level': [{'name': 'village', 'at': [800, 1100], 'radius': 90}], 'treeline': 270, 'snow': 350}
 KINDS = ('mountains', 'hills', 'plain', 'dunes', 'coast')
 smooth = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
@@ -32,7 +32,14 @@ def load(f):
     if s['high'] <= s['low']: sys.exit('high must be above low')
     for p in ([s['river']] if s['river'] else []) + s['roads']:
         if len(p['path']) < 2: sys.exit('a path needs two points or more')
+    if s['river'] and s['river'].get('bends', 1): s['river']['path'] = winding(s['river']['path'], s['river']['width'], s['river'].get('bends', 1), s['seed'])
     return s
+
+
+def winding(path, width, much, seed):
+    """A real river bends about every eleven widths, never evenly. It still runs through the points of the sheet."""
+    C = curve(path); L = np.r_[0, np.cumsum(np.hypot(*np.diff(C, axis=0).T))]; r = np.random.default_rng(seed + 80); n = max(3, int(L[-1] / (width * 5.5))); at = np.linspace(0, L[-1], n) + np.r_[0, r.uniform(-1.4, 1.4, n - 2) * width, 0]; P = np.stack([np.interp(at, L, C[:, i]) for i in (0, 1)], 1); d = np.stack([np.interp(np.minimum(at + 8, L[-1]), L, C[:, i]) - np.interp(np.maximum(at - 8, 0), L, C[:, i]) for i in (0, 1)], 1); d /= np.maximum(np.hypot(*d.T), 1e-6)[:, None]
+    away = np.min([np.hypot(*(P - q).T) for q in np.array(path, float)], 0); side = (-1.) ** np.arange(n) * r.uniform(.2, 1.5, n) * width * much * smooth(0, width * 4, away); return (P + np.stack([-d[:, 1], d[:, 0]], 1) * side[:, None]).tolist()
 
 
 def fbm(n, cells, octaves, seed, gain=.5, warp=0., ridge=False):
@@ -71,6 +78,19 @@ def near(path, n, size, reach):
     return D, A
 
 
+def side_valleys(s):
+    """Streams that join the river, at uneven distances, each from another direction. Without them every slope drains straight down and the gullies stand like a comb."""
+    R = s['river']; r = np.random.default_rng(s['seed'] + 90); C = curve(R['path']); L = np.r_[0, np.cumsum(np.hypot(*np.diff(C, axis=0).T))]; out = []
+    for side in (-1, 1):
+        at = L[-1] * r.uniform(.04, .16)
+        while at < L[-1] * .97:
+            i = int(np.searchsorted(L, at)); d = C[max(i - 12, 0)] - C[min(i + 12, len(C) - 1)]; d /= max(np.hypot(*d), 1e-6); turn = side * r.uniform(.75, 1.45); p = C[i].copy(); P = [p.copy()]; long = s['size'] * r.uniform(.2, .48)
+            for _ in range(int(long / 70)): a = turn + r.uniform(-.45, .45); p = p + 70 * np.array([d[0] * math.cos(a) - d[1] * math.sin(a), d[0] * math.sin(a) + d[1] * math.cos(a)]); P.append(p.copy())
+            if len(P) > 2: out.append({'path': [q.tolist() for q in P[::-1]], 'width': float(r.uniform(2.5, 5))})
+            at += s['size'] * r.uniform(.17, .42)
+    return out
+
+
 def carve(s, n, rounds=70):
     """Mountains the way they come about: the ground rises slowly, every stream cuts down to the river, the more water the deeper. Gives valleys that branch and ridges between them."""
     m = s['size'] / (n - 1); N = n * n; soft = s['kind'] == 'hills'; r = np.random.default_rng(s['seed']); big = max(2, round(s['size'] / 900)); rise = (.45 + 1.1 * noise.even(fbm(n, big, 3, s['seed'] + 3))).ravel()
@@ -80,7 +100,9 @@ def carve(s, n, rounds=70):
     if s['river'] and s['river'].get('valley'): calm = np.minimum(calm, .12 + .88 * smooth(s['river']['valley'] * .3, s['river']['valley'] * 1.3, D))
     for q in s['roads']: calm = np.minimum(calm, .15 + .85 * smooth(20, 200, near(q['path'], n, s['size'], 210)[0]))
     for q in s['level']: t = np.arange(n) * m; calm = np.minimum(calm, .08 + .92 * smooth(q['radius'], q['radius'] * 3.5, np.hypot(t[None] - q['at'][0], t[:, None] - q['at'][1])))
-    rise = rise * calm.ravel(); fix = floor.ravel(); h = (fbm(n, big * 2, 4, s['seed'] + 5) * 20 + r.random((n, n)) * 3 + 30).ravel().astype(float); h[fix] = 0; ids = np.arange(N); X, Y = ids % n, ids // n; cut = .012 * (.6 + .8 * noise.even(fbm(n, big * 3, 3, s['seed'] + 6))).ravel()
+    dig = np.ones((n, n), 'f4')
+    for q in s.get('sides', []): d, a = near(q['path'], n, s['size'], 260); dig = np.maximum(dig, 1 + 9 * (1 - smooth(m * .6, m * 1.6, d))); calm = np.minimum(calm, .3 + .7 * smooth(20 + 90 * a, 60 + 190 * a, d))            # wider towards the river
+    rise = rise * calm.ravel(); fix = floor.ravel(); h = (fbm(n, big * 2, 4, s['seed'] + 5) * 20 + r.random((n, n)) * 3 + 30).ravel().astype(float); h[fix] = 0; ids = np.arange(N); X, Y = ids % n, ids // n; cut = .012 * (.6 + .8 * noise.even(fbm(n, big * 3, 3, s['seed'] + 6))).ravel() * dig.ravel()
     for t in range(rounds):
         H = np.pad(h.reshape(n, n), 1, constant_values=1e9); best, to, far = np.zeros(N), ids.copy(), np.full(N, m)
         for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1), (-1, -1), (-1, 1), (1, -1), (1, 1)): L = m * math.hypot(dx, dy); g = (h - H[1 + dy:n + 1 + dy, 1 + dx:n + 1 + dx].ravel()) / L * (.9 + .2 * r.random(N)); b = g > best; best[b] = g[b]; to[b] = (ids + dy * n + dx)[b]; far[b] = L
@@ -136,17 +158,25 @@ def slide(z, m, deg, rounds):
     return z
 
 
+def beside(R, at): C = curve(R['path']); L = np.r_[0, np.cumsum(np.hypot(*np.diff(C, axis=0).T))]; return R['from'] + (R['to'] - R['from']) * L[np.hypot(*(C - at).T).argmin()] / L[-1]             # height of the river nearest to a place
+
+
 def shape(s, z, n, last=False):
     """River, roads and level places. Before the rain roughly, afterwards exactly."""
     m = s['size'] / (n - 1); out = {}
     if s['river']:
-        R = s['river']; wide = R.get('valley', 0) if not last else R['width'] * 3; D, A = near(R['path'], n, s['size'], max(wide, R['width'] * 3)); bed = R['from'] + (R['to'] - R['from']) * A; half = max(R['width'] / 2, m * 1.2)                                   # never narrower than the grid can show
-        if not last and wide: z = np.where(D < wide, np.minimum(z, bed + (z - bed) * (.25 + .75 * smooth(wide * .1, wide, D))), z)                # a valley floor, not only a ditch
-        w = 1 - smooth(half, half * 3.2, D); deep = np.maximum(1 - (D / half) ** 2, 0) * min(3, R['width'] * .12); z = z * (1 - w) + (bed + .3 - 1.3 * (D < half) * (1 - (D / half).clip(0, 1) ** 2)) * w - deep * w; out['river'] = (D, bed)
+        R = s['river']; wide = R.get('valley', 0) if not last else R['width'] * 3; D, A = near(R['path'], n, s['size'], max(wide, R['width'] * 3, R['width'] * 1.8 + 110 + m * 4)); bed = R['from'] + (R['to'] - R['from']) * A; half = max(R['width'] / 2, m * 1.2)                                   # never narrower than the grid can show
+        if not last and wide: E = D + (fbm(n, max(3, round(s['size'] / 300)), 4, s['seed'] + 70)) * wide * .9; z = np.where(D < wide, np.minimum(z, bed + (z - bed) * (.12 + .88 * smooth(wide * .15, wide * .9, np.minimum(E, D * 1.6)))), z)                # a valley floor, not only a ditch
+        wave = np.sin(A * 61 + s['seed']) * .5 + np.sin(A * 23 + 2 * s['seed']) * .5; half = half * (1 + .32 * wave) if last else half; w = 1 - smooth(half, half * 3.2, D); deep = np.maximum(1 - (D / half) ** 2, 0) * min(3, R['width'] * .12); z = z * (1 - w) + (bed + .3 - 1.3 * (D < half) * (1 - (D / half).clip(0, 1) ** 2)) * w - deep * w; out['river'] = (D, bed)
     if last:
+        out['streams'] = []
+        for q in s.get('sides', []):                                                     # a small bed that always falls, down to the river
+            C = curve(q['path'], m); C = C[(C.min(1) >= 0) & (C.max(1) <= s['size'])]
+            if len(C) < 12: continue
+            h = np.minimum.accumulate(z[(C[:, 1] / m).round().astype(int).clip(0, n - 1), (C[:, 0] / m).round().astype(int).clip(0, n - 1)] - .6); d, a = near(C[::max(1, int(6 / m))].tolist(), n, s['size'], 40); H = np.interp(a, np.linspace(0, 1, len(h)), h); half2 = max(q['width'] / 2, m * .8); w = (1 - smooth(half2, half2 * 5, d)) * (smooth(half, half * 2.2, D)); z = np.where(d < 40, z * (1 - w) + np.minimum(z, H) * w, z); out['streams'].append((d, half2, C))
         out['level'] = []
         for q in s['level']:
-            t = np.arange(n) * m; X, Y = np.meshgrid(t, t); d = np.hypot(X - q['at'][0], Y - q['at'][1]) + fbm(n, 12, 2, s['seed'] + 50) * q['radius'] * .25; h = float(np.median(z[d < q['radius'] * .7])); h = max(h, float(out['river'][1][d < q['radius']].max()) + 2.5) if s['river'] else h; w = 1 - smooth(q['radius'], q['radius'] * 2.2, d); z = z * (1 - w) + (h + (z - h) * .03) * w; out['level'].append((q, h))
+            t = np.arange(n) * m; X, Y = np.meshgrid(t, t); d = np.hypot(X - q['at'][0], Y - q['at'][1]) + fbm(n, 12, 2, s['seed'] + 50) * q['radius'] * .25; h = float(np.median(z[d < q['radius'] * .7])); h = max(h, beside(s['river'], q['at']) + 2.5) if s['river'] else h; w = (1 - smooth(q['radius'], q['radius'] * 3, d)) * (smooth(half * 3, half * 3 + 90, out['river'][0]) if s['river'] else 1); z = z * (1 - w) + (h + (z - h) * .03) * w; out['level'].append((q, h))
         out['roads'] = []
         for q in s['roads']:
             C = curve(q['path'], m); hold = lambda C: z[(C[:, 1] / m).round().astype(int).clip(0, n - 1), (C[:, 0] / m).round().astype(int).clip(0, n - 1)]; h = hold(C).astype(float); L = np.r_[0, np.cumsum(np.hypot(*np.diff(C, axis=0).T))]; most = q.get('steepest', .1)
@@ -161,12 +191,35 @@ def shape(s, z, n, last=False):
     return z.astype('f4'), out
 
 
+def find_way(z, m, path, river=None):
+    """Between the points of the sheet a road goes where it is least steep, as people have always done."""
+    import heapq; st = max(1, int(round(8 / m))); k = blur(z, max(1, int(6 / m)))[::st, ::st]; M = m * st; n = len(k); path = np.array(path, float); D = np.full((n, n), 1e9); out = [path[0]]; hop = [(dx, dy, math.hypot(dx, dy) * M) for dx in (-2, -1, 0, 1, 2) for dy in (-2, -1, 0, 1, 2) if (dx or dy) and math.gcd(dx, dy) == 1]
+    for a, b in zip(path, path[1:]):
+        A, B = [tuple((p / M).round().astype(int).clip(0, n - 1)) for p in (a, b)]; wide = max(120, np.hypot(*(b - a)) * .3); best, came, heap = {A: 0}, {}, [(0, A)]
+        while heap:
+            c, u = heapq.heappop(heap)
+            if u == B: break
+            if c > best[u]: continue
+            for dx, dy, far in hop:
+                v = (u[0] + dx, u[1] + dy)
+                if not (0 <= v[0] < n and 0 <= v[1] < n): continue
+                t = np.clip(((v[0] * M - a[0]) * (b[0] - a[0]) + (v[1] * M - a[1]) * (b[1] - a[1])) / max((b - a) @ (b - a), 1e-6), 0, 1); off = math.hypot(v[0] * M - a[0] - t * (b[0] - a[0]), v[1] * M - a[1] - t * (b[1] - a[1]))
+                if off > wide: continue
+                g = abs(k[v[1], v[0]] - k[u[1], u[0]]) / far; w = 6 if river is not None and river[min(v[1] * st, len(z) - 1), min(v[0] * st, len(z) - 1)] < 30 else 0; e = c + far * (1 + 90 * g * g + 9 * g + w)
+                if e < best.get(v, 1e18): best[v] = e; came[v] = u; heapq.heappush(heap, (e, v))
+        L = [B]
+        while L[-1] in came and L[-1] != A: L.append(came[L[-1]])
+        W = np.array(L[::-1], float) * M; W[0], W[-1] = a, b; W = np.stack([np.convolve(np.pad(W[:, i], 3, 'edge'), np.ones(7) / 7, 'valid') for i in (0, 1)], 1); W[0], W[-1] = a, b; far = np.r_[0, np.cumsum(np.hypot(*np.diff(W, axis=0).T))]; c = max(2, int(far[-1] / 45)); out += [np.array([np.interp(x, far, W[:, i]) for i in (0, 1)]) for x in np.linspace(0, far[-1], c + 1)[1:]]
+    return [p.tolist() for p in out]
+
+
 RIM = .09
 def make(s):
     """Made larger than asked for and cut to size, so nothing at the edge shows that the land ends there."""
-    n, S = s['points'], s['size']; off = S * RIM / (1 - 2 * RIM); wide = {**s, 'size': S + 2 * off}; push = lambda p: {**p, 'path': [[p['path'][0][0] + off + (p['path'][0][0] - p['path'][1][0]) * .3, p['path'][0][1] + off + (p['path'][0][1] - p['path'][1][1]) * .3], *[[x + off, y + off] for x, y in p['path']], [p['path'][-1][0] + off + (p['path'][-1][0] - p['path'][-2][0]) * .3, p['path'][-1][1] + off + (p['path'][-1][1] - p['path'][-2][1]) * .3]]}
+    n, S = s['points'], s['size']; off = S * RIM / (1 - 2 * RIM); wide = {**s, 'size': S + 2 * off}; go = lambda a, b: (a + off + (a - b) / max(np.hypot(*(a - b)), 1e-6) * off * 1.1).tolist(); push = lambda p: {**p, 'path': [go(*np.array(p['path'][:2], float)), *[[x + off, y + off] for x, y in p['path']], go(*np.array(p['path'][:-3:-1], float))]}
     wide['roads'] = [push(q) for q in s['roads']]; wide['level'] = [{**q, 'at': [q['at'][0] + off, q['at'][1] + off]} for q in s['level']]
     if s['river']: wide['river'] = push(s['river']); wide['river'].update({'from': s['river']['from'] + (s['river']['from'] - s['river']['to']) * .07, 'to': s['river']['to'] - (s['river']['from'] - s['river']['to']) * .07})
+    if s['river'] and s['kind'] in ('mountains', 'hills'): wide['sides'] = side_valleys(wide); s = {**s, 'sides': [{**q, 'path': [[x - off, y - off] for x, y in q['path']]} for q in wide['sides']]}
     k = 257; z = shape(wide, base(wide, k), k)[0]; flow = laid = None; soft = {'mountains': .7, 'hills': .25, 'plain': .2, 'coast': .35, 'dunes': 0}[s['kind']]
     for i, k in enumerate(x for x in (385, 769) if x < n * 2.2):                                                    # then gullies, from coarse to fine
         m = wide['size'] / (k - 1); z = resize(z, k)
@@ -176,7 +229,15 @@ def make(s):
     z = resize(z, n, RIM); top = float(z.max()); knee = s['low'] + (s['high'] - s['low']) * .7                    # the peaks end where the sheet says
     if s['kind'] in ('mountains', 'hills') and top > s['high'] > knee: z = np.where(z > knee, knee + (z - knee) * (s['high'] - knee) / (top - knee), z)
     flow, laid = np.maximum(resize(flow, n, RIM), 0), np.maximum(resize(laid, n, RIM), 0); m = s['size'] / (n - 1); steep = slope(z, m)
-    fine = fbm(n, min(64, n // 16), 4, s['seed'] + 9, .55, .3, True) - .5; z = z + fine * (.25 + 2 * smooth(.5, 1.1, steep)) * (0.15 if s['kind'] == 'dunes' else 1) * min(1, 4 / m + .4); z = slide(z, m, {'dunes': 33, 'hills': 40, 'plain': 35}.get(s['kind'], 52), 14); z, made = shape(s, z, n, True); return z, flow, laid, made
+    fine = fbm(n, min(64, n // 16), 4, s['seed'] + 9, .55, .3, True) - .5; z = z + fine * (.25 + 2 * smooth(.5, 1.1, steep)) * (0.15 if s['kind'] == 'dunes' else 1) * min(1, 4 / m + .4); z = slide(z, m, {'dunes': 33, 'hills': 40, 'plain': 35}.get(s['kind'], 52), 14); s = {**s, 'roads': [{**q, 'path': find_way(z, m, q['path'], near(s['river']['path'], n, S, 60)[0] if s['river'] else None)} if q.get('look', 1) else q for q in s['roads']]}; z, made = shape(s, z, n, True)
+    if s['river'] or s['kind'] == 'plain': z = z + fbm(n, max(8, round(S / 45)), 3, s['seed'] + 71) * 1.1 * (1 - smooth(.05, .3, slope(z, m))) * (smooth(20, 60, made['river'][0]) if s['river'] else 1) * calm_near(made, z)       # no floor is a table
+    made['paths'] = {'river': s['river']['path'] if s['river'] else None, 'roads': [q['path'] for q in s['roads']], 'streams': [C[::4].tolist() for _, _, C in made.get('streams', [])]}; return z, flow, laid, made
+
+
+def calm_near(made, z):
+    k = np.ones_like(z)
+    for D, q, _, _ in made.get('roads', []): k = np.minimum(k, smooth(q['width'], q['width'] * 4, D))
+    return k
 
 
 def ground(s, z, flow, laid, made):
@@ -185,6 +246,7 @@ def ground(s, z, flow, laid, made):
     snow = smooth(s['snow'] - 15, s['snow'] + 25, high) * (1 - smooth(42, 55, steep + rough)); loose = smooth(25, 33, steep + rough) * .9; loose = np.maximum(loose, smooth(s['treeline'] - 20, s['treeline'] + 60, high) * .8) if s['kind'] != 'dunes' else np.ones_like(z)
     wet = smooth(.55, 1., np.log1p(flow) / max(np.percentile(np.log1p(flow), 99.5), 1e-6)) * (1 - rock * .5); water = np.zeros_like(z); road = np.zeros_like(z)
     if 'river' in made: D, bed = made['river']; half = s['river']['width'] / 2; water = ((D < half * 1.6) & (z < bed)).astype('f4'); loose = np.maximum(loose, 1 - smooth(half * 1.2, half * 2.6, D)); wet = np.maximum(wet, 1 - smooth(half, half * 3, D))
+    for d, half2, _ in made.get('streams', []): loose = np.maximum(loose, .9 * (1 - smooth(half2, half2 * 2.6, d))); wet = np.maximum(wet, 1 - smooth(half2, half2 * 4, d)); water = np.maximum(water, d < half2 * .7)
     if s['kind'] == 'coast': water = np.maximum(water, z < 0); loose = np.maximum(loose, 1 - smooth(2, 5, z))
     for D, q, _, _ in made.get('roads', []): road = np.maximum(road, 1 - smooth(q['width'] * .45, q['width'] * .65 + m * .3, D))
     loose = loose * (1 - rock) * (1 - snow); rock = rock * (1 - snow); grass = (1 - rock - snow - loose).clip(0, 1); clump = smooth(-.12, .3, fbm(n, max(4, round(s['size'] / 160)), 3, s['seed'] + 30)); wood = grass * clump * (1 - smooth(26, 34, steep)) * (1 - smooth(s['treeline'] - 50, s['treeline'], high)) * (1 - road) * (1 - smooth(.0, .3, water.astype('f4')))
@@ -229,14 +291,15 @@ def picture(im): x = np.clip(im * 1.05, 0, None); x = x * (2.51 * x + .03) / (x 
 
 def viewpoints(s):
     S = s['size']; V = []
-    if s['level']: a = np.array(s['level'][0]['at'], float); c = np.array([S / 2, S / 2]); d = c - a if np.hypot(*(c - a)) > S * .1 else np.array([.3, -1.]) * S; V.append((a, a + d))
-    if s['roads']: C = curve(s['roads'][0]['path']); V.append((C[len(C) // 5], C[len(C) // 5 + 40 if len(C) > 220 else -1]))
-    if s['river']: C = curve(s['river']['path']); i = int(len(C) * .8); V.append((C[i], C[int(len(C) * .5)]))                                # standing in the river, looking up the valley
-    while len(V) < 3: i = len(V); V.append((np.array([S * (.25 + .25 * i), S * .8]), np.array([S * .5, S * .3 + S * .12 * i])))
+    if s['level']: a = np.array(s['level'][0]['at'], float); c = np.array([S / 2, S / 2]); d = c - a if np.hypot(*(c - a)) > S * .1 else np.array([.3, -1.]) * S; V.append((a, a + d, 1.7))
+    if s['roads']: C = curve(s['roads'][0]['path']); V.append((C[len(C) // 5], C[len(C) // 5 + 40 if len(C) > 220 else -1], 1.7))
+    if s['river']: C = curve(s['river']['path']); i = int(len(C) * .8); V.append((C[i], C[max(i - 60, 0)], 9))                                          # above the river, looking up the valley
+    while len(V) < 3: i = len(V); V.append((np.array([S * (.25 + .25 * i), S * .8]), np.array([S * .5, S * .3 + S * .12 * i]), 1.7))
     return V[:3]
 
 
-def store(s, D, z, G, T):
+def store(s, D, z, G, T, made):
+    with open(os.path.join(D, 'paths.json'), 'w', encoding='utf-8', newline='\n') as h: json.dump(made['paths'], h)
     os.makedirs(os.path.join(D, 'tiles'), exist_ok=True); n = len(z); lo, hi = math.floor(z.min() - 1), math.ceil(z.max() + 1); u = np.round((z - lo) / (hi - lo) * 65535).astype('u2'); Image.fromarray(u).save(os.path.join(D, 'height.png')); k = (n - 1) // s['tiles']; b = lambda x: (np.clip(x, 0, 1) * 255 + .5).astype('u1'); masks = {'ground': np.dstack([b(G[x]) for x in ('rock', 'loose', 'grass', 'snow')]), 'extra': np.dstack([b(G[x]) for x in ('wet', 'road', 'water', 'wood')])}
     for name, a in masks.items(): Image.fromarray(a, 'RGBA').save(os.path.join(D, name + '.png'))
     if s['tiles'] > 1:
@@ -257,6 +320,8 @@ def fetch(D):
 
 def check(s, D):
     z, G, T = fetch(D); n = len(z); m = s['size'] / (n - 1); bad, told = [], []; at = lambda C: z[(C[:, 1] / m).round().astype(int).clip(0, n - 1), (C[:, 0] / m).round().astype(int).clip(0, n - 1)]
+    with open(os.path.join(D, 'paths.json'), encoding='utf-8') as h: W = json.load(h)
+    s = {**s, 'roads': [{**q, 'path': p} for q, p in zip(s['roads'], W['roads'])]}
     if n != s['points']: sys.exit('the sheet has changed since:  land.py make')
     if s['tiles'] > 1:
         t = lambda x, y: np.asarray(Image.open(os.path.join(D, 'tiles', f'height_x{x}_y{y}.png'))).astype(int); gap = max([np.abs(t(x, y)[:, -1] - t(x + 1, y)[:, 0]).max() for y in range(s['tiles']) for x in range(s['tiles'] - 1)] + [np.abs(t(x, y)[-1] - t(x, y + 1)[0]).max() for y in range(s['tiles'] - 1) for x in range(s['tiles'])]); told.append(f'{s["tiles"] ** 2} tiles, largest gap {gap}'); bad += ['tiles don\'t meet'] if gap else []
@@ -280,13 +345,13 @@ def main():
         print(f'{a.sheet}: change it, then  land.py make'); return 0
     s = load(a.sheet)
     if a.do == 'check': return check(s, D)
-    if a.do == 'make': z, flow, laid, made = make(s); G = ground(s, z, flow, laid, made); T = trees(s, z, G); store(s, D, z, G, T)
+    if a.do == 'make': z, flow, laid, made = make(s); G = ground(s, z, flow, laid, made); T = trees(s, z, G); store(s, D, z, G, T, made)
     else: z, G, T = fetch(D)
     k = min(len(z), 1009); small = lambda x: resize(x, k); Z = small(z); col, tall = paint(s, Z, {q: small(v) for q, v in G.items()}, T)
     if a.do == 'view':
         if not a.at or not a.to: sys.exit('--from x,y and --to x,y, in metres')
         out = a.out or os.path.join(D, 'view_here.jpg'); see(s, col, tall, Z, [float(x) for x in a.at.split(',')], [float(x) for x in a.to.split(',')], a.eye, a.fov).save(out, quality=90); print(out); return 0
-    picture(col).save(os.path.join(D, 'above.jpg'), quality=90); [see(s, col, tall, Z, f, t, 1.7).save(os.path.join(D, f'view{i}.jpg'), quality=90) for i, (f, t) in enumerate(viewpoints(s), 1)]; print(f'{D}: height.png, tiles, ground.png, extra.png, trees.csv, info.json. Now look at above.jpg and view1 to view3.jpg'); return check(s, D)
+    picture(col).save(os.path.join(D, 'above.jpg'), quality=90); [see(s, col, tall, Z, f, t, e).save(os.path.join(D, f'view{i}.jpg'), quality=90) for i, (f, t, e) in enumerate(viewpoints({**s, 'roads': [{**q, 'path': p} for q, p in zip(s['roads'], made['paths']['roads'])]}), 1)]; print(f'{D}: height.png, tiles, ground.png, extra.png, trees.csv, paths.json (river, roads, streams), info.json. Now look at above.jpg and view1 to view3.jpg'); return check(s, D)
 
 
 if __name__ == '__main__': sys.exit(main())

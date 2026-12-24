@@ -136,6 +136,7 @@ One trial with the example kit: the front of a row house, 7.2 x 9.6 m, four make
 - Each part took one maker 2.5 to 3.5 minutes and about 125,000 tokens, as the app counts them. All four said "fits".
 - 16 pieces, 43,600 triangles. No joint visible, the rows of bricks run on over all pieces.
 - **One fault showed only in the whole:** the window sills were inside out, so bricks shone through. The maker's own picture hid it. `check` now looks at each piece, and `shot.py` shows such holes.
+- **Vertical sharing, tried on the door:** its lintel sat 75 mm lower than the shop's beside it, since neither maker knew of the other. One fact on the shop's card, read by the door, and one maker changed one thing in 74 seconds. Now both lintels are one line. Next time the card is there before the makers start.
 - What was still weak after that: the same dark stain below every window, since all bays share one brick picture, and the stone and wood are plain colours. That is the developer's work on the shared materials (keywords `Macro variation noise`, `No two copies`, `Marks from running water`), not a reason to send parts back.
 
 So: four parts that fit are the beginning. Look at the whole, always.
