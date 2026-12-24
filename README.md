@@ -43,14 +43,14 @@ You can also call the lead skill yourself: `/make-aaa:make-game`.
 | `writer` | Story, people, every line |
 | `designer` | Rules, numbers, levels, enemies |
 | `developer` | The running game |
-| `maker` | Makes exactly one part and nothing else, up to four at the same time |
+| `maker` | Makes exactly one part and nothing else, as many at the same time as there are parts |
 | `scout` | Works through long lists on a cheaper model: factors of a place, facts, checks |
 | `tester` | Plays from start to end, tries to break it, measures, ranks what to fix |
 
 - **At the same time, one step apart:** while the tester plays piece 1, the developer builds piece 2 and the writer is at piece 3. Each file has one owner.
-- **Careful with tokens:** a small game is made by one Claude with the tester at the end. Never more than three studio roles at once, or four makers with one part each, short briefs, short reports, and scripts that read logs and pictures. More helpers cost more, not less, so they are used only where they pay.
+- **Careful with tokens:** a small game is made by one Claude with the tester at the end. Never more than three studio roles at once. Makers as many as there are parts, each with one part, on a smaller model. Short briefs, short reports, and scripts that read logs and pictures. More helpers cost more, not less, so they are used only where they pay.
 - **In rounds:** eleven marks, each with a proof, and the lowest is worked on next. That is how a working game becomes a good one.
-- The roles ask for the model `opus`, scout and maker for `sonnet`. Change `model:` in [agents](agents) if you want another.
+- Most roles run on the smaller model `sonnet`: designer, tester, maker, scout. Only writer and developer ask for `opus`, since a false line or a wrong foundation costs more than it saves. Change `model:` in [agents](agents) if you want another.
 
 What this is based on, with sources: [what works](skills/make-aaa/references/what-works.md).
 
@@ -102,7 +102,7 @@ You choose how to work. **Together:** Claude stops at every gate. **Build it for
 | `integration` | Joining all parts without chaos: contract, order, checks |
 | `cinematics` | Shot lists, timing, lenses, skipping safely |
 | `game-audio` | Sound, music, voices |
-| `workshop` | **One helper, one part:** a building from four parts made at the same time that fit. And the asset tree: House 1, Room 2, Sofa 2.1, where the curtain of room 5 knows the colour of that sofa |
+| `workshop` | **One helper, one part:** a building from parts made at the same time that fit. And the asset tree: House 1, Room 2, Sofa 2.1, where the curtain of room 5 knows the colour of that sofa |
 | `assets` | Making, finding and importing, licences. With 15 free materials and a sky |
 | `performance` | Budgets and a speed test you can repeat |
 | `playtest` | Bots, pictures, measurements, tests with people, nine weak spots every first version has |
@@ -133,6 +133,8 @@ Python 3 is needed. Those with a star also need `pip install -r requirements.txt
 | `assets/scripts/library.py` | The free materials, each with source, licence and checksum |
 | `assets/scripts/stock.py` * | What the game already has, what uses it, what is broken, heavy or there twice. Reads Unreal files without Unreal |
 | `workshop/scripts/kit.py` | One sheet for a kit of parts: plan, grey blocks, briefs, checks, the finished whole |
+| `assets/scripts/recipes.py` | Every made file knows how it was made: only what changed is made again, proven files needn't be stored. Shows where the gigabytes are, packs resting files (Windows) |
+| `worlds/scripts/land.py` * | Land from one small sheet: mountains, hills, plains, dunes, coast, cut by water, with river, roads, level places, tiles, masks and trees |
 | `workshop/scripts/tree.py` | The asset tree: add, find, change one or all, compare with the running game |
 | `workshop/scripts/shot.py` | Three views of a model in one picture (needs Blender) |
 | `keywords/scripts/environment.py` | One control sheet for each place: every factor, its value, its state |

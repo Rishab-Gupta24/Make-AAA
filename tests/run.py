@@ -238,6 +238,28 @@ def parts_of_different_makers_fit(d):
 
 
 @test
+def nothing_is_made_twice_and_nothing_is_lost(d):
+    tool = path('assets', 'scripts', 'recipes.py'); here = os.getcwd(); os.chdir(d)
+    try:
+        run(PY, tool, 'list', code=1); sys.path.insert(0, os.path.dirname(tool)); import recipes; go = lambda *a, code=0: inside(recipes, *a, code=code); put(os.path.join(d, 'art', 'dot.py'), "import sys\nif sys.argv[1] == 'bad': sys.exit('no colour')\nopen(sys.argv[2], 'w').write(sys.argv[1] * 9)\n"); add = ['add', 'dot', '--from', 'art/dot.py', '--each', 'a:c=1', 'b:c=2', '--cmd', '{python} art/dot.py {c} {out}']
+        go(*add, '--out', 'art/out/dot.txt', code=1); go(*add, '--out', 'art/out/{kind}.txt'); assert '2 made' in go('make'); assert '0 made, 2 were up to date' in go('make'); assert 'not proven' in go('drop', 'dot', code=1) and os.path.exists('art/out/a.txt')
+        assert 'last byte' in go('prove', 'dot:a'); go('drop', 'dot:a'); assert not os.path.exists('art/out/a.txt') and 'dropped' in go('list', 'dot:a'); assert '1 made' in go('make'); put(os.path.join(d, 'art', 'out', 'a.txt'), 'by hand'); assert 'left alone' in go('make') and open('art/out/a.txt').read() == 'by hand'; go('drop', 'dot:a', code=1)
+        open('art/dot.py', 'a').write('# changed'); assert '1 made' in go('make'); go('add', 'bad', '--from', 'art/dot.py', '--out', 'art/out/bad.txt', '--cmd', '{python} art/dot.py bad {out}'); assert 'no colour' in go('make', code=1); go('add', 'thief', '--from', 'art/dot.py', '--out', 'art/out/a.txt', '--cmd', 'x {out}', code=1)
+        put(os.path.join(d, 'G.uproject'), '{}'); put(os.path.join(d, 'Intermediate', 'x.obj'), 'x' * 90000); put(os.path.join(d, 'Source', 'a.cpp'), 'x'); put(os.path.join(d, 'Plugins', 'P', 'Binaries', 'p.dll'), 'x' * 50000); t = go('space', '.'); assert 'Intermediate' in t and 'Binaries' not in t, t
+    finally: os.chdir(here)
+
+
+@test
+def land_is_cut_by_water_and_can_be_walked(d):
+    tool = path('worlds', 'scripts', 'land.py'); f = os.path.join(d, 'land.json'); run(PY, tool, 'check', f, code=1); sys.path.insert(0, os.path.dirname(tool)); import land; go = lambda *a, code=0: inside(land, *a, code=code); go('example', f); go('example', f, code=1); s = json.load(open(f)); s.update(points=253, tiles=2); json.dump(s, open(f, 'w'))
+    t = go('make', f); assert 'largest gap 0' in t and 'all in order' in t, t
+    import numpy as np; from PIL import Image; read = lambda: np.asarray(Image.open(os.path.join(d, 'height.png'))).astype(float); z = read(); assert z.shape == (253, 253) and z.max() > 60000; go('view', f, '--from', '900,1500', '--to', '1000,300'); G = np.asarray(Image.open(os.path.join(d, 'ground.png'))).astype(int).sum(2); assert abs(G - 255).max() < 6, 'the shares of the ground must add up'
+    go('make', f); assert (read() == z).all(), 'the same sheet must give the same land'; z[110:116, 130:165] += 9000; Image.fromarray(z.clip(0, 65535).astype('u2')).save(os.path.join(d, 'height.png')); assert 'uphill' in go('check', f, code=1)
+    for k in ('hills', 'dunes', 'coast', 'plain'): json.dump({'kind': k, 'size': 1000, 'points': 129, 'high': 40, 'seed': 2}, open(f, 'w')); t = go('make', f); assert 'all in order' in t, k + t
+    json.dump({'kind': 'moon', 'size': 1000, 'points': 129, 'high': 40}, open(f, 'w')); go('make', f, code=1)
+
+
+@test
 def the_asset_tree_means_one_thing(d):
     tool = path('workshop', 'scripts', 'tree.py'); T = ['--tree', os.path.join(d, 'docs', 'TREE.md')]; run(PY, tool, 'find', 'x', *T, code=1); sys.path.insert(0, os.path.dirname(tool)); import tree
     go = lambda *a, code=0: inside(tree, *a, *T, code=code)

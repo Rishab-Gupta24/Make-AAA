@@ -1,7 +1,7 @@
 ---
 name: tester
 description: The studio's tester. Plays a build from start to end like a stranger, tries to break every rule, measures, and returns a short ranked list of what to fix. Use after every playable piece and before a build goes to the person. Give it the build, how to start it and what done means, never the developer's own opinion.
-model: opus
+model: sonnet
 effort: medium
 disallowedTools: Agent, Edit
 color: red

@@ -57,7 +57,25 @@ One line in `CREDITS.md` **before** the file enters the project.
 - One source script per family, with the numbers at the top. The result is never edited by hand.
 - The script prints size, triangles and place of the origin, and renders a picture from the game camera.
 - Blender: `blender -b --factory-startup -P make_props.py -- <arguments>`. Close to photographs? Use bevels on every edge and varied roughness.
-- One command makes everything again.
+- One command makes everything again. **Write a recipe for it, always:**
+
+```
+python "${CLAUDE_SKILL_DIR}/scripts/recipes.py" add barrel --cmd "blender -b -P art/barrel.py -- {rust} {out}" --from art/barrel.py --out "art/out/SM_Barrel_{kind}.glb" --each new:rust=0 old:rust=0.8
+python "${CLAUDE_SKILL_DIR}/scripts/recipes.py" make         only what changed, one line of answer
+```
+
+- **Several kinds of one thing** (old, new, painted) are one recipe with `--each`, not several scripts and not several makers.
+- It never overwrites what somebody changed by hand.
+- `prove` makes a file again and compares every byte. What is proven needn't be stored or put into git: `drop` takes it away, `make` brings it back.
+
+## Less disk, fewer tokens
+
+Read [storage-and-tokens.md](references/storage-and-tokens.md) once per project. In short:
+
+- **Never open an asset to know what it is.** `stock.py find` answers in a line, `stock.py sheet` shows 48 things in one picture.
+- **Never read a build log.** `recipes.py make` says "2 made, 41 were up to date" and shows six lines only when something fails.
+- **`recipes.py space <game>`** shows where the gigabytes are. Mostly in files the engine makes again, not in the art. Removing them is the person's decision.
+- **`recipes.py pack <folder>`** (Windows) stores resting files smaller, and every program reads them as before. Ask before doing it to a folder of the person's.
 
 ## Bringing it in
 

@@ -5,7 +5,7 @@ description: Builds large things from parts that several helpers make at the sam
 
 # Workshop: one helper, one part
 
-**The idea:** a building is four parts that repeat. Four makers build one part each, at the same time, and know nothing else. The director writes the sheet before and judges the whole after. The developer puts the parts in place.
+**The idea:** a building is a few parts that repeat. Each part gets its own maker. All work at the same time, and know nothing else. The director writes the sheet before and judges the whole after. The developer puts the parts in place.
 
 ```
 director    cuts it into parts, writes the kit sheet, checks the plan
@@ -21,7 +21,7 @@ tester      knows none of this and says what looks wrong
 
 - **Yes:** three or more parts, each at least half an hour of work, and most of them used several times.
 - **No:** one small thing, or parts so entwined that every change touches all of them (one face, one fight between two people). One developer does that better.
-- Each maker costs its own tokens. Measured on a house front, see below. Four at the same time is the limit, more only when four are done.
+- Each maker costs its own tokens. Measured on a house front, see below. **There is no fixed number:** as many makers as there are independent parts. Only the computer sets a limit: a maker with Blender or a game engine open needs 1 to 2 GB of memory. Look at the free memory, start what fits, and start the next as soon as one is done. Two that need the game engine never run together.
 
 ## 1. Cut it
 
@@ -55,7 +55,7 @@ python "${CLAUDE_SKILL_DIR}/scripts/kit.py" check art/kits/house/kit.json       
 python "${CLAUDE_SKILL_DIR}/scripts/kit.py" place art/kits/house/kit.json       whole.glb and placed.json
 ```
 
-- **What the makers share is decided before:** size of a brick, roundness of edges, depth of glass, names of materials, metres for one texture. What the sheet leaves open, four makers decide in four ways.
+- **What the makers share is decided before:** size of a brick, roundness of edges, depth of glass, names of materials, metres for one texture. What the sheet leaves open, every maker decides in another way.
 - **Materials belong to nobody.** Makers give surfaces the right names. The developer makes each material once, for all.
 - **Corners need their own part.** Two walls that simply meet stand inside each other. The plan says so.
 - **Sizes that fit the texture:** a multiple of half a texture, or bricks break at each joint.

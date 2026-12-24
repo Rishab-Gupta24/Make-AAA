@@ -18,6 +18,23 @@ description: Guides building game environments, including terrain and open world
 
 ## Land
 
+**Don't start with noise.** Real land is cut by water, and that is what the eye knows. There is a tool for it:
+
+```
+python "${CLAUDE_SKILL_DIR}/scripts/land.py" example art/land/valley/land.json      then change it: kind, size, height, river, roads, villages
+python "${CLAUDE_SKILL_DIR}/scripts/land.py" make  art/land/valley/land.json        about half a minute
+python "${CLAUDE_SKILL_DIR}/scripts/land.py" view  art/land/valley/land.json --from 850,1500 --to 1000,300
+```
+
+The ground rises, every stream cuts down to the river, rain makes gullies, loose stone slides, and only then come the road and the level places. The land makes room for them. Out come a height map in 16 bit, tiles that meet, masks for ground and woods, places for trees, and pictures from eye height.
+
+- **The sheet is the source,** some hundred bytes. The land comes from it again at any time, always the same. So change the sheet, never the picture.
+- **`check` must be clean:** tiles meet, river runs downhill, road can be driven, village is level, not too steep.
+- **A lot of land?** One sheet for a region of 2 to 8 km and cut it with `tiles`. Never make neighbours separately, their edges won't meet. Several regions: a mountain or the sea between them, or one sheet with more points.
+- **Points:** 1 to 2 m each where one walks, 4 to 8 m for what is only seen. 1009, 2017 and 4033 fit Unreal. `info.json` has the scale to type in.
+- **It is the base, not the finished place.** Cliffs, stones, plants, water and materials come on top, and those decide how close to real it looks. Its pictures show shape and light only.
+- Many regions: one maker for each, all with the same numbers for sun, treeline, snow and trees. See `make-aaa:workshop`.
+
 - Height maps in **16 bit**. In 8 bit slopes turn into steps. Add erosion: water cuts channels, rubble gathers under cliffs.
 - Ground material by rule: rock on steep slopes, soil and grass on flat ground. Four to six layers. Mix by height, never by a soft fade.
 - Cliffs as models. Stretched ground looks wrong above about 50°.

@@ -24,7 +24,7 @@ Not sure which one? Think with them. If they hear this and still want another lo
 | :--- | :--- | :--- |
 | `make-aaa:writer` | Story, people, every line of text | `docs/STORY.md`, text tables |
 | `make-aaa:scout` | Many small clear items on a cheaper model: factors of a place, facts, long checks. Never taste | The sheets in `docs/env`, lists you name |
-| `make-aaa:maker` | Exactly one repeating part and nothing else. Up to four at the same time | The one part its brief names |
+| `make-aaa:maker` | Exactly one repeating part and nothing else. As many at the same time as there are independent parts and memory for them | The one part its brief names |
 | `make-aaa:designer` | Rules, numbers, levels, enemies, teaching | `docs/DESIGN.md`, `docs/METRICS.md`, level data |
 | `make-aaa:developer` | The game itself, art and sound by script | Code, scenes, scripts, assets |
 | `make-aaa:tester` | Plays it like a stranger, says what to fix | `docs/FIXES.md`, test pictures |

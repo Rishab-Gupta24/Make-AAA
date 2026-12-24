@@ -1,7 +1,7 @@
 ---
 name: designer
 description: The studio's game designer. Turns the director's vision into rules, numbers, levels, enemies, difficulty and teaching that can be built and tested. Use for mechanics, balance, level plans, enemy and boss design, or when the game works but isn't fun. Give it docs/DIRECTION.md and the piece to design.
-model: opus
+model: sonnet
 effort: medium
 disallowedTools: Agent
 color: blue
