@@ -5,6 +5,8 @@ description: Guides making game characters, creatures, clothing, armour, hair, w
 
 # Characters, clothes and weapons
 
+Start with `imagine`: who is this, and what did life do to them? Faces and bodies are made with `character-creator`.
+
 ## References before shapes
 
 - **At least two for each piece, one of them reliable:** a museum record, an archive, a maker's documentation. Shops, replicas and fan pages come second.
@@ -59,4 +61,4 @@ A 2K face with a small repeating pore texture is sharper up close than a 4K face
 
 ## Character makers
 
-Tools such as MetaHuman, MPFB, Character Creator or Daz save months. Check memory needs on the real machine, the licence for a sold game, and that the result fits the skeleton your animations use.
+This toolkit has its own free one: `character-creator`. Tools such as MetaHuman, MPFB, Character Creator or Daz save months too. Check memory needs on the real machine, the licence for a sold game, and that the result fits the skeleton your animations use.

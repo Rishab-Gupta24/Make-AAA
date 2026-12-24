@@ -1,0 +1,40 @@
+# Mistakes already made, so you don't have to
+
+Each cost time in a real project. **Read the headings now, the lines when you get there.** Add your own project's mistakes to `docs/MISTAKES.md` in the same form: *what we saw, what it was, what we do now.* Write one down the moment it is solved, and read that file before similar work.
+
+## Working with tokens and time
+
+| Mistake | Instead |
+| :--- | :--- |
+| Six helpers at once, all stopped by the usage limit in mid-work | One to three helpers, each with a short list and a clear end. They commit or save after every part |
+| Helpers polishing for ever | "Remaining, nothing beyond it: 1, 2, 3. Then stop and report in 200 words" |
+| Reading whole files and logs | Search, then read the lines around. Filter output before it reaches you: errors, results, counts |
+| Testing everything after each change | Test what the change touches. Everything once, before a commit |
+| Ten pictures opened one by one | One contact sheet, small |
+| One long command that fails at the end | Fast check first (names, missing files, syntax), long work afterwards in the background, written so that it can go on where it stopped |
+| Fixing by guessing | Two failed tries: read the source or search |
+
+## Building
+
+| We saw | It was | Now |
+| :--- | :--- | :--- |
+| "Build done", but old code running | The exit code of a pipe, not of the build | Read the line that says the build succeeded |
+| Half the forest missing | Import stopped at its time limit without anyone noticing | Print how many are left. New things first, changed ones after |
+| Floor invisible | Faces pointing down. Modelling programs show both sides, engines one | Automatic check: ground looks up, closed shapes have positive volume |
+| Grey checkered clothes in pictures | Materials still compiling | Wait until the engine says it's finished, then take the picture |
+| Rain, wind and wetness did nothing | The shared weather values were defined but never set by the game | After adding a value, change it to an extreme and look |
+| Rooms shining like glass | Wetness pushed roughness near 0 | Lower limit in the base material |
+| Two programs fighting for memory | Two copies of the engine open | A lock file, and a check for free memory before starting |
+| A lock left behind after a crash | Nobody removed it | Store the process number in it, and check whether that process lives |
+| Clip looks right, sword misses | Clip and attack times came from different places | Times in one data file, both read it |
+| Feet slide | Speed of walking and speed of the clip differ | Measure the foot on the ground, set the speed from that |
+| Crash only with sound | All tests ran silently | One run with sound after touching sound or plugins |
+| Scene cuts to an empty room | A person, clip or prop in the script that doesn't exist | A list of needed things, compared with what is there, before looking at any scene |
+| A tool's licence was free, its data wasn't | Code and content have separate terms | Read the licence of the code **and** of each model, picture and font, before building on it |
+
+## Judging your own work
+
+- **"It runs" isn't "it's good".** Look at pictures from the player's camera and compare them with a reference.
+- **Say what nobody has tested.** A bot can't feel rhythm, and you can't hear.
+- **One finished room beats ten started ones.** Parts were made for weeks here before the first one stood in the game. Join early.
+- A pretty preview in another program proves nothing about the game.

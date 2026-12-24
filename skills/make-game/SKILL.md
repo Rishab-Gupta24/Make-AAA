@@ -52,6 +52,7 @@ python "${CLAUDE_SKILL_DIR}/scripts/new_project.py" <project folder> --name "<Ga
 Then fill them in:
 
 - Find the genre in `${CLAUDE_SKILL_DIR}/references/genres.md`. It lists the systems you need, the first room, and what a small complete version contains.
+- Choose from `${CLAUDE_SKILL_DIR}/references/features.md` what this game needs.
 - Study the named games with `game-design`.
 - `STORY.md` is theirs. In *build it for me* mode you may propose a story, clearly marked as a proposal.
 - Leave what is unknown visibly empty. A guess that looks like a decision is worse than a gap.
@@ -62,11 +63,11 @@ Show a short summary: the sentence, the first playable piece, the three biggest 
 
 | Stage | You make | Skills |
 | :--- | :--- | :--- |
-| 0 Plan | The files | `game-design`, `story-and-dialogue` |
+| 0 Plan | The files | `game-design`, `story-and-dialogue`, `imagine` |
 | 1 Tests | One tiny experiment for each big risk | `performance`, `unreal-notes` for Unreal |
 | 2 Core room | The main action, in grey blocks, until it is fun | `game-code`, `action-feel`, `playtest` |
 | 3 First piece in grey | One level, race, match or chapter from start to end | `game-design`, `worlds`, `game-ui` |
-| 4 First piece finished | The same piece at final quality | `assets`, `characters`, `animation-from-footage`, `worlds`, `surfaces`, `vehicles`, `game-audio`, `cinematics` |
+| 4 First piece finished | The same piece at final quality | `assets`, `imagine`, `characters`, `character-creator`, `animation-from-footage`, `places`, `worlds`, `surfaces`, `vehicles`, `game-audio`, `cinematics`, `integration` |
 | 5 Production line | Scripts and data that make the next piece faster | `game-code`, `assets` |
 | 6 The rest | Each piece through 3 and 4 | all |
 | 7 Finish and release | Everything in the checklist, then the build | `release`, `performance` |
@@ -74,6 +75,8 @@ Show a short summary: the sentence, the first playable piece, the three biggest 
 `production` holds the gates and what to do when things go wrong. A small game walks through the same stages in one session, with one line for each.
 
 ## 6. The loop, for every box
+
+Before the first one, read `${CLAUDE_SKILL_DIR}/references/mistakes.md` and, if it exists, `docs/MISTAKES.md`. After every solved problem that cost more than a few minutes, add a line to `docs/MISTAKES.md`. It saves the next session that time.
 
 1. **Take one open box.** Say which.
 2. **Load its skill.** Read the numbers it needs from `METRICS.md`.

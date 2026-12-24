@@ -1,0 +1,13 @@
+// node test.js : checks the creator's core without a screen, some seconds
+const S = __dirname + '/../studio/'; require(S + 'data.js'); require(S + 'core.js'); const C = Core; let t = Date.now(), bad = 0; const T = s => { console.log(s.padEnd(34), Date.now() - t, 'ms'); t = Date.now(); }, ok = (x, s) => { if (!x) bad++; console.log(x ? 'ok   ' : 'FAIL ', s); t = Date.now(); };
+(async () => {
+	await C.load(PACK); T('load'); ok(Object.keys(C.control).length > 100, Object.keys(C.control).length + ' shape sliders, points ' + C.level.map(l => l.p.length).join(' / '));
+	ok(Object.values(C.PLACE).every(p => C.onFace(...p)), 'every named place lies on the face');
+	const r = C.fill({ name: 'Test', body: { gender: 1, years: 62 }, life: { worry: .7, grief: .8, weather: .7 }, marks: [{ type: 'scar', kind: 'deep', path: [[1.2, .5], [1.35, .1], [1.5, -.6]] }, { type: 'scar', kind: 'stitched', path: [[-1.5, -.4], [-1, -1]] }, { type: 'burn', kind: 'burn', at: 'right cheek' }] }), V = C.shape(r), P = C.surface(r, V, 2); T('shape and smoothing'); C.normals(C.level[2], P); T('normals');
+	let lo = 9, hi = -9, n = 0; for (let i = 0; i < P.length; i++) { n += P[i] !== P[i]; if (i % 3 === 1) { lo = Math.min(lo, P[i]); hi = Math.max(hi, P[i]); } } ok(!n && hi - lo > 15 && hi - lo < 20, 'body is ' + ((hi - lo) * 10).toFixed(1) + ' cm tall, broken points ' + n);
+	const s = C.draw(r); T('drawing the skin'); let a = 0, b = 0; for (const x of s.h) { a = Math.min(a, x); b = Math.max(b, x); n += x !== x; } ok(!n && a < -.3 && a > -4 && b < 3, `skin height ${a.toFixed(2)} to ${b.toFixed(2)} mm`);
+	const l = C.level[2], Q = Float32Array.from(P), N = C.normals(l, P), e = C.eye(V, 'l'); for (const kind of ['grab', 'inflate', 'dig', 'crease', 'flatten', 'smooth']) { const h = C.brush(P, N, l, [e.c[0], e.c[1] - .4, e.c[2]], [0, 0, .05], { kind, radius: 1, strength: .5 }); ok(h.length > 100, kind + ' moves ' + h.length + ' points'); }
+	const D = P.map((x, i) => x - Q[i]); r.sculpt = C.packSculpt(D); const again = C.surface(JSON.parse(JSON.stringify(r)), V, 2); let d = 0; for (let i = 0; i < P.length; i++) d = Math.max(d, Math.abs(again[i] - P[i])); ok(d < 5e-5, 'saved and loaded sculpting is the same, difference ' + (d * 100).toFixed(4) + ' mm');
+	const g = C.glb(r, {}, 1); T('GLB'); const j = JSON.parse(new TextDecoder().decode(g.subarray(20, 20 + new DataView(g.buffer).getUint32(12, true)))); ok(j.skins[0].joints.length === 53 && j.meshes[0].extras.targetNames.length > 40, `GLB ${(g.length / 1e6).toFixed(1)} MB, ${j.skins[0].joints.length} bones, ${j.meshes[0].extras.targetNames.length} expressions`);
+	if (process.argv[2]) require('fs').writeFileSync(process.argv[2], g); console.log(bad ? bad + ' FAILED' : 'ALL GOOD'); process.exit(bad ? 1 : 0);
+})();

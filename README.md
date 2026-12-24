@@ -52,6 +52,10 @@ You choose how to work. **Together:** Claude stops at every gate. **Build it for
 
 | Skill | Helps with |
 | :--- | :--- |
+| `make-aaa` | **Type `/make-aaa` and your idea in one line.** Claude becomes writer, director, designer and developer in turn |
+| `imagine` | Stepping inside a character at one moment, and designing from what is felt there |
+| `character-creator` | Our own free character creator: body, face sculpting, wrinkles, scars, expressions, rigged model |
+| `places` | Building any scene in eight steps, from model to picture finish, with a mood |
 | `make-game` | Leads the whole job. Engine choice, what each genre needs, templates, the list for a finished game |
 | `production` | Stages, gates, decisions, staying on course |
 | `game-design` | Studying other games, loop, difficulty, bosses, levels, open worlds |
@@ -64,6 +68,7 @@ You choose how to work. **Together:** Claude stops at every gate. **Build it for
 | `worlds` | Land, buildings, light |
 | `surfaces` | Footsteps, mud, water, tracks, bending grass |
 | `vehicles` | Cars, carts, boats, aircraft, mounts |
+| `integration` | Joining all parts without chaos: contract, order, checks |
 | `cinematics` | Shot lists, timing, lenses, skipping safely |
 | `game-audio` | Sound, music, voices |
 | `assets` | Making, finding and importing, licences |
@@ -80,6 +85,7 @@ Python 3 is needed. All but the first and the last also need `numpy` or `Pillow`
 
 | Script | Does |
 | :--- | :--- |
+| `character-creator/scripts/creator.py` | Opens the character creator, or makes pictures and a model from a recipe. Needs Chrome or Edge |
 | `make-game/scripts/new_project.py` | Puts the plan files into your project. Never overwrites |
 | `animation-from-footage/scripts/fast_moments.py` | Finds the fast moments in a video |
 | `animation-from-footage/scripts/strip.py` | Puts every frame of a move on one sheet |
@@ -94,6 +100,10 @@ One small script at the start of a session, [hooks/session-start.sh](hooks/sessi
 ## Not included
 
 No game assets, footage, engine files or music. The numbers in the guides are starting points: play, then change them. Check prices, licences and shop rules yourself, because they change.
+
+## Thanks
+
+The character creator stands on the [MakeHuman](https://static.makehumancommunity.org/) body, shapes, skeleton and skins, all CC0, with expressions by Mika Suominen, also CC0. [Humanoit](https://github.com/azakhary/humanoit) by Avetis Zakharyan (MIT) was the inspiration. None of its code or data is included.
 
 ## Licence
 
