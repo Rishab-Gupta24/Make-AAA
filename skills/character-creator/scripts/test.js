@@ -1,5 +1,5 @@
 // node test.js : checks the creator's core without a screen, some seconds
-const S = __dirname + '/../studio/'; require(S + 'data.js'); require(S + 'core.js'); const C = Core; let t = Date.now(), bad = 0; const T = s => { console.log(s.padEnd(34), Date.now() - t, 'ms'); t = Date.now(); }, ok = (x, s) => { if (!x) bad++; console.log(x ? 'ok   ' : 'FAIL ', s); t = Date.now(); };
+const S = __dirname + '/../studio/'; require(S + 'data.js'); require(S + 'core.js'); require(S + 'anatomy.js'); const C = Core; let t = Date.now(), bad = 0; const T = s => { console.log(s.padEnd(34), Date.now() - t, 'ms'); t = Date.now(); }, ok = (x, s) => { if (!x) bad++; console.log(x ? 'ok   ' : 'FAIL ', s); t = Date.now(); };
 (async () => {
 	await C.load(PACK); T('load'); ok(Object.keys(C.control).length > 100, Object.keys(C.control).length + ' shape sliders, points ' + C.level.map(l => l.p.length).join(' / '));
 	ok(Object.values(C.PLACE).every(p => C.onFace(...p)), 'every named place lies on the face');

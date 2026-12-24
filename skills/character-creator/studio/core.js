@@ -73,8 +73,8 @@ C.normals = (l, P) => {
 };
 
 // ---------------------------------------------------------------- the person
-C.blank = () => ({ name: 'Nobody', why: '', body: { gender: 1, years: 35, muscle: .5, weight: .5, height: 0, race: { asian: 1, african: 0, caucasian: 0 } }, life: {}, shape: {}, skin: { photo: 'auto', tone: .35, warmth: .5, red: .3, spots: .2, pores: .5, oil: .4, stubble: 0, brow: .8, browColour: '#17110d', hairColour: '#17110d' }, eyes: { colour: '#3b2415', red: .15 }, marks: [], sculpt: null, seed: 7 });
-C.fill = r => { const b = C.blank(); for (const k of ['body', 'skin', 'eyes']) r[k] = Object.assign(b[k], r[k] || {}); r.body.race = Object.assign({ asian: 0, african: 0, caucasian: 0 }, r.body.race); return Object.assign(b, r); };
+C.blank = () => ({ name: 'Nobody', why: '', body: { gender: 1, years: 35, muscle: .5, weight: .5, height: 0, race: { asian: 1, african: 0, caucasian: 0 } }, life: {}, shape: {}, skin: { photo: 'auto', tone: .35, warmth: .5, red: .3, spots: .2, pores: .5, oil: .4, stubble: 0, brow: .8, browColour: '#17110d', hairColour: '#17110d' }, eyes: { colour: '#3b2415', red: .15 }, anatomy: { bone: 1, muscle: 1, tendon: 1, fat: 1, plane: 1, age: 1, vein: 1, uneven: .5, forms: {} }, marks: [], sculpt: null, seed: 7 });
+C.fill = r => { const b = C.blank(); for (const k of ['body', 'skin', 'eyes', 'anatomy']) if (r[k] !== null) r[k] = Object.assign(b[k], r[k] || {}); r.body.race = Object.assign({ asian: 0, african: 0, caucasian: 0 }, r.body.race); return Object.assign(b, r); };
 /** What a life does to a face. Each value 0 to 1. The lists say which lines and shapes it becomes. */
 C.LIFE = { worry: 'Worry', anger: 'Anger', laughter: 'Laughter', grief: 'Grief', contempt: 'Contempt', tired: 'Sleeplessness', hunger: 'Hunger', weather: 'Sun, wind, cold' };
 C.lived = r => {
@@ -100,24 +100,26 @@ C.shape = (r, expression = {}) => {
 	}
 	const lived = C.lived(r), all = {}; for (const s of [lived.shape, r.shape]) for (const k in s) all[k] = (all[k] || 0) + s[k];
 	for (const k in all) { const [n, side] = k.split('@'), c = C.control[n], x = all[k]; if (!c) continue; if (c.neg.length) { for (const [t, s] of x < 0 ? c.neg : c.pos) if (!side || !s || s === side) add(t, Math.abs(x)); } else for (const [t, s] of c.pos) if (!side || !s || s === side) add(t, x); }
+	// nobody is even: each seed makes its own small differences between left and right
+	if (r.anatomy && r.anatomy.uneven) { const R = C.random((r.seed || 1) * 77); for (const k in C.control) if (k.startsWith('asym/asym-')) for (const [t] of C.control[k].pos) add(t, (R() ** 2) * r.anatomy.uneven * .34); add('face/browOuterUpLeft', (R() - .3) * .12 * r.anatomy.uneven); add('face/browDownRight', R() * .12 * r.anatomy.uneven); }
 	for (const s of [lived.face, expression]) for (const k in s) add('face/' + k, s[k]);
 	return V;
 };
-C.surface = (r, V, level = 2) => { let P = V.subarray(0, 13380 * 3); if (level > 0) P = round(C.L1, P); if (level > 1) P = round(C.L2, P); else P = Float32Array.from(P); const d = r.sculpt; if (d) for (let i = 0; i < d.i.length && d.i[i] < P.length / 3; i++) for (let k = 0; k < 3; k++) P[3 * d.i[i] + k] += d.d[3 * i + k]; return P; };
+C.surface = (r, V, level = 2) => { let P = V.subarray(0, 13380 * 3); if (level > 0) P = round(C.L1, P); if (level > 1) P = round(C.L2, P); else P = Float32Array.from(P); if (G.Anatomy) Anatomy.apply(r, P, level); const d = r.sculpt; if (d) for (let i = 0; i < d.i.length && d.i[i] < P.length / 3; i++) for (let k = 0; k < 3; k++) P[3 * d.i[i] + k] += d.d[3 * i + k]; return P; };
 C.middle = (V, list) => { const o = [0, 0, 0]; for (const i of list) for (let k = 0; k < 3; k++) o[k] += V[3 * i + k] / list.length; return o; };
 C.eye = (V, s) => { const c = C.middle(V, C.meta.eyes[s]); let r = 0; for (const i of C.meta.eyes[s]) r += Math.hypot(V[3 * i] - c[0], V[3 * i + 1] - c[1], V[3 * i + 2] - c[2]) / C.meta.eyes[s].length; return { c, r }; };
 
 // ---------------------------------------------------------------- the skin as a map: each dot of the texture knows its place on a standard face
 const N = C.size = 2048;
 function atlas() {
-	const r = C.fill({ body: { gender: .5, years: 30, race: { asian: 1, african: 1, caucasian: 1 } } }); r.life = {}; const V = C.shape(r), P = C.surface(r, V, 1), l = C.level[1], el = C.eye(V, 'l').c, mo = C.middle(V, C.meta.mouth);
+	const r = C.fill({ body: { gender: .5, years: 30, race: { asian: 1, african: 1, caucasian: 1 } }, anatomy: null }); r.life = {}; const V = C.shape(r), P = C.surface(r, V, 1), l = C.level[1], el = C.eye(V, 'l').c, mo = C.middle(V, C.meta.mouth);
 	C.ex = el[0]; C.ey = el[1]; C.up = el[1] - mo[1];
 	// MakeHuman's own mouth point lies at the nose. The lips meet where an opening jaw parts them.
-	{ const t = C.target['face/jawOpen'], move = new Float32Array(V.length); let i = 0, most = 0, y = -9; for (let q = 0; q < t.gap.length; q++) { i += t.gap[q]; move[i] = t.d[3 * q + 1] * t.s; if (Math.abs(V[3 * i]) < .06) most = Math.min(most, move[i]); } for (let k = 0; k < 13380; k++) if (Math.abs(V[3 * k]) < .06 && V[3 * k + 2] > el[2] + .1 && move[k] < most * .45) y = Math.max(y, V[3 * k + 1]); C.em = el[1] - y; } C.std = { P, l }; C.stdV = V; // The face's own piece of the texture: teeth, gums and body lie elsewhere
+	{ const t = C.target['face/jawOpen'], move = new Float32Array(V.length); let i = 0, most = 0, y = -9; for (let q = 0; q < t.gap.length; q++) { i += t.gap[q]; move[i] = t.d[3 * q + 1] * t.s; if (Math.abs(V[3 * i]) < .06) most = Math.min(most, move[i]); } for (let k = 0; k < 13380; k++) if (Math.abs(V[3 * k]) < .06 && V[3 * k + 2] > el[2] + .1 && move[k] < most * .45) y = Math.max(y, V[3 * k + 1]); C.em = el[1] - y; } C.std = { P, l, r }; C.stdV = V; // The face's own piece of the texture: teeth, gums and body lie elsewhere
 	const up = Int32Array.from({ length: l.uv.length / 2 }, (_, i) => i), top = i => { while (up[i] !== i) i = up[i] = up[up[i]]; return i; }; for (let i = 0; i < l.u.length; i += 4) for (let k = 1; k < 4; k++) up[top(l.u[i + k])] = top(l.u[i]);
 	let nose = 0; for (let i = 0; i < l.f.length; i++) if (P[3 * l.f[i] + 1] > mo[1] - .3 && P[3 * l.f[i] + 2] > P[3 * l.f[nose] + 2]) nose = i; const own = top(l.u[nose]); let b = [9, 9, -9, -9];
 	for (let i = 0; i < l.f.length; i++) { const p = l.f[i]; if (top(l.u[i]) === own && P[3 * p + 2] > .25 && P[3 * p + 1] > C.ey - C.em * 2.3) { const u = l.uv[2 * l.u[i]], v = 1 - l.uv[2 * l.u[i] + 1]; b = [Math.min(b[0], u), Math.min(b[1], v), Math.max(b[2], u), Math.max(b[3], v)]; } }
-	C.faceRect = b; C.map = { face: positions(b, N), body: null };
+	C.faceRect = b; C.map = { face: positions(b, N), body: null }; lids(V); zones(); if (G.Anatomy) Anatomy.build();
 }
 C.positions = positions; function positions(rect, n) {
 	const { P, l } = C.std, o = new Float32Array(n * n * 3).fill(NaN), sx = n / (rect[2] - rect[0]), sy = n / (rect[3] - rect[1]), T = l.tri, X = i => (l.st[2 * i] - rect[0]) * sx, Y = i => (l.st[2 * i + 1] - rect[1]) * sy;
@@ -149,10 +151,11 @@ C.place = p => { if (Array.isArray(p)) return C.onFace(p[0], p[1]); if (p && p.u
 
 // ---------------------------------------------------------------- drawing on the skin
 /** height: 4 layers in mm (always, brow raised, frown, smile). ink: colour that lies on the skin, last value how much. shine: change of roughness. */
-C.sheet = m => ({ m, h: new Float32Array(m.n * m.n * 4), ink: new Float32Array(m.n * m.n * 4), shine: new Float32Array(m.n * m.n) });
-function curve(p, steps) { const o = [], q = i => p[clamp(i, 0, p.length - 1)]; if (p.length < 2) return p.slice(); for (let i = 0; i < p.length - 1; i++) for (let s = 0; s < steps; s++) { const t = s / steps, a = q(i - 1), b = q(i), c = q(i + 1), d = q(i + 2); o.push([0, 1].map(k => .5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t * t * t))); } o.push(p[p.length - 1]); return o; }
+C.sheet = m => ({ m, c: m.grid ? 1 : 4, h: new Float32Array(m.n * m.n * (m.grid ? 1 : 4)), ink: new Float32Array(m.n * m.n * 4), shine: new Float32Array(m.n * m.n) });
+function curve(p, steps) { const o = [], q = i => p[clamp(i, 0, p.length - 1)]; if (p.length < 2) return p.slice(); for (let i = 0; i < p.length - 1; i++) for (let s = 0; s < steps; s++) { const t = s / steps, a = q(i - 1), b = q(i), c = q(i + 1), d = q(i + 2); o.push(b.map((_, k) => .5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t * t * t))); } o.push(p[p.length - 1]); return o; }
 /** Calls dot(index, distance in mm, 0 to 1 along the line, side in mm) for all dots within reach mm of a line on the skin. */
-function along(sheet, uvs, reach, dot, steps = 8) {
+C.along = along; function along(sheet, uvs, reach, dot, steps = 8) {
+	if (sheet.m.grid) return around(sheet, uvs, reach, dot, steps);
 	const { rect, n, o } = sheet.m, X = p => (p[0] - rect[0]) / (rect[2] - rect[0]) * n, Y = p => (p[1] - rect[1]) / (rect[3] - rect[1]) * n, at = (x, y) => { x = clamp(Math.floor(x), 0, n - 1); y = clamp(Math.floor(y), 0, n - 1); const j = 3 * (y * n + x); return [o[j], o[j + 1], o[j + 2]]; };
 	const pts = curve(uvs.filter(Boolean), steps).map(p => [X(p), Y(p)]).filter(p => p[0] >= 0 && p[1] >= 0 && p[0] < n && p[1] < n), q = pts.map(p => at(...p)); if (!pts.length) return;
 	const near = 2; let dens = 0, c = 0; for (const p of pts) { const a = at(p[0] - near, p[1]), b = at(p[0] + near, p[1]), d = at(p[0], p[1] - near), e = at(p[0], p[1] + near), s = Math.min(Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]), Math.hypot(d[0] - e[0], d[1] - e[1], d[2] - e[2])); if (s > 1e-6) { dens = Math.max(dens, 2 * near / s / 100); c++; } } if (!c) return;
@@ -164,49 +167,77 @@ function along(sheet, uvs, reach, dot, steps = 8) {
 	}
 	for (const [k, w] of best) dot(k, w[0], w[1], w[2], total * 100);
 }
-const ink = (s, k, c, a) => { a = clamp(a); const j = 4 * k, i = s.ink, z = i[j + 3]; for (let q = 0; q < 3; q++) i[j + q] = i[j + q] * (1 - a) + c[q] * a; i[j + 3] = z + a * (1 - z); }, rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+const ink = C.ink = (s, k, c, a) => { a = clamp(a); const j = 4 * k, i = s.ink, z = i[j + 3]; for (let q = 0; q < 3; q++) i[j + q] = i[j + q] * (1 - a) + c[q] * a; i[j + 3] = z + a * (1 - z); }, rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
 C.rgb = rgb;
+/** The same on the whole body, searched in space instead of on the picture, so that a line may cross the seams of the texture. */
+function around(sheet, path, reach, dot, steps) {
+	const { n, o, grid: g } = sheet.m, ok = path.filter(Boolean).map(p => p.length > 2 ? p : bodyPoint(sheet.m, p)).filter(Boolean); if (!ok.length) return; const q = curve(ok, steps), R = reach / 100, best = new Map(), L = [0]; for (let i = 1; i < q.length; i++) L.push(L[i - 1] + Math.hypot(q[i][0] - q[i - 1][0], q[i][1] - q[i - 1][1], q[i][2] - q[i - 1][2])); const total = L[L.length - 1] || 1e-6;
+	for (let i = 0; i < Math.max(1, q.length - 1); i++) { const A = q[i], B = q[Math.min(i + 1, q.length - 1)], D = B.map((x, k) => x - A[k]), ll = D[0] ** 2 + D[1] ** 2 + D[2] ** 2 || 1e-12, lo = A.map((x, k) => g.at(Math.min(x, B[k]) - R, k)), hi = A.map((x, k) => g.at(Math.max(x, B[k]) + R, k)), a = g.near(A), b = g.near(B), ux = b % n - a % n, uy = (b / n | 0) - (a / n | 0);
+		for (let z = lo[2]; z <= hi[2]; z++) for (let y = lo[1]; y <= hi[1]; y++) for (let x = lo[0]; x <= hi[0]; x++) for (let k = g.head[g.id(x, y, z)]; k >= 0; k = g.next[k]) { const j = 3 * k, px = o[j] - A[0], py = o[j + 1] - A[1], pz = o[j + 2] - A[2], t = clamp((px * D[0] + py * D[1] + pz * D[2]) / ll), d = Math.hypot(px - t * D[0], py - t * D[1], pz - t * D[2]) * 100; if (d > reach) continue; const w = best.get(k); if (!w || d < w[0]) best.set(k, [d, (L[i] + t * ((L[i + 1] || L[i]) - L[i])) / total, ux * ((k / n | 0) - (a / n | 0)) - uy * (k % n - a % n) < 0 ? -d : d]); } }
+	for (const [k, w] of best) dot(k, w[0], w[1], w[2], total * 100);
+}
+const bodyPoint = (m, [u, v]) => { const j = 3 * (clamp(v * m.n | 0, 0, m.n - 1) * m.n + clamp(u * m.n | 0, 0, m.n - 1)); return m.o[j] === m.o[j] ? [m.o[j], m.o[j + 1], m.o[j + 2]] : null; };
+/** Map of the whole body, made when first needed. */
+C.bodyMap = () => {
+	if (C.map.body) return C.map.body; const m = positions([0, 0, 1, 1], 2048), o = m.o, S = .14, lo = [-6, -8.6, -1.6], z = [86, 124, 40], g = m.grid = { head: new Int32Array(z[0] * z[1] * z[2]).fill(-1), next: new Int32Array(m.n * m.n).fill(-1), at: (x, k) => clamp(Math.floor((x - lo[k]) / S), 0, z[k] - 1), id: (x, y, w) => (w * z[1] + y) * z[0] + x };
+	for (let k = 0; k < m.n * m.n; k++) { const j = 3 * k; if (o[j] !== o[j]) continue; const c = g.id(g.at(o[j], 0), g.at(o[j + 1], 1), g.at(o[j + 2], 2)); g.next[k] = g.head[c]; g.head[c] = k; }
+	g.near = p => { let b = 1e9, r = 0; const c = p.map((x, k) => g.at(x, k)); for (let e = 0; e < 3 && b > 1e8; e++) for (let w = Math.max(0, c[2] - e); w <= Math.min(z[2] - 1, c[2] + e); w++) for (let y = Math.max(0, c[1] - e); y <= Math.min(z[1] - 1, c[1] + e); y++) for (let x = Math.max(0, c[0] - e); x <= Math.min(z[0] - 1, c[0] + e); x++) for (let k = g.head[g.id(x, y, w)]; k >= 0; k = g.next[k]) { const j = 3 * k, d = (o[j] - p[0]) ** 2 + (o[j + 1] - p[1]) ** 2 + (o[j + 2] - p[2]) ** 2; if (d < b) { b = d; r = k; } } return r; };
+	return C.map.body = m;
+};
+/** Where the lids really end, measured on the body: for lashes, the wet rim, the thickness of the lid. */
+function lids(V) { const e = C.eye(V, "l"), m = C.map.face, z = (a, b) => { const q = C.onFace(a, b); if (!q) return -9; const x = clamp((q[0] - m.rect[0]) / (m.rect[2] - m.rect[0]) * m.n | 0, 0, m.n - 1), y = clamp((q[1] - m.rect[1]) / (m.rect[3] - m.rect[1]) * m.n | 0, 0, m.n - 1); return m.o[3 * (y * m.n + x) + 2]; }; C.lid = { up: [], low: [] }; for (let a = .5; a <= 1.56; a += .066) for (const [k, s] of [["up", 1], ["low", -1]]) for (let i = 0; i < 60; i++) { const b = s * i * .006, dx = (a - 1) * C.ex, dy = b * (b > 0 ? C.up : C.em), q = e.r * e.r - dx * dx - dy * dy, zz = z(a, b); if (zz > e.c[2] + (q > 0 ? Math.sqrt(q) : 0) - .012) { if (i > 1) C.lid[k].push([a, b]); break; } } }
+/** Skin differs by place: open pores on nose and inner cheeks, fine ones on the forehead, crossed lines under the eyes, oil in the middle. */
+function zones() { const { n, o } = C.map.face, z = C.zone = new Uint8Array(n * n * 4), E = (x, w) => Math.exp(-((x / w) ** 2)); for (let k = 0; k < n * n; k++) { const X = o[3 * k]; if (X !== X) { z[4 * k + 1] = 190; continue; } const a = Math.abs(X / C.ex), y = o[3 * k + 1] - C.ey, b = y / (y > 0 ? C.up : C.em), f = smooth(.3, .8, o[3 * k + 2]), nose = E(a, .5) * E(b + .5, .28), cheek = E(a - .95, .42) * E(b + .58, .26), eye = E(a - 1, .75) * E(b + .05, .24), lip = E(a, .85) * E(b + 1.0, .15), brow = E(a, 1.1) * E(b - .85, .5); z[4 * k] = 255 * clamp((nose * 1.1 + cheek * .9 + .22 * brow + .25 * E(a, .5) * E(b + 1.5, .2) + .08) * (1 - eye) * (1 - lip)) * f; z[4 * k + 1] = 255 * clamp(.8 * (1 - .9 * eye) * (1 - lip)); z[4 * k + 2] = 255 * clamp(Math.max(E(a, .42) * smooth(-.75, -.45, b), brow * .85, lip, cheek * .55)) * f; z[4 * k + 3] = 255 * clamp(eye * 1.2) * f; } }
 /** A wrinkle isn't a scratch: a soft valley, a raised edge on both sides, uneven, thin at the ends. */
 C.wrinkle = (s, path, { depth = .3, width = .8, layer = 0, seed = 1, ends = .22 } = {}) => along(s, path, width * 4.5, (k, d, t, side, len) => {
 	const w = width * (.75 + .5 * noise(t * len / 5 + seed, seed)), a = 1.9 * depth * smooth(0, ends, t) * smooth(1, 1 - ends, t) * (.55 + .75 * noise(t * len / 3.5 + seed * 7, 3)), q = d / w;
-	s.h[4 * k + layer] += a * (-Math.exp(-q * q) + .42 * Math.exp(-((q - 2) ** 2) / 1.3)); if (layer === 0 || depth > .2) ink(s, k, [.30, .13, .10], .09 * a / Math.max(depth, .01) * clamp(depth * 2) * Math.exp(-q * q));
+	s.h[s.c * k + layer] += a * (-Math.exp(-q * q) + .42 * Math.exp(-((q - 2) ** 2) / 1.3)); if (layer === 0) ink(s, k, [.30, .13, .10], .09 * a / Math.max(depth, .01) * clamp(depth * 2) * Math.exp(-q * q));
 });
 C.SCAR = { cut: 'Clean cut, healed well', deep: 'Deep cut, healed alone', torn: 'Torn, wide', stitched: 'Stitched', fresh: 'Fresh', burn: 'Burn' };
 C.scar = (s, path, { kind = 'cut', width = 1.6, depth = .4, age = .7, seed = 3 } = {}) => {
 	const K = { cut: [1, .5, -.4], deep: [1.4, 1, -1], torn: [2.6, .8, .5], stitched: [1.3, .8, .45], fresh: [1.1, 1.2, -1], burn: [1, 1, .6] }[kind] || [1, .5, -.4], W = width * K[0] / 2, pale = [.80, .62, .55], pink = [.70, .36, .32], c = kind === 'fresh' ? [.42, .05, .04] : pale.map((x, i) => mix(pink[i], x, age));
 	along(s, path, W * 3.6 + 1.5, (k, d, t, side, len) => {
 		const j = side + W * .8 * (noise(t * len / 3 + seed, 1) - .5), e = smooth(0, .1, t) * smooth(1, .88, t), w = W * (.55 + .8 * noise(t * len / 4 + seed * 3, 5)) * (.35 + .65 * e) + .08, q = Math.abs(j) / w, core = Math.exp(-(q ** 4)), rim = Math.exp(-((q - 1.5) ** 2) * 3), lump = noise(t * len / 1.1, side / .9 + seed);
-		s.h[4 * k] += e * depth * (K[2] * core * (.7 + .6 * lump) + .45 * rim); ink(s, k, c, e * (.72 * core + .22 * rim) * (.75 + .4 * lump)); s.shine[k] -= .22 * core * e * (kind === 'fresh' ? 1.4 : 1);
+		s.h[s.c * k] += e * depth * (K[2] * core * (.7 + .6 * lump) + .45 * rim); ink(s, k, c, e * (.72 * core + .22 * rim) * (.75 + .4 * lump)); s.shine[k] -= .22 * core * e * (kind === 'fresh' ? 1.4 : 1);
 		if (kind !== 'fresh') ink(s, k, [.62, .30, .26], .16 * e * (1 - age) * Math.exp(-q * q / 14)); else ink(s, k, [.55, .14, .12], .35 * e * Math.exp(-q * q / 9));
 	});
-	if (kind === 'stitched') { const p = curve(path, 8); for (let i = 5; i < p.length - 3; i += 5) { const a = p[i - 1], b = p[i + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, z = .0026 * width, x = -(b[1] - a[1]) / L * z, y = (b[0] - a[0]) / L * z; for (const q of [-1, 1]) along(s, [[p[i][0], p[i][1]], [p[i][0] + x * q, p[i][1] + y * q]], 1.4, (k, d) => { const g = Math.exp(-((d / .45) ** 2)); s.h[4 * k] -= .16 * g; ink(s, k, c, .5 * g); }, 3); } }
+	if (kind === 'stitched') { const p = curve(path, 8); for (let i = 5; i < p.length - 3; i += 5) { const a = p[i - 1], b = p[i + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, z = .0026 * width, x = -(b[1] - a[1]) / L * z, y = (b[0] - a[0]) / L * z; for (const q of [-1, 1]) along(s, [[p[i][0], p[i][1]], [p[i][0] + x * q, p[i][1] + y * q]], 1.4, (k, d) => { const g = Math.exp(-((d / .45) ** 2)); s.h[s.c * k] -= .16 * g; ink(s, k, c, .5 * g); }, 3); } }
 };
 C.PATCH = { bruise: 'Bruise', burn: 'Burned skin', mole: 'Mole', dirt: 'Dirt', blood: 'Blood', red: 'Redness', pock: 'Pock marks' };
 C.patch = (s, uv, { kind = 'dirt', radius = 12, strength = .7, age = .5, seed = 5 } = {}) => along(s, [uv], radius * 1.3, (k, d) => {
 	const o = s.m.o, x = o[3 * k] * 100, y = o[3 * k + 1] * 100, n1 = noise(x / 6 + seed, y / 6), n2 = noise(x / 1.6, y / 1.6 + seed), q = d / radius + (n1 - .5) * .7, a = strength * smooth(1, .45, q);
-	if (kind === 'mole') { const g = Math.exp(-((d / (radius * .7)) ** 4)); s.h[4 * k] += .5 * g; ink(s, k, [.17, .08, .05], .85 * g * strength); }
-	else if (kind === 'burn') { const f = noise(x / 2.4 + seed, y / 5) + .5 * noise(x / .8, y / 1.5); s.h[4 * k] += a * (f - .75) * .9; ink(s, k, [mix(.60, .82, age), mix(.26, .62, age), mix(.23, .55, age)], a * (.45 + .5 * n2)); s.shine[k] -= .25 * a * n1; }
+	if (kind === 'mole') { const g = Math.exp(-((d / (radius * .7)) ** 4)); s.h[s.c * k] += .5 * g; ink(s, k, [.17, .08, .05], .85 * g * strength); }
+	else if (kind === 'burn') { const f = noise(x / 2.4 + seed, y / 5) + .5 * noise(x / .8, y / 1.5); s.h[s.c * k] += a * (f - .75) * .9; ink(s, k, [mix(.60, .82, age), mix(.26, .62, age), mix(.23, .55, age)], a * (.45 + .5 * n2)); s.shine[k] -= .25 * a * n1; }
 	else if (kind === 'bruise') ink(s, k, [mix(.25, .50, age), mix(.09, .42, age), mix(.24, .16, age)], a * .6 * (.5 + n1)); else if (kind === 'blood') { ink(s, k, [.24, .015, .01], a * smooth(.35, .6, n1 + .25 * n2)); s.shine[k] -= .3 * a * smooth(.35, .6, n1); }
-	else if (kind === 'red') ink(s, k, [.68, .24, .19], a * .4 * (.5 + n1)); else if (kind === 'pock') { const g = smooth(.62, .8, n2) * a; s.h[4 * k] -= .55 * g; } else { ink(s, k, [.13, .09, .06], a * .75 * smooth(.25, .7, n1 * .6 + n2 * .5)); s.shine[k] += .2 * a; }
+	else if (kind === 'red') ink(s, k, [.68, .24, .19], a * .4 * (.5 + n1)); else if (kind === 'pock') { const g = smooth(.62, .8, n2) * a; s.h[s.c * k] -= .55 * g; } else { ink(s, k, [.13, .09, .06], a * .75 * smooth(.25, .7, n1 * .6 + n2 * .5)); s.shine[k] += .2 * a; }
 }, 1);
 const both = p => [p, p.map(([a, b]) => [-a, b])];
 /** Everything the recipe says about skin, drawn on a sheet. */
+/** On which map does a mark lie? Names of body parts: { on: 'forearm', side: 'left', path: [[t, angle], ...] } */
+C.onBody = q => { if (q.on && q.on !== 'face') return true; const p = (q.path || [q.at])[0]; if (!p || !p.uv) return false; const [u, v] = p.uv, m = C.map.face, R = m.rect, x = (u - R[0]) / (R[2] - R[0]) * m.n | 0, y = (v - R[1]) / (R[3] - R[1]) * m.n | 0; return !(x >= 0 && y >= 0 && x < m.n && y < m.n && m.o[3 * (y * m.n + x)] === m.o[3 * (y * m.n + x)]); };
+function marks(r, s) {
+	const body = !!s.m.grid; for (const q of r.marks || []) { if (C.onBody(q) !== body) continue; const path = (q.path || [q.at]).map(p => { if (!q.on || q.on === 'face') return C.place(p); const x = Anatomy.at(q.on, p); if (!x) return null; const k = s.m.grid.near([x.p[0] * (q.side === 'right' ? -1 : 1), x.p[1], x.p[2]]); return [(k % s.m.n + .5) / s.m.n, ((k / s.m.n | 0) + .5) / s.m.n]; }).filter(Boolean); if (!path.length) continue; const opt = Object.assign({ seed: r.seed + path[0][0] * 100 }, q);
+		if (q.type === 'scar') C.scar(s, path, opt); else if (q.type === 'wrinkle') C.wrinkle(s, path, opt); else C.patch(s, path[0], opt); }
+}
+/** Veins, creases and marks of the body, on its own map. */
+C.drawBody = r => { const m = C.bodyMap(), s = C.bodySheet = C.bodySheet || C.sheet(m); s.h.fill(0); s.ink.fill(0); s.shine.fill(0); if (r.anatomy && G.Anatomy) Anatomy.skin(r, s); marks(r, s); for (let i = 0; i < m.to.length; i++) { const a = m.to[i], b = m.from[i]; s.h[a] = s.h[b]; s.shine[a] = s.shine[b]; for (let q = 0; q < 4; q++) s.ink[4 * a + q] = s.ink[4 * b + q]; } return s; };
 C.draw = (r, m = C.map.face) => {
 	const s = C.sheet(m), R = C.random(r.seed || 1), L = C.lived(r), l = Object.assign({}, L.lines, r.lines), j = x => (R() - .5) * x, W = (p, o) => C.wrinkle(s, p.map(([a, b]) => C.onFace(a + j(.05), b + j(.02))), Object.assign({ seed: R() * 99 }, o)), face = m === C.map.face, sk = r.skin, o = m.o, n = m.n;
 	if (face) {
 		// All over: colour that isn't even, spots, tired eyes, stubble
-		const red = sk.red + L.skin.red, spots = clamp(sk.spots * .6 + L.skin.spots * .6), dark = L.skin.dark, st = sk.stubble || 0, hair = rgb(sk.hairColour);
+		const b_ = r.body.gender, red = sk.red + L.skin.red, spots = clamp(sk.spots * .6 + L.skin.spots * .6), dark = L.skin.dark, st = sk.stubble || 0, hair = rgb(sk.hairColour);
 		for (let y = 0, k = 0; y < n; y++) for (let x = 0; x < n; x++, k++) {
-			const X = o[3 * k]; if (X !== X) continue; const a = Math.abs(X / C.ex), b = (o[3 * k + 1] - C.ey) / (o[3 * k + 1] > C.ey ? C.up : C.em), z = o[3 * k + 2], u = X * 100, v = o[3 * k + 1] * 100, g = noise(u / 7, v / 7), front = smooth(.2, .8, z); if (!front) continue;
+			const X = o[3 * k]; if (X !== X) continue; const a = Math.abs(X / C.ex), b = (o[3 * k + 1] - C.ey) / (o[3 * k + 1] > C.ey ? C.up : C.em), z = o[3 * k + 2], u = (X - Math.sign(X) * z * .9) * 100, v = o[3 * k + 1] * 100, g = noise(u / 7, v / 7), front = smooth(.2, .8, z); if (!front) continue;
 			const warm = Math.exp(-((a - 1.35) ** 2) * 2.2 - ((b + .55) ** 2) * 9) + Math.exp(-(a ** 2) * 9 - ((b + .5) ** 2) * 16) + .5 * Math.exp(-(a ** 2) * 6 - ((b + 1.6) ** 2) * 14); ink(s, k, [.74, .27, .20], red * .34 * warm * (.5 + g) * front);
+			const T = (1 - .7 * sk.tone) * front; ink(s, k, [.80, .62, .40], .10 * T * Math.exp(-(a ** 2) * .5 - ((b - .8) ** 2) * 4)); ink(s, k, [.36, .40, .42], T * ((.05 + .11 * b_) * Math.exp(-((a / 1.7) ** 4) - (((b + 1.35) / .42) ** 4)) + .06 * Math.exp(-((a - .95) ** 2) * 4 - ((b + .2) ** 2) * 50))); s.shine[k] -= .13 * C.zone[4 * (n === N ? k : (2 * y * N + 2 * x)) + 2] / 255 * (.4 + sk.oil); s.shine[k] += .05 * smooth(-.9, -1.3, b);
 			if (dark) ink(s, k, [.26, .13, .17], dark * .5 * Math.exp(-((a - .92) ** 2) * 3.4 - ((b + .22 - .06 * (a - 1) ** 2) ** 2) * 60));
 			if (spots) { const q = noise(u / 1.9 + 50, v / 1.9), big = noise(u / 6 + 9, v / 6); ink(s, k, [.36, .20, .12], spots * .45 * smooth(.80 - .1 * spots, .92, q) * smooth(.35, .7, big) * front); }
-			if (st) { const lip = Math.exp(-((a / 1.0) ** 6) - (((b + .70) / .13) ** 4)), mouth = Math.exp(-((a / .95) ** 6) - (((b + 1.0) / .16) ** 4)), jaw = smooth(-.55 - .55 * smooth(1.7, .9, a), -1.0 - .3 * smooth(1.7, .9, a), b) * smooth(-1.95, -1.6, b), h = Math.max(lip, jaw * (1 - mouth)) * front; if (h > .02) { const f = noise(u / .42, v / .42); ink(s, k, hair, st * h * (.26 + .8 * smooth(.52, .75, f))); s.h[4 * k] += st * h * .05 * smooth(.6, .85, f); } }
+			if (st) { const lip = Math.exp(-((a / 1.0) ** 6) - (((b + .70) / .13) ** 4)), mouth = Math.exp(-((a / .95) ** 6) - (((b + 1.0) / .16) ** 4)), jaw = smooth(-.55 - .55 * smooth(1.7, .9, a), -1.0 - .3 * smooth(1.7, .9, a), b) * smooth(-1.95, -1.6, b), h = Math.max(lip, jaw * (1 - mouth)) * front; if (h > .02) { const f = noise(u / .42, v / .42); ink(s, k, hair, st * h * (.26 + .8 * smooth(.52, .75, f))); s.h[s.c * k] += st * h * .05 * smooth(.6, .85, f); } }
 		}
 		const line = (name, f) => { if (l[name] > .03) f(l[name]); }, D = (x, a, b) => mix(a, b, x) * smooth(0, .12, x);
 		line('forehead', x => { const c = 2 + Math.round(x * 3); for (let i = 0; i < c; i++) { const b = .52 + i * .135 + j(.03), w = 1.75 - .12 * i + j(.3); for (const layer of [0, 1]) W([[-w, b - .05], [-w * .6, b + .03], [-.12 + j(.1), b - .02], [w * .55, b + .035], [w, b - .04]], { depth: D(x, .12, .5) * (layer ? 1.2 : 1), width: mix(.8, 1.4, x), layer, ends: .3 }); } });
 		line('frown', x => { for (const q of [-1, 1]) for (const layer of [0, 2]) W([[q * .30, .06], [q * .24, .22], [q * .30, .44 + .1 * x]], { depth: D(x, .15, .7) * (layer ? 1.1 : 1), width: mix(.8, 1.4, x), layer }); if (x > .55) W([[.02, .1], [-.03, .38]], { depth: .3 * x, width: .8, layer: 2 }); W([[-.3, -.05], [0, -.09], [.3, -.05]], { depth: .4 * x, width: .9, layer: 2 }); });
-		line('crow', x => { for (const q of [-1, 1]) for (let i = 0, c = 3 + Math.round(3 * x); i < c; i++) { const t = i / (c - 1) - .45, e = 2.02 + j(.2); for (const layer of [0, 3]) W([[q * 1.56, .02 + t * .1], [q * 1.78, .03 + t * .28], [q * e, .02 + t * .55 + j(.05)]], { depth: D(x, .08, .32) * (layer ? 1.4 : 1), width: mix(.5, .8, x), layer }); } });
+		line('crow', x => { for (const q of [-1, 1]) for (let i = 0, c = 3 + Math.round(3 * x); i < c; i++) { const t = i / (c - 1) - .45, e = 2.02 + j(.2); for (const layer of [0, 3]) W([[q * (1.66 + .05 * Math.abs(t)), .0 + t * .30], [q * 1.84, .01 + t * .44], [q * e, -.01 + t * .66 + j(.05)]], { depth: D(x, .06, .22) * (layer ? 1.4 : 1), width: mix(.5, .8, x), layer }); } });
 		line('fold', x => { for (const p of both([[.52, -.50], [.74, -.66], [.93, -.88], [1.0, -1.10]])) for (const layer of [0, 3]) W(p, { depth: D(x, .3, 1.25) * (layer ? .9 : 1), width: mix(1.4, 2.8, x), layer }); });
 		line('under', x => { for (const q of [-1, 1]) for (let i = 0; i < 2 + Math.round(3 * x); i++) W([[q * (.55 + .06 * i), -.13 - .055 * i], [q * 1.0, -.21 - .062 * i], [q * (1.45 + .03 * i), -.13 - .05 * i]], { depth: D(x, .08, .30), width: mix(.5, .9, x) }); });
 		line('mouth', x => { for (const p of both([[.86, -1.08], [.92, -1.24], [.84, -1.46]])) W(p, { depth: D(x, .2, .9), width: mix(1, 1.9, x) }); });
@@ -214,14 +245,13 @@ C.draw = (r, m = C.map.face) => {
 		line('lips', x => { for (let i = -6; i <= 6; i++) { const a = i * .105 + j(.04); W([[a * 1.1, -.72 + j(.03)], [a, -.84]], { depth: .3 * x, width: .5 }); if (x > .4) W([[a, -1.17], [a * 1.05, -1.28 + j(.03)]], { depth: .22 * x, width: .5 }); } });
 		line('cheek', x => { for (const q of [-1, 1]) for (let i = 0; i < 10 * x + 3; i++) { const a = 1.15 + R() * .75, b = -.5 - R() * .8; W([[q * a, b], [q * (a + .06 + j(.1)), b - .13], [q * (a + .04), b - .28 - R() * .15]], { depth: .24 * x, width: .6 }); } });
 		line('neck', x => { for (let i = 0; i < 3; i++) W([[-1.2, -2.2 - i * .3], [0, -2.34 - i * .3], [1.2, -2.2 - i * .3]], { depth: .75 * x, width: 1.6 }); });
-		for (const q of [-1, 1]) along(s, [[.52, -.05], [.72, .085], [1.0, .125], [1.28, .085], [1.52, -.02]].map(([a, b]) => C.onFace(q * a, b)), 1.1, (k, d, t) => ink(s, k, [.09, .05, .04], .8 * Math.exp(-((d / .55) ** 2)) * smooth(0, .15, t)));
+		for (const q of [-1, 1]) along(s, C.lid.up.map(([a, b]) => C.onFace(q * a, b + .012)), 1.1, (k, d, t) => ink(s, k, [.09, .05, .04], .8 * Math.exp(-((d / .55) ** 2)) * smooth(0, .15, t)));
+		// The lower lid has an edge as thick as a coin: a wet, rosy rim that catches light, lashes behind it
+		for (const q of [-1, 1]) { const p = d => C.lid.low.map(([a, b]) => C.onFace(q * a, b - d)); along(s, p(.012), 1.6, (k, d, t) => { const e = smooth(0, .1, t) * smooth(1, .9, t), g = Math.exp(-((d / .75) ** 2)) * e; s.h[4 * k] += .28 * g; s.shine[k] -= .24 * g; ink(s, k, [.72, .34, .29], .34 * g); }); along(s, p(.040), 1, (k, d, t) => ink(s, k, [.12, .07, .05], .30 * Math.exp(-((d / .4) ** 2)) * smooth(0, .3, t))); }
 		// Brows hair by hair
-		if (sk.brow > 0) { const c = rgb(sk.browColour), hairs = Math.round(300 * sk.brow); for (const q of [-1, 1]) for (let i = 0; i < hairs; i++) { const t = R(), a = .38 + 1.32 * t, h = .115 * (1 - .75 * t ** 2) * (.6 + .4 * smooth(0, .15, t)), b = .285 + .10 * Math.sin(Math.min(t * 1.35, 1) * 1.9) - .10 * t ** 3 + (R() - .5) * h, d = .10 + R() * .06, up = mix(.085, -.02, t) * (R() + .3), p = [C.onFace(q * a, b), C.onFace(q * (a + d * .5), b + up * .6), C.onFace(q * (a + d), b + up * .7)], w = .11 + .07 * R(); along(s, p, .5, (k, dd, tt) => { const g = Math.exp(-((dd / (w * (1.15 - .75 * tt))) ** 2)); ink(s, k, c, .5 * g * Math.min(1, sk.brow)); s.h[4 * k] += .06 * g; }, 3); } }
+		if (sk.brow > 0) { const c = rgb(sk.browColour), hairs = Math.round(300 * sk.brow); for (const q of [-1, 1]) for (let i = 0; i < hairs; i++) { const t = R(), a = .38 + 1.32 * t, h = .115 * (1 - .75 * t ** 2) * (.6 + .4 * smooth(0, .15, t)), b = .285 + .10 * Math.sin(Math.min(t * 1.35, 1) * 1.9) - .10 * t ** 3 + (R() - .5) * h, d = .10 + R() * .06, up = mix(.085, -.02, t) * (R() + .3), p = [C.onFace(q * a, b), C.onFace(q * (a + d * .5), b + up * .6), C.onFace(q * (a + d), b + up * .7)], w = .11 + .07 * R(); along(s, p, .5, (k, dd, tt) => { const g = Math.exp(-((dd / (w * (1.15 - .75 * tt))) ** 2)); ink(s, k, c, .5 * g * Math.min(1, sk.brow)); s.h[s.c * k] += .06 * g; }, 3); } }
 	}
-	for (const q of r.marks || []) {
-		const path = (q.path || [q.at]).map(C.place).filter(Boolean); if (!path.length) continue; const opt = Object.assign({ seed: r.seed + path[0][0] * 100 }, q);
-		if (q.type === 'scar') C.scar(s, path, opt); else if (q.type === 'wrinkle') C.wrinkle(s, path, opt); else C.patch(s, path[0], opt);
-	}
+	marks(r, s);
 	if (m.to) for (let i = 0; i < m.to.length; i++) { const a = m.to[i], b = m.from[i]; for (let q = 0; q < 4; q++) { s.h[4 * a + q] = s.h[4 * b + q]; s.ink[4 * a + q] = s.ink[4 * b + q]; } s.shine[a] = s.shine[b]; }
 	// nothing may end hard at the rim of the map
 	for (let y = 0, k = 0; y < n; y++) for (let x = 0; x < n; x++, k++) { const e = Math.min(x, y, n - 1 - x, n - 1 - y) / n; if (e > .03) continue; const f = smooth(.004, .03, e); for (let q = 0; q < 4; q++) { s.h[4 * k + q] *= f; s.ink[4 * k + q] *= f; } s.shine[k] *= f; }
