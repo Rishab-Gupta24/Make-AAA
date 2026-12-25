@@ -1,5 +1,7 @@
 # Noise, texture, bounced light, god rays: the recipes
 
+Which of them comes first, and what each adds to the depth: [depth-and-order.md](depth-and-order.md).
+
 The library says which word helps. Here is how the four that fail most often are really built. Numbers are starting points for photographs of real places as a target.
 
 ## 1. Noise: from grey fog to dirt

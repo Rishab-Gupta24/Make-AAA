@@ -51,7 +51,7 @@ not: Doors, lamps, daytime or walls change
 cost: free
 
 ## Instances
-also: instancing, draw calls, batching, merged meshes
+also: instancing, draw calls, batching, merged meshes, GPU instancing
 wrong: many small things make it slow; processor waits for drawing; hundreds of same props
 do: Same model, same material: drawn as one group. Few materials for each object
 unreal: `UHierarchicalInstancedStaticMeshComponent`, Nanite does it by itself. Look with `stat RHI`

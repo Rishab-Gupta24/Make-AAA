@@ -1,7 +1,7 @@
 {
   "name": "make-aaa",
   "description": "A game studio inside Claude Code: one idea becomes a finished game. A director, writer, designer, developer and tester work from one vision, in any genre and engine, from plan and story to code, art, sound, testing and release. It starts by itself in game projects and remembers where you stopped.",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "author": { "name": "Rishab-Gupta24" },
   "homepage": "https://github.com/Rishab-Gupta24/Make-AAA",
   "repository": "https://github.com/Rishab-Gupta24/Make-AAA",

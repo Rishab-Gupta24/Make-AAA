@@ -121,7 +121,7 @@ not: Overdone. Then it's a caricature
 cost: free
 
 ## Cloth simulation
-also: chaos cloth, moving clothes, fabric physics
+also: chaos cloth, moving clothes, fabric physics, sail, flag in the wind
 wrong: jacket is painted on the body; coat doesn't move; clothes are stiff as cardboard
 do: Loose large parts follow with delay: coat hem, sleeves, hood. Tight parts stay on the body. Real thickness and folds from flat patterns
 unreal: `UChaosClothComponent`, `UChaosClothAsset`. Heavier cloth: more weight, less wind

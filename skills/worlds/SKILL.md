@@ -67,6 +67,7 @@ Take three pictures from the player's eye height: down the path, across the open
 - Repeating materials for large surfaces, one shared sheet of strips for beams, frames and hinges, painted masks for damage, moss and damp, projected stains.
 - **Inside:** who lives here, and what do they do all day? Place large, then medium, then small things. Save good groups and reuse them.
 - Nothing is perfectly straight. Ridges sag, posts lean 1 to 2°.
+- **A texture is not a wall.** Bricks, boards, posts and beams get real bumps and ridges: joints 5 to 10 mm deep, each brick at its own height, long cracks in posts, an uneven line at the corner. Put a lamp beside it: no shadow in the joints means wallpaper. Which means where, and two scripts that make it: `${CLAUDE_PLUGIN_ROOT}/skills/workshop/references/relief.md`.
 - Dirt follows water, damp and hands. Never random.
 - Hide the line where a wall meets the ground: stones, grass, leaves, clutter.
 - Streets curve, houses step forward and back, roof directions change.

@@ -1,7 +1,7 @@
 # Camera and finish
 
 ## Filmic tone
-also: tonemapper, film curve, ACES, highlight rolloff
+also: tonemapper, film curve, ACES, highlight rolloff, ACES filmic tone mapping
 wrong: bright parts are hard white patches; colours scream when bright; picture looks like video or a cheap game
 do: Bright things lose colour slowly and end softly. Keep the engine's film curve and fix the lights first
 unreal: `FilmSlope`, `FilmShoulder`, `FilmToe`. Change in steps of 0.05 at most
@@ -51,7 +51,7 @@ not: In play. There it hides what the player needs
 cost: medium
 
 ## Motion blur
-also: shutter, smear
+also: shutter, smear, per-object motion blur
 wrong: fast swings look like single pictures; scene in 30 pictures a second stutters; or everything smears when turning
 do: As long as half the time of a picture, like film. For play little or none, and a switch in the menu
 unreal: `MotionBlurAmount`, `MotionBlurTargetFPS`, `r.MotionBlurQuality`
@@ -61,7 +61,7 @@ not: The frame rate jumps. Blur doesn't cure that
 cost: low
 
 ## Restrained bloom
-also: glow, bloom, halation, lens dirt
+also: glow, bloom, halation, lens dirt, emissive bloom
 wrong: everything glows; dreamy or misty picture; looks like Unreal; lamps are fluffy balls
 do: Only what is really bright glows, and little. Strong glow everywhere gives a game away at once
 unreal: `BloomIntensity`, `BloomMethod` to `BM_FFT` for scenes only

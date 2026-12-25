@@ -31,7 +31,7 @@ not: In places with direct light. There it looks like dirt
 cost: low
 
 ## Soft shadows
-also: penumbra, area light, source radius, shadow softness
+also: penumbra, area light, source radius, shadow softness, soft directional shadows
 wrong: shadows are razor sharp or blurred everywhere the same; lamps feel like laser points
 do: Give each light its true size. Sharp near the object, softer with distance
 unreal: `r.Shadow.Virtual.Enable=1`, sun `LightSourceAngle`, lamps `SourceRadius`, windows and tubes `ARectLight`. Smoothness `r.Shadow.Virtual.SMRT.RayCountLocal`
@@ -51,11 +51,11 @@ not: The source exists but is too weak. See physical light
 cost: free
 
 ## Key, fill and rim
-also: three point light, rim light, edge light, backlight, separation
+also: three point light, rim light, edge light, backlight, separation, fresnel rim light
 wrong: person disappears in the background; face is flat; dark clothes on dark ground; no shape
 do: Key from the side and above, fill as bounce or weak light, rim from behind so the outline leaves the background. Light the wall behind instead, if that does it
 unreal: `LightingChannels` for scene lights that shall touch only the person. Use rarely, it breaks truth
-start: key to fill 4:1 calm, 8:1 or more for danger. Rim narrow, never all around
+start: key to fill 4:1 calm, 8:1 or more for danger. Rim narrow, only on the side of a real light, never all around. An edge glow from the material (fresnel) without a light behind it looks like a toy
 proof: In grey, at 200 pixels, the person can still be cut out
 not: In play the player turns everywhere. Light the place instead
 cost: low
@@ -91,7 +91,7 @@ not: The lights are wrong to each other. Exposure moves all of them together
 cost: free
 
 ## True reflections
-also: reflection, Lumen reflections, screen space reflection, ray traced reflection
+also: reflection, Lumen reflections, screen space reflection, ray traced reflection, planar reflection, dynamic reflections, water mirror
 wrong: metal and wet ground look dead; reflections vanish at the edge of the screen; mirror shows nothing
 do: Let smooth things show what is really around them, also what is outside the picture
 unreal: `r.ReflectionMethod=1`, `LumenReflectionQuality`. With a strong card `r.Lumen.HardwareRayTracing=1`
@@ -239,3 +239,13 @@ start: patches of 200 to 800 m, speed of real wind, 20 to 40% darker
 proof: Three pictures over a minute look different
 not: Covered sky, night, inside
 cost: medium
+
+## Shadows near and far
+also: cascaded shadow maps, virtual shadow maps, shadow distance, far shadows, shadow draw distance
+wrong: far trees and houses stand in light without shadow; shadows pop up while walking; the wood is one bright green mass
+do: The sun's shadow has to reach to the horizon: fine near the player, coarse far away, without a visible border. Large far things may use cheaper shadows
+unreal: `r.Shadow.Virtual.Enable=1`, `r.Shadow.Virtual.ResolutionLodBiasDirectional`. Without it `DynamicShadowDistanceMovableLight` and `DynamicShadowCascades`
+start: near: shadow of a twig readable at 5 m. Far: every tree and house up to the last visible layer has one
+proof: Walk 100 m in a straight line and watch one far tree: its shadow never appears or jumps
+not: Cloudy sky or inside. There bounce and Ambient occlusion do the work
+cost: high

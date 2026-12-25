@@ -155,7 +155,7 @@ def feet_that_slide_are_measured(d):
 def keywords_leads_from_a_complaint_to_the_word(d):
     tool = path('keywords', 'scripts', 'keywords.py'); assert 'all complete' in run(PY, tool, 'check'); sys.path.insert(0, os.path.dirname(tool)); import keywords as k; E = k.load(); n = len(E)
     for f in (path('keywords', 'SKILL.md'), os.path.join(ROOT, 'README.md')): assert f'{n} build words' in read(f), f'{os.path.basename(f)} names another number than {n}'
-    asks = {'skin looks like plastic': 'Subsurface scattering', 'the light is flat and fake': 'Global illumination', 'feet are sliding': 'Foot locking', 'you can see the texture repeating on the ground': 'Macro variation noise', 'hair looks like a helmet': 'Strand hair', 'punch feels light': 'Hit stop', 'it feels choppy': 'Even pace', 'objects float above the ground': 'Contact shadows', 'street looks empty': 'Set dressing', 'he never blinks': 'Gaze', 'corpse twitches': 'Living fall', 'neon sign doesnt light the street': 'Glow that lights', 'god rays cant be seen': 'God rays', 'light leaks through the wall': 'Light leaks', 'dark sky shows steps': 'Colour bands', 'wood grain runs across the plank': 'Grain direction', 'all barrels look the same': 'No two copies', 'cracks look like scribbles': 'Cell noise', 'dirt is evenly spread': 'Shaped noise', 'fingers like sausages': 'Living hands', 'corner stays black although the wall is bright': 'Bounce helper', 'attack slides like on ice': 'Root motion', 'metal looks like plastic': 'Metal or not', 'night is too blue, no tension': 'Darkness', 'i hear the enemy through the wall': 'Sound behind walls'}
+    asks = {'skin looks like plastic': 'Subsurface scattering', 'the light is flat and fake': 'Global illumination', 'feet are sliding': 'Foot locking', 'you can see the texture repeating on the ground': 'Macro variation noise', 'hair looks like a helmet': 'Strand hair', 'punch feels light': 'Hit stop', 'it feels choppy': 'Even pace', 'objects float above the ground': 'Contact shadows', 'street looks empty': 'Set dressing', 'he never blinks': 'Gaze', 'corpse twitches': 'Living fall', 'neon sign doesnt light the street': 'Glow that lights', 'god rays cant be seen': 'God rays', 'light leaks through the wall': 'Light leaks', 'dark sky shows steps': 'Colour bands', 'wood grain runs across the plank': 'Grain direction', 'all barrels look the same': 'No two copies', 'cracks look like scribbles': 'Cell noise', 'dirt is evenly spread': 'Shaped noise', 'fingers like sausages': 'Living hands', 'corner stays black although the wall is bright': 'Bounce helper', 'attack slides like on ice': 'Root motion', 'metal looks like plastic': 'Metal or not', 'night is too blue, no tension': 'Darkness', 'i hear the enemy through the wall': 'Sound behind walls', 'wall looks flat even with a texture': 'Real relief', 'wooden post is a cylinder with a picture': 'Real relief', 'car paint looks like plastic': 'Car paint', 'ships cut through the waves': 'Floating right', 'waterfall is a blue strip': 'Falling water', 'flag stays dark against the sun': 'Light through cloth', 'no foam on the waves': 'Whitecaps', 'cliffs look like lumps': 'Rock from volumes', 'every window is the same': 'Buildings from rules'}
     bad = [f'{a}: {[e["name"] for e in k.find(E, a, 3)]}' for a, w in asks.items() if w not in [e['name'] for e in k.find(E, a, 3)]]; assert not bad, '\n'.join(bad)
     known = {e['name'].lower() for e in E}; text = read(path('realism', 'references', 'giveaways.md')); lost = [w for g in re.findall(r'\*\(([^)]+)\)\*', text) for w in re.split(r', (?=[A-Z])', g) if w.lower() not in known]; assert not lost, f'realism names words that are not in the library: {lost}'
     out = run(PY, tool, 'show', 'noise'); assert out.count('## ') >= 4 and 'NOT the answer' in out; run(PY, tool, 'find', 'xyzzy', code=1)
@@ -213,6 +213,30 @@ def noise_has_no_seam_and_covers_what_it_should(d):
         o = os.path.join(d, k + '.png'); run(PY, tool, k, o, '--size', '256', '--cells', '3', '--octaves', '3'); z = np.asarray(Image.open(o), float); assert z.std() > 8, f'{k} is empty'
         for ax in (0, 1): step = np.abs(np.diff(z, axis=ax)).mean(); seam = np.abs(np.take(z, 0, ax) - np.take(z, -1, ax)).mean(); assert seam < step * 2.2 + 2, f'{k}: seam {seam:.1f}, inside {step:.1f}'
     o = os.path.join(d, 's.png'); run(PY, tool, 'soft', o, '--size', '256', '--octaves', '4', '--cover', '0.25', '--normal', '2'); assert .15 < (np.asarray(Image.open(o)) > 127).mean() < .35 and os.path.exists(os.path.join(d, 's_N.png')); run(PY, tool, 'pack', o, '--size', '256', '--octaves', '4'); assert Image.open(o).mode == 'RGBA'; run(PY, tool, 'soft', o, '--size', '300', code=1)
+
+
+@test
+def depth_and_pixels_say_what_happened(d):
+    need('numpy', 'PIL'); import numpy as np; from PIL import Image; r = np.random.default_rng(3); p = lambda n: os.path.join(d, n)
+    a = r.normal(120, 28, (400, 600)).clip(0, 255); fog = a.copy(); fog[:200] = 170 + (fog[:200] - 120) * .1; pic = np.stack([a, a, a], -1); pic[230:360, 60:260] = (40, 90, 230)
+    for n, x in (('a.png', a), ('fog.png', fog), ('odd.png', pic), ('small.png', a[:100])): Image.fromarray(x.astype('u1')).save(p(n))
+    tool = path('keywords', 'scripts', 'depth.py'); box = ('--near', '0,.6,1,1', '--far', '0,.1,1,.4'); out = run(PY, tool, p('a.png'), p('fog.png'), '--names', 'before,fog', *box); rows = [x for x in out.splitlines() if x.startswith(('before', 'fog'))]; assert len(rows) >= 2, out
+    far = [float(x.split()[6]) for x in rows[:2]]; assert far[1] < far[0] * .3, f'fog did not soften the far part: {far}'
+    assert 'hardly anything' in run(PY, tool, p('a.png'), p('a.png'), '--names', 'before,same', *box); run(PY, tool, p('a.png'), p('small.png'), code=1); run(PY, tool, p('a.png'), code=1)
+    tool = path('keywords', 'scripts', 'pixels.py'); out = run(PY, tool, p('odd.png'), '--out', p('px')); flat = [x for x in out.splitlines() if 'ONE FLAT COLOUR' in x]; assert len(flat) == 1 and 'blue' in flat[0] and 'bottom left' in flat[0], out; assert 'Odd ones out' in out and os.path.exists(p('px/map.jpg')) and os.path.exists(p('px/zoom.jpg')); assert 'another colour' in run(PY, tool, p('odd.png'), '--at', '.42,.75'); run(PY, tool, p('odd.png'), '--at', '4,9', code=1); run(PY, tool, p('none.png'), code=1)
+
+
+@test
+def relief_is_deep_seamless_and_true_to_size(d):
+    need('numpy', 'PIL'); import numpy as np; from PIL import Image; tool = path('workshop', 'scripts', 'relief.py')
+    kinds = {'brick': (.009, .03), 'plaster': (.012, .04), 'boards': (.012, .04), 'timber': (.012, .045)}
+    with concurrent.futures.ThreadPoolExecutor(4) as pool: list(pool.map(lambda k: run(PY, tool, k, os.path.join(d, k), '--size', '512'), kinds))
+    for kind, deep in kinds.items():
+        o = os.path.join(d, kind); j = json.loads(read(o + '.json')); H = np.asarray(Image.open(o + '_H.png')).astype(float); assert deep[0] < j['depth_m'] < deep[1], (kind, j); assert H.max() == 65535 and H.min() == 0
+        for ax in (0, 1): seam = np.abs(np.take(H, 0, ax) - np.take(H, -1, ax)).mean(); usual = np.abs(np.diff(H, axis=ax)).mean((0, 1)); most = np.abs(np.diff(H, axis=ax)).mean(1 - ax).max(); assert seam <= max(most, usual * 2) * 1.05, f'{kind}: a seam is visible ({seam:.0f}, usual {usual:.0f})'
+        N = np.asarray(Image.open(o + '_N.png')).astype(float) / 127.5 - 1; assert abs(np.linalg.norm(N, axis=-1).mean() - 1) < .02 and N[..., 2].min() > -.02
+    H = np.asarray(Image.open(os.path.join(d, 'brick_H.png'))).astype(float); rows = H.mean(1); joint = rows < (rows.min() + rows.max()) / 2; assert np.count_nonzero(joint[1:] & ~joint[:-1]) in (17, 18, 19), 'a brick wall of 1.35 m has 18 rows'
+    run(PY, tool, 'brick', os.path.join(d, 'x'), '--age', '3', code=1); run(PY, tool, 'brick', os.path.join(d, 'x'), '--colour', 'red', code=1)
 
 
 @test

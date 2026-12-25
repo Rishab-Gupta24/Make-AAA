@@ -1,6 +1,6 @@
 ---
 name: keywords
-description: Library of 160 build words (global illumination, noise, subsurface scattering, foot locking, hit stop and more), found by what looks wrong, each with how to build it, start values, proof, cost and when it is not the answer. Use when something doesn't look, move or sound realistic enough, when a texture or light doesn't give the right result, when a wish is vague ("make it look better"), or when a technique is named.
+description: Library of 171 build words (global illumination, noise, subsurface scattering, foot locking, hit stop and more), found by what looks wrong, each with how to build it, start values, proof, cost and when it is not the answer. Use when something doesn't look, move or sound realistic enough, when a texture or light doesn't give the right result, when a wish is vague ("make it look better"), or when a technique is named.
 ---
 
 # From "it doesn't look real" to the word that fixes it
@@ -14,6 +14,12 @@ python "${CLAUDE_SKILL_DIR}/scripts/keywords.py" find "the skin looks like plast
 gives the three best entries: what looks wrong, **when it is not the answer,** how to build it, settings for Unreal, start values, how to prove it, what it costs. `list` shows all names, `show noise` one of them, `--in light,texture` searches only there. The parts: light, texture, people, movement, impact, place, picture, sound, speed. No Python? Search the files in `library`.
 
 **Noise, layered textures, bounced light or god rays?** Read `${CLAUDE_SKILL_DIR}/references/noise-texture-light.md`: the full recipes, with the reason why they usually fail. `${CLAUDE_SKILL_DIR}/scripts/noise.py` makes seamless noise for stains, cracks, streaks and grain yourself.
+
+**A picture in front of you that isn't good enough yet?** Read `${CLAUDE_SKILL_DIR}/references/read-a-picture.md` first: imagine the photo, walk through the picture, find the loudest fault, choose the word.
+
+**Flat picture, no depth, or several words at once?** `${CLAUDE_SKILL_DIR}/references/depth-and-order.md`: which word gives which sign of depth, the order, pairs that only work together, short lists for each kind of scene. `${CLAUDE_SKILL_DIR}/scripts/depth.py` measures near and far after each step.
+
+**Grass that moves in waves?** `${CLAUDE_SKILL_DIR}/references/grass.md`.
 
 **A whole place, before anyone builds it?** `python "${CLAUDE_SKILL_DIR}/scripts/environment.py" sheet street night rain --out docs/env/NAME.md` gives one control sheet with every factor for it. `list` shows the places and conditions, `state docs/env` what is still open.
 

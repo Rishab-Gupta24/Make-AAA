@@ -90,7 +90,7 @@ You choose how to work. **Together:** Claude stops at every gate. **Build it for
 | `game-code` | Structure, enemies, level flow, saving, tests |
 | `game-ui` | Screen, menus, settings, teaching, accessibility |
 | `action-feel` | Attacks, shots and jumps that feel heavy and quick, the camera in a fight. With a **playable room** to feel the difference |
-| `keywords` | **160 build words, found by what looks wrong:** "skin looks like plastic" leads to subsurface scattering, with how to build it, start values, proof and cost |
+| `keywords` | **171 build words, found by what looks wrong:** "skin looks like plastic" leads to subsurface scattering, with how to build it, start values, proof and cost |
 | `realism` | **Real or a game?** Blind comparison with real photos, 11 zones to check, and a memory of what you called fake |
 | `enemies` | Who may attack, distance, flanking, warnings, groups, bosses |
 | `effects` | Fire, smoke, embers, hits, weather |
@@ -136,8 +136,11 @@ Python 3 is needed. Those with a star also need `pip install -r requirements.txt
 | `assets/scripts/recipes.py` | Every made file knows how it was made: only what changed is made again, proven files needn't be stored. Shows where the gigabytes are, packs resting files (Windows) |
 | `worlds/scripts/land.py` * | Land from one small sheet: mountains, hills, plains, dunes, coast, cut by water, with river, roads, level places, tiles, masks and trees |
 | `workshop/scripts/tree.py` | The asset tree: add, find, change one or all, compare with the running game |
+| `workshop/scripts/relief.py` *, `relief_mesh.py` | **Bumps and ridges for walls and wood:** brick, broken plaster, boards, hewn posts, first as height pictures, then as real shape (needs Blender) |
 | `workshop/scripts/shot.py` | Three views of a model in one picture (needs Blender) |
 | `keywords/scripts/environment.py` | One control sheet for each place: every factor, its value, its state |
+| `keywords/scripts/pixels.py` * | Splits any picture into areas and measures what happens in the pixels: grain, shine, burnt, flat, repeats, hard or soft edges |
+| `keywords/scripts/depth.py` * | What a step changed near and far, in numbers |
 | `keywords/scripts/noise.py` * | Seamless noise for stains, cracks, streaks and grain |
 | `assets/scripts/credits.py` | Finds files without a source, and placeholders left behind |
 | `animation-from-footage/scripts/fast_moments.py` * | Finds the fast moments in a video |
@@ -158,7 +161,7 @@ No footage, engine files or music. The only assets are 15 materials and a sky fr
 
 ## Thanks
 
-The character creator stands on the [MakeHuman](https://static.makehumancommunity.org/) body, shapes, skeleton and skins, all CC0, with expressions by Mika Suominen, also CC0. [Humanoit](https://github.com/azakhary/humanoit) by Avetis Zakharyan (MIT) was the inspiration. None of its code or data is included.
+The character creator stands on the [MakeHuman](https://static.makehumancommunity.org/) body, shapes, skeleton and skins, all CC0, with expressions by Mika Suominen, also CC0. [Humanoit](https://github.com/azakhary/humanoit) by Avetis Zakharyan (MIT) was the inspiration. None of its code or data is included. The numbers in the [grass guide](skills/keywords/references/grass.md) come from studying [GodotGrass](https://github.com/2Retr0/GodotGrass) by Ethan Truong (MIT). None of its code is included.
 
 ## Licence
 

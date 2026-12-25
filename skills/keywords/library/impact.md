@@ -41,7 +41,7 @@ not: It is one flat card in the middle of the room. More layers then
 cost: low
 
 ## Lit smoke
-also: particle lighting, smoke shading, volumetric lighting on particles
+also: particle lighting, smoke shading, volumetric lighting on particles, volumetric smoke, tyre smoke
 wrong: smoke is the same grey everywhere; smoke glows in the dark; doesn't belong to the scene
 do: Smoke takes light and shadow from the place: bright towards the lamp, dark behind, orange over fire
 unreal: Particle material with volumetric lighting and bumps for roundness
@@ -71,7 +71,7 @@ not: Wet ground. There it splashes
 cost: low
 
 ## Breaking things
-also: destruction, chaos destruction, fracture, breakable
+also: destruction, chaos destruction, fracture, breakable, voronoi fracture, shatter
 wrong: furniture survives everything; crate bursts into equal cubes; glass vanishes
 do: Break where the blow lands: small pieces there, large ones farther away. Splinters along wood, stars in glass
 unreal: `UGeometryCollection`, prepared pieces, recorded for large events

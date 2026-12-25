@@ -41,7 +41,7 @@ not: The materials are missing altogether
 cost: free
 
 ## High detail models
-also: nanite, scanned assets, photogrammetry, megascans, geometry detail
+also: nanite, scanned assets, photogrammetry, megascans, geometry detail, photoscanned assets, photoscan
 wrong: rocks, rubble and walls are angular; outlines have corners; props look low quality
 do: Scans of real things for what the player comes near to. Joined into one look by the same light and dirt
 unreal: `r.Nanite=1` and switched on per model. Leaves: `ShapePreservation` for thin parts
@@ -61,9 +61,9 @@ not: Polished floors. There it is reflection and shadow
 cost: low
 
 ## Grass and undergrowth
-also: foliage, grass, ground cover, weeds, scatter
+also: foliage, grass, ground cover, weeds, scatter, instanced foliage
 wrong: grass looks like a carpet, spikes or a football field; ground is bare between trees
-do: Clumps, three heights, dry blades among them, shorter on paths, longer at walls and posts. Blades bend, and the colour at the bottom is that of the ground
+do: Clumps, three heights, dry blades among them, shorter on paths, longer at walls and posts. Blades bend, dark at the foot, light at the tip, and the ground below has their colour. Whole recipe for fields: `grass.md` in references
 unreal: `ULandscapeGrassType`, `UHierarchicalInstancedStaticMeshComponent`, `MSM_TwoSidedFoliage`
 start: 3 to 5 kinds, height 5 to 40 cm, colour plus and minus 15%
 proof: Photo of a real verge beside it at the same height
@@ -101,7 +101,7 @@ not: A country and time where that didn't exist. Check references
 cost: low
 
 ## Rain
-also: rainfall, storm, drizzle, splashes
+also: rainfall, storm, drizzle, splashes, GPU particles
 wrong: rain is lines on the screen; rain falls through roofs; nothing gets wet
 do: Drops visible only against light, splashes on the ground, streams at roof edges, rings in puddles, wet surfaces, sound by surface
 unreal: `UNiagaraSystem` around the camera, depth from above as roof mask, wetness value for the place
@@ -121,7 +121,7 @@ not: Only a puddle
 cost: high
 
 ## Clouds and sky
-also: volumetric clouds, sky dome, stars, moon
+also: volumetric clouds, sky dome, stars, moon, raymarched clouds, storm clouds
 wrong: sky is one colour; clouds are stickers; night sky full of glitter
 do: A real captured sky is enough if time stands still. City night: brownish glow over the roofs, few stars
 unreal: `USkyAtmosphereComponent`, `UVolumetricCloudComponent` only if the sky plays a part
@@ -211,7 +211,7 @@ not: A canal or a basin with walls: only a stain line
 cost: low
 
 ## Layered waves
-also: ocean waves, tiling water, repeating waves
+also: ocean waves, tiling water, repeating waves, Gerstner waves
 wrong: sea looks like a sliding picture; all waves the same; water like jelly
 do: Three sizes at different speeds and directions: swell moves the surface, chop and ripples only the normals. Lower in shallow water
 unreal: `UGerstnerWaterWaves` for the swell, two normal maps that move apart
@@ -238,4 +238,74 @@ unreal: Few mounds as meshes that take the ground material, `UMaterialExpression
 start: lee side 3 to 7 times as long as the thing is high, all in one direction
 proof: From above all drifts point the same way
 not: Places without wind, a cellar or thick wood
+cost: low
+
+## Rock from volumes
+also: signed distance fields, SDF, voxel sculpting, cliff, cave, overhang, organic rock
+wrong: cliff is a smooth lump; rock looks like dough; stretched picture on a steep wall; no overhangs
+do: Join and cut solid shapes instead of pushing a flat ground up: layers, steps, broken edges, holes, overhangs. First the large break lines, then layers, then small breaks. Bake the result into a mesh
+unreal: `UGeometryScriptLibrary_MeshVoxelFunctions`, or build it in Blender (Boolean, Remesh) and use Nanite. `UMaterialExpressionWorldPosition` projects the texture from three sides
+start: layers 0.3 to 2 m thick with one common tilt, 3 sizes of break, ledges where grass can stand
+proof: Only the outline against the sky, in black: steps and overhangs, no even curve
+not: Gentle ground to walk on. A height map does that better. Hero rocks: a scan
+cost: medium
+
+## Buildings from rules
+also: procedural architecture, modular building, shape grammar, ornament, columns, facade generator
+wrong: building is boxes and cylinders; temple or facade looks like a toy; every window the same; no ornament
+do: Write down how that style is really divided: base, middle, top; axis widths; what sits on what. A program places few well made parts by it, then breaks some of it by age and use
+unreal: `UPCGComponent` with `UPCGSubdivideSegmentSettings`, repeated parts as instances
+start: 15 to 30 parts for one style, joints of 3 to 10 mm, profiles with real depth of 5 to 30 cm so they throw shadows
+proof: Grey, without texture, light from the side: the style can be named
+not: One famous single building: measure and model it. And rules without a real plan give nonsense
+cost: medium
+
+## Falling water
+also: waterfall, flow map, flow maps and mist, fountain, cascade
+wrong: waterfall is a blue strip; water falls like a moving picture; no spray where it lands
+do: Smooth at the lip, then it tears into long clumps that get faster and whiter, with gaps that show the rock. Below: spray, mist, foam, rings, wet dark rock beside it. Around stones it follows a direction map
+unreal: Two or three sheets with stretched noise at different speeds, `UNiagaraComponent` for clumps and mist, `UMaterialExpressionDepthFade` at the edges
+start: speed 8 m/s after 3 m, 14 m/s after 10 m. Mist up to a third of the height, drifting with the wind
+proof: Follow one clump with the eye: it speeds up and falls apart before it lands
+not: A thin trickle on a wall: a wet streak and drops are enough
+cost: medium
+
+## Water that answers
+also: ripple simulation, interactive water, wake, bow wave, splash, wading
+wrong: people or cars go through water without a trace; boat leaves no wake; ripples stand still
+do: Whatever moves in it pushes up a wave, leaves a trail and throws spray by its speed. Rings spread, meet and die out. Wet marks stay on what comes out
+unreal: Height field in a small square around the player with `UNiagaraDataInterfaceGrid2DCollection`, or `UShallowWaterSubsystem` (experimental). Spray from `UNiagaraComponent`
+start: field 10 to 20 m wide, 256 to 512 cells. Small rings about 25 cm/s. Wake opens about 20 degrees to each side
+proof: Walk in, stop: rings run on past you and fade out
+not: Water nobody gets near to. Layered waves are enough
+cost: medium
+
+## Whitecaps
+also: jacobian foam, wave foam, crest foam, sea foam, white horses, breaking waves
+wrong: stormy sea without white; foam is an even net over all the water; foam swims independent of the waves
+do: White is born where a crest gets so steep that it folds over, stays behind while the wave goes on, tears into a net and streaks along the wind
+unreal: Compare how far neighbouring points of the wave are pushed together (`UGerstnerWaterWaves`, or `UFFTOceanPatchSubsystem`, experimental): below a limit foam starts, then it fades in a stored texture
+start: from wind 5 m/s on. About 1% of the surface at 10 m/s, 4% at 15 m/s, 10% at 20 m/s. A patch fades in 3 to 10 s
+proof: Stop one crest: fresh foam on top and in front, old net behind
+not: Lake, harbour, light wind. At the beach it is Shore foam
+cost: medium
+
+## Water that swallows light
+also: depth absorption, water absorption, water colour by depth, clear water, turquoise water, see the bottom
+wrong: water has the same blue everywhere; shallow and deep look alike; sea is a coloured sheet; bottom never shows
+do: The further light travels through water the more red is missing, then green. Shallow: bottom visible, sand gives turquoise. Deep: dark blue. Mud and algae make it brown or green
+unreal: `UMaterialExpressionSingleLayerWaterMaterialOutput` with absorption and scattering for 1 cm
+start: clean water, absorption for each metre: red 0.35, green 0.06, blue 0.01 (divide by 100 for the engine). River: ten times as much and more of the blue
+proof: One stick from the shore into the deep: it gets bluer or browner and vanishes evenly
+not: No ground was built below. Then there is nothing to see through to. In grey light mirror and waves matter more
+cost: medium
+
+## Lightning
+also: fractal lightning, thunderstorm, thunder, lightning bolt, electric arc
+wrong: lightning is a yellow zigzag; bolt lights nothing; thunder comes at once
+do: One thin main line with many small bends, side branches that get thinner and end in the air. It flickers several times, lights cloud, ground and rain for a moment, thunder later
+unreal: Line from midpoints shifted again and again, as `UNiagaraComponent` ribbon, plus a short `UDirectionalLightComponent` flash and light inside the cloud
+start: bends of about 15 degrees, 3 to 5 flashes within 0.2 to 0.5 s, white with a little blue. Thunder 3 s later for each kilometre
+proof: Freeze the brightest picture: everything has a hard shadow away from the bolt
+not: Often. One in 20 to 60 s, otherwise nobody believes it. Offer a switch for people who can't bear flashes
 cost: low

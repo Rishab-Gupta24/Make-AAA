@@ -81,7 +81,7 @@ not: While someone waits tensely to strike. Stillness is right
 cost: free
 
 ## Contact that fits
-also: motion warping, hand IK, grab, reach, alignment
+also: motion warping, hand IK, grab, reach, alignment, inverse kinematics, IK, tentacle
 wrong: hand goes through the handle or stops before it; fist misses the face; holding air
 do: Bend the last part of the movement towards the real target. Fingers close around things
 unreal: `UMotionWarpingComponent`, `FAnimNode_TwoBoneIK`, for pairs `UContextualAnimSceneAsset`
@@ -111,9 +111,9 @@ not: In an important story moment. Animate it whole
 cost: low
 
 ## Wind
-also: tree sway, moving leaves, flags, gust
+also: tree sway, moving leaves, flags, gust, waving grass, grass in the wind
 wrong: trees and grass stand still; everything sways in step; dead world
-do: Gusts travel across the place. Trunk slow, branch faster, leaf trembles. Papers, cables, clothes and smoke take the same direction
+do: Gusts travel across the place: one large noise moves over the land and everything reads it. Square its strength, then there is calm between the gusts. Trunk slow, branch faster, leaf trembles, tips later than the foot. Papers, cables, clothes and smoke take the same direction
 unreal: `AWindDirectionalSource`, one wind value in a `UMaterialParameterCollection` for all
 start: gust every 5 to 12 seconds, trunk 1 to 3 cm, leaf 5 to 10 cm
 proof: Ten seconds from a fixed camera: you see the gust come

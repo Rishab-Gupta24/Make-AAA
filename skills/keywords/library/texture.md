@@ -1,7 +1,7 @@
 # Texture and material
 
 ## Macro variation noise
-also: noise, large noise, tiling breakup, colour variation, texture variation
+also: noise, large noise, tiling breakup, colour variation, texture variation, procedural noise
 wrong: texture repeats; you see tiles; ground or wall is one even colour; looks like wallpaper; texture doesn't give the right result
 do: Multiply the colour and the roughness with soft noise at two or three much larger sizes than the texture, for example 3, 11 and 37 m. Take world position, not the model's own layout, so neighbours differ
 unreal: `UMaterialExpressionNoise` is dear, so bake the noise into one small grey texture and read it with `UMaterialExpressionWorldPosition`. Per object: `UMaterialExpressionPerInstanceRandom`
@@ -11,7 +11,7 @@ not: The texture itself is blurry, wrong in size or a bad picture. Noise hides n
 cost: low
 
 ## Roughness breakup noise
-also: noise, roughness variation, smudges, gloss variation, grunge
+also: noise, roughness variation, smudges, gloss variation, grunge, roughness map
 wrong: surface looks like plastic; wall or floor smooth like plastic; everything shines the same; material looks clean and new; floor looks like a mirror or like chalk
 do: Add fine noise, smears and stains to the roughness only, and leave the colour. Reason for each: hands on handles, feet on floors, water below edges
 unreal: Roughness input: texture, then plus noise times amount, then clamp. Look at it in the roughness buffer view
@@ -21,7 +21,7 @@ not: There is no light or reflection that could show it. Fix the light first
 cost: low
 
 ## Detail normal
-also: noise, micro detail, detail texture, bump noise, fine grain
+also: noise, micro detail, detail texture, bump noise, fine grain, normal mapping, normal map
 wrong: surface looks smooth or blurry up close; no grain in stone, cloth or leather; low quality from near
 do: Blend a second, small repeating bump texture over the large one. Fade it out with distance
 unreal: Blend with the engine function BlendAngleCorrectedNormals. Lower quality: only within 3 to 5 m
@@ -90,8 +90,18 @@ proof: A picture from 1 m shows single stones with sand between them
 not: In reality there is a sharp border, like a kerb
 cost: medium
 
+## Real relief
+also: bumps and ridges, relief, real depth, brick depth, wood grain depth, raised bricks, uneven wall
+wrong: wall looks flat even with a texture; brick or wood looks like wallpaper; post is a cylinder with a picture on it; lamp beside a wall and no shadow in the joints; building looks like cardboard
+do: Give each brick, board and post its own height: joints 5 to 10 mm deep, bricks 1 to 4 mm in or out, broken corners, long cracks in posts. Real shape near and at every corner, parallax on wide walls, bumps only far away. All from one height picture
+unreal: Pieces with Nanite on, or `bEnableTessellation` with `r.Nanite.Tessellation=1`. `relief.py` and `relief_mesh.py` in `make-aaa:workshop` make them, `relief.md` there says which means where
+start: 10 to 16 mm deep for brick, 20 to 27 mm for boards and hewn posts, a point every 3 to 4 mm
+proof: Lamp close to the wall at the side: each joint has a dark and a bright edge, and the corner of the house is an uneven line
+not: The light comes from straight in front or from everywhere. Then no relief is seen, move the lamp first
+cost: medium
+
 ## Displacement
-also: tessellation, real depth, nanite displacement, relief
+also: tessellation, nanite displacement, height map
 wrong: bricks and stones look painted on; ground is flat as a table from the side; outline is a straight line
 do: Push the surface out for real where the player comes near or sees it against the light. Otherwise a finely modelled piece
 unreal: `r.Nanite.Tessellation=1`, `bEnableTessellation` and displacement in the material. Measure on your card
@@ -101,7 +111,7 @@ not: Seen only from far or straight on. A bump texture is enough
 cost: high
 
 ## Parallax
-also: bump offset, parallax occlusion, interior mapping, fake rooms
+also: bump offset, parallax occlusion, interior mapping, fake rooms, parallax occlusion mapping
 wrong: windows show nothing behind them; all windows look the same; brick joints have no depth when you walk past
 do: Shift the texture with the angle of view. For windows draw a cheap false room behind the glass
 unreal: `UMaterialExpressionBumpOffset`, or the ParallaxOcclusionMapping function. Interiors: a cube map read with a shifted ray
@@ -121,7 +131,7 @@ not: Glowing things and metals. They have their own rules
 cost: free
 
 ## Metal or not
-also: metallic, metalness, pbr metal
+also: metallic, metalness, pbr metal, PBR materials
 wrong: metal looks like grey plastic; armour, knife or car looks painted; strange dark halo on rust
 do: Metal is 1, everything else is 0. Paint, rust and dirt on metal are not metal. Metal needs something to reflect
 unreal: `r.ReflectionMethod=1`, and a room or sky around it
@@ -348,4 +358,24 @@ unreal: `UDecalComponent` or a mask from above, one picture with 4 to 6 streaks
 start: 20 cm to 2 m long, below about half of all sills, darker and smoother than the wall
 proof: Every streak has something above it
 not: Dry rooms and deserts
+cost: low
+
+## Car paint
+also: clearcoat, clear coat flake shader, metallic paint, lacquer, varnish
+wrong: car looks like painted plastic; paint has one dull shine; polished wood or lacquer looks flat
+do: Two shines on top of each other: a soft one from the coloured layer with tiny metal flakes, a sharp one from the clear layer above. The sharp one mirrors the surroundings
+unreal: `MSM_ClearCoat`, flakes as a fine normal only in the lower layer with `UMaterialExpressionClearCoatNormalCustomOutput`
+start: clear layer roughness 0.02 to 0.08, layer below 0.3 to 0.5, flakes under 1 mm and gone beyond 3 m. Old paint: scratches and dust only in the clear layer
+proof: Walk round it: the sharp mirror picture slides over the body, the soft shine stays broad
+not: Nothing stands around it to be mirrored. Build sky and True reflections first, or it only turns milky
+cost: low
+
+## Light through cloth
+also: thin cloth translucency, backlit flag, subsurface scattering of a flag, curtain, lampshade, sail, tent
+wrong: flag or curtain is black against the sun; sail looks like sheet metal; lampshade doesn't glow
+do: Thin cloth lets light through: against the light it is brighter and stronger in colour than from the front. Folds lie double and stay darker, seams and dirt show as dark lines
+unreal: `MSM_TwoSidedFoliage` for cloth too, with the colour of the cloth, darker where it is double
+start: thin flag or curtain 0.4 to 0.6, sail or tent 0.2 to 0.3, jacket 0
+proof: Turn it from front light to back light: it lights up, and the shadow of the pole shows through
+not: Thick or lined cloth. Also needs a strong light behind it and working shadows
 cost: low

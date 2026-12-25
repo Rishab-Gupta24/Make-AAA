@@ -87,6 +87,8 @@ python "${CLAUDE_SKILL_DIR}/scripts/tree.py" brief "Curtain 5.1"      own card +
 
 How to find what to share: look at the whole and ask of each thing "what would look wrong beside it, or later, if its maker had never seen it?" Mostly heights in one line, colours, wear, light direction, size of letters, a person's marks and habits.
 
+**Walls and wood get relief, not only a texture.** Write it into the sheet before the makers start: depth of joints, how far bricks and boards stand out, age. `${CLAUDE_SKILL_DIR}/references/relief.md` says which means where, `relief.py` and `relief_mesh.py` beside `kit.py` make it with real millimetres. All makers use the same height pictures.
+
 ## 3. Start the makers
 
 Start `make-aaa:maker` once for each part, **all in one message,** each with its brief from the tool (`kit.py brief`, or `tree.py brief` for a single thing) and nothing more. Not the vision, not the story, not the other briefs. A short brief is why this is cheap and why nobody wanders off.

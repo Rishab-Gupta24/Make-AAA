@@ -98,7 +98,7 @@ For each piece:
 5. **Three rounds of repair for one problem.** Not solved? Change the way or cut the thing. A fourth try the same way rarely helps.
 6. You run the game yourself, look at the pictures, commit, update the plan. **Then give the person something to play.**
 
-**Everything that is seen goes through the eye.** After each piece the tester makes the blind test from `make-aaa:realism`: your pictures between real photos, no names on them. You collect those photos beforehand in `docs/refs`. You don't decide "realistic" by feeling, and never about a picture whose making you followed. Each fault that gave it away gets its word from `make-aaa:keywords`, and the developer gets **word, place, start value, proof,** at most three for one round. A vague wish of the owner ("make it nicer") is translated the same way.
+**Everything that is seen goes through the eye.** After each piece the tester makes the blind test from `make-aaa:realism`: your pictures between real photos, no names on them. You collect those photos beforehand in `docs/refs`. You don't decide "realistic" by feeling, and never about a picture whose making you followed. **You read pictures the same way,** before every order about looks: `${CLAUDE_PLUGIN_ROOT}/skills/keywords/references/read-a-picture.md`. Imagine the photo of this place, find the cause behind the pixels, name the loudest fault, then the word. It holds for places nobody has described before. Each fault that gave it away gets its word from `make-aaa:keywords`, and the developer gets **word, place, start value, proof,** at most three for one round. A vague wish of the owner ("make it nicer") is translated the same way.
 
 ## 5. From working to outstanding
 
