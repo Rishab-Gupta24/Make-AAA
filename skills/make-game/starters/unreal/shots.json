@@ -1,7 +1,7 @@
 {
  "run": ["{unreal}", "{here}/Starter.uproject", "-game", "-RenderOffscreen", "-windowed", "-ForceRes", "-ResX={width}", "-ResY={height}", "-unattended", "-nosplash", "-nosound", "-Seed=1", "-At={at}", "-Shot={out}", "-Frames={here}/captures/frames.csv", "-Cam={cam}"],
  "size": [1280, 720], "timeout": 240, "difference": 10,
- "frames": {"file": "captures/frames.csv", "column": "ms", "limit": 16.6, "skip": 40},
+ "frames": {"file": "captures/frames.csv", "column": "ms", "limit": 16.67, "skip": 40},
  "shots": [
   {"name": "start", "at": 0, "cam": ""},
   {"name": "fight", "at": 7, "cam": ""},

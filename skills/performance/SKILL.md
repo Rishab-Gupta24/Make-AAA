@@ -12,7 +12,7 @@ description: Measures and improves game speed and memory, with frame budgets, a 
 | Target | Whole frame | Plan the graphics part for | Plan game code for |
 | :--- | ---: | ---: | ---: |
 | 30 fps | 33.3 ms | 28 ms | 20 ms |
-| 60 fps | 16.6 ms | 14 ms | 10 ms |
+| 60 fps | 16.67 ms | 14 ms | 10 ms |
 | 120 fps | 8.3 ms | 7 ms | 5 ms |
 
 - Judge by the **95% line and the worst frame,** not the average. Players feel the hitch.
@@ -26,7 +26,7 @@ description: Measures and improves game speed and memory, with frame budgets, a 
 3. Write the result with its date in the metrics file.
 4. Change one thing, measure again.
 
-For Unreal, `${CLAUDE_SKILL_DIR}/scripts/unreal_csv_report.py` reads the engine's CSV profile and compares it with your limits. It explains how to record one at the top of the file.
+For Unreal, `${CLAUDE_SKILL_DIR}/scripts/unreal_csv_report.py` reads the engine's CSV profile and compares it with your limits. It explains how to record one at the top of the file. A file without frame times, or without a limit you named, fails: nothing measured is never a pass.
 
 ## Work and smoothness are two questions
 

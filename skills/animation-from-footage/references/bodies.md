@@ -2,7 +2,7 @@
 
 People forgive a plain wall sooner than a body that floats. Do this before more detail in skin and cloth.
 
-**First measure, then look.** `python "${CLAUDE_SKILL_DIR}/../playtest/scripts/bodies.py" scene.csv --touch "Ann.hand_r=Ben.head@3.2-5.0" --box wall:0,0,0,20,300,250` reads the finished pose of everybody and names what hangs, sinks, tips over, snaps, twitches, misses or goes through. The format stands at the top of the file. Then watch at a quarter of the speed.
+**First measure, then look.** `python "${CLAUDE_SKILL_DIR}/../playtest/scripts/bodies.py" scene.csv --touch "Ann.hand_r=Ben.head@3.2-5.0" --box wall:0,0,0,20,300,250` reads the finished pose of everybody and names what hangs, sinks, tips over, snaps, twitches, misses or goes through. Being touched doesn't count as being carried: who is lifted, rides or hangs from a ledge has to be confirmed with `--carried "Ann=Ben@4-6"`, or the result stays INCOMPLETE. Everybody on one clock, or the tool refuses to compare. The format stands at the top of the file. Then watch at a quarter of the speed.
 
 ## What you see, and what it is
 
@@ -60,6 +60,20 @@ People forgive a plain wall sooner than a body that floats. Do this before more 
 7. **Eyes:** they find the place before the hand goes there. While someone speaks, they rest on the face, not all the time.
 
 **Holding somebody who lies there:** arrive too fast, the last step brakes, one knee, then the other, **beside** the body and not in it. One hand under the head, its weight pulls the arm down. The other on chest or shoulder. The head turns with the hand, as heavy as it is (about 5 kg). Back bends, head goes down to the face. Breath is uneven and pulls the shoulders.
+
+## A thing in the hand
+
+A bat, sword or cup that is only *near* the hand is as bad as a floating body. `bodies.py scene.csv --grip "Ann.palm_r=Bat.grip@0-3" --grip "Ann.palm_l=Bat.grip2@0-3"` finds it.
+
+| Finding | Usual cause |
+| :--- | :--- |
+| DOESN'T HOLD | Attached to the wrist bone. Make a socket in the middle of the palm |
+| SLIPS, TURNS IN THE HAND | The thing has its own animation. It follows **one** hand, the leading one. The other hand follows the thing with hand correction, after everything else |
+| HELD ACROSS, UPSIDE DOWN | Socket turned wrong. The handle lies along the row of knuckles, slightly slanted |
+| TWO HANDS IN ONE PLACE | One handle point used twice. Hands are 8 to 10 cm wide |
+| NOT MEASURED | A point is missing. Without tip, side point and knuckles nobody knows whether it's upside down, so this isn't a pass |
+
+To record, from the finished pose: palm sockets, `hand`, `index_01` and `pinky_01` of each side, and `grip`, `grip2`, `tip` and one point beside the line on the thing. In Unreal the bone `hand_r` is the **wrist,** 8 to 10 cm from the handle. Changing the hold (drawing, throwing, sliding hands on a pole) gets its own time after `@`. It can't see whether fingers close around the handle, or which way a blade's edge points: look at those from close by.
 
 ## Walls and floors that are solid
 

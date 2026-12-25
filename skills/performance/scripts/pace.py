@@ -8,7 +8,7 @@ Record it while somebody PLAYS: in the real window, with sound, from the menu on
 A test with a fixed time step (for example Unreal's -benchmark -fps=60) moves on by the same amount every frame. It can measure
 how much work a frame is, but it can never show choppiness. This script notices that and refuses.
 Exit code 1 when it isn't smooth, 2 when the recording can't answer the question."""
-import argparse, csv, sys
+import argparse, csv, math, sys
 
 
 def main():
@@ -19,7 +19,7 @@ def main():
                 try: rows.append((float(r[0]), float(r[1])))
                 except (ValueError, IndexError): pass
     except OSError as e: print(f'cannot read the recording: {e}'); return 2
-    rows = rows[a.skip:]
+    rows = [r for r in rows[a.skip:] if math.isfinite(r[0]) and math.isfinite(r[1])]
     if len(rows) < 120: print(f'NOTHING MEASURED: {len(rows)} frames after the first {a.skip}. Record at least a minute'); return 2
     real = [b[0] - c[0] for b, c in zip(rows[1:], rows)]; game = [r[1] for r in rows[1:]]
     if min(real) < 0: print('the real clock runs backwards, so the first column is not a clock'); return 2

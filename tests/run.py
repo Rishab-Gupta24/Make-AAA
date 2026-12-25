@@ -74,6 +74,7 @@ def the_start_hook_knows_every_stage(d):
         for n in stages:
             g = os.path.join(d, name + str(n)); put(os.path.join(g, 'docs', 'PRODUCTION_PLAN.md'), text.replace('**Stage:** 0', f'**Stage:** {n}').replace('{{GAME}}', 'X')); out = say(g); assert f'Stage: {n}' in out, f'{name}: stage {n} not shown'
             part = re.split(rf'^## Stage {n}\b.*$', text, flags=re.M); assert len(part) == 2, f'{name}: stage {n} has no heading'; boxes = re.findall(r'^- \[ \]', re.split(r'^## ', part[1], flags=re.M)[0], re.M); assert (not boxes and n == 1) or 'Next open boxes' in out, f'{name}: the open boxes of stage {n} are not shown'
+    g = os.path.join(d, 'PRODUCTION_PLAN.md2'); n = 2; bare = run(sh, hook, env={'CLAUDE_PROJECT_DIR': g.replace(os.sep, '/'), 'PATH': os.path.join(d, 'nothing')}); assert f'Stage: {n}' in bare and 'not found' not in bare, 'without a PATH: ' + bare
     e = os.path.join(d, 'empty'); os.makedirs(e); assert 'empty' in say(e); o = os.path.join(d, 'other'); put(os.path.join(o, 'letter.txt'), 'x'); assert say(o).strip() == ''
     put(os.path.join(o, 'project.godot'), ''); assert 'Godot' in say(o); w = os.path.join(d, 'plan'); put(os.path.join(w, 'PRODUCTION_PLAN.md'), '# Bakery\n- [ ] ovens\n'); assert 'Make-AAA' not in say(w), 'a stranger\'s plan was taken for ours'
 
@@ -103,9 +104,12 @@ def pace_refuses_a_fixed_clock_and_finds_hitches(d):
 
 @test
 def the_profile_report_knows_slow_and_empty(d):
-    tool = path('performance', 'scripts', 'unreal_csv_report.py')
+    sys.path.insert(0, path('performance', 'scripts')); import unreal_csv_report as tool
     def rec(name, ms, n=400): return put(os.path.join(d, name), 'FrameTime,GPUTime,GameThreadTime\n' + '\n'.join(f'{ms},{ms - 4},3' for _ in range(n)))
-    run(PY, tool, rec('ok.csv', 12)); assert 'TOO SLOW' in run(PY, tool, rec('slow.csv', 30), code=1); assert 'NOTHING' in run(PY, tool, rec('short.csv', 12, 100), code=1); run(PY, tool, put(os.path.join(d, 'x', 'empty.csv'), ''), code=1); run(PY, tool, os.path.join(d, 'none.csv'), code=1)
+    inside(tool, rec('ok.csv', 12)); assert 'TOO SLOW' in inside(tool, rec('slow.csv', 30), code=1); assert 'NOTHING' in inside(tool, rec('short.csv', 12, 100), code=1); inside(tool, rec('sixty.csv', 16.6667)); inside(tool, rec('sixty.csv', 16.6667), '--frame', '16.6'); inside(tool, rec('late.csv', 16.9), code=1); inside(tool, rec('thirty.csv', 33.3), '--fps', '30', '--gpu', '30')
+    def cols(name, head, line): return put(os.path.join(d, name), head + '\n' + '\n'.join([line] * 400))
+    assert 'NOTHING MEASURED' in inside(tool, cols('foreign.csv', 'Foo,Bar', '1,2'), code=1); assert 'NOTHING MEASURED' in inside(tool, cols('nan.csv', 'FrameTime,GPUTime', 'nan,3'), code=1); assert 'NOTHING MEASURED' in inside(tool, cols('zero.csv', 'FrameTime,GPUTime', '0,0'), code=1)
+    nogpu = cols('nogpu.csv', 'FrameTime,GPUTime,GameThreadTime', '12,0,3'); assert 'Says nothing about: graphics card' in inside(tool, nogpu); inside(tool, nogpu, '--gpu', '14', code=1); inside(tool, put(os.path.join(d, 'x', 'empty.csv'), ''), code=1); inside(tool, os.path.join(d, 'none.csv'), code=1)
 
 
 @test
@@ -148,7 +152,7 @@ def feet_that_slide_are_measured(d):
             for side in (0, .5): u = (t + side) % 1; base = 150 * (t - u); row += [base + (slip * 150 * u if u < .5 else 150 * (u - .5) * 2), 10, 0 if u < .5 else 12]
             L.append(','.join(f'{v:.4f}' for v in row))
         return put(os.path.join(d, f'{slip}.csv'), '\n'.join(L))
-    worst = lambda slip: int(re.search(r'worst (\d+)%', run(PY, tool, walk(slip))).group(1)); assert worst(0) <= 5 and worst(.4) >= 30
+    worst = lambda slip, code=0: int(re.search(r'worst (\d+)%', run(PY, tool, walk(slip), code=code)).group(1)); assert worst(0) <= 5 and worst(.4, 1) >= 30
 
 
 @test
@@ -177,6 +181,39 @@ def bodies_that_float_miss_or_go_through_are_found(d):
     pair = film([(0, stand), (2, stand)]) + film([(0, stand), (2, stand)], at=(0, 90, 0), who='Ben'); touch = '--touch', 'Ann.hand_l=Ben.hand_r'; out = ask('misses', pair, *touch); assert 'DOESN\'T TOUCH: 36 cm' in out, out
     ask('touches', film([(0, stand), (2, stand)]) + film([(0, stand), (2, stand)], at=(0, 53.5, 0), who='Ben'), *touch, code=0); assert 'IN EACH OTHER' in ask('inside', film([(0, stand), (2, stand)]) + film([(0, stand), (2, stand)], at=(0, 15, 0), who='Ben'))
     assert 'IN THE WALL: hand' in ask('wall', film([(0, stand), (2, stand)], lambda t, p, q: np.array([60, q[1], 130]) if p == 'hand_l' else q), '--box', 'wall:50,-200,0,70,200,300'); ask('beside', film([(0, stand), (2, stand)]), '--box', 'wall:50,-200,0,70,200,300', code=0)
+
+
+    # touched is not carried, and one clock for all
+    up = film([(0, stand), (2, stand)], at=(0, 0, 25)); high = lambda t, p, q: q + [0, 0, 25] if p == 'hand_r' else q; near = film([(0, stand), (2, stand)], high, at=(0, 53.5, 0), who='Ben'); assert 'Ann, 0.00' in (out := ask('touched', up + near)) and 'HANGS IN THE AIR' in out, out
+    assert ask('both up', up + film([(0, stand), (2, stand)], at=(0, 53.5, 25), who='Ben')).count('HANGS IN THE AIR') == 2; said = '--carried', 'Ann=Ben'; out = ask('lifted', up + near, *said, code=0); assert 'carried by Ben' in out, out
+    assert 'NOT CARRIED' in ask('far', up + film([(0, stand), (2, stand)], at=(0, 150, 0), who='Ben'), *said); assert 'HANGS' in ask('nobody', up + film([(0, stand), (2, stand)], at=(0, 53.5, 25), who='Ben'), *said)
+    ride = film([(0, stand), (3, stand)], at=(0, 0, 149), who='Ben'); out = ask('on the shoulders', film([(0, {**stand, 'shoulder_l': (0, 12, 142), 'shoulder_r': (0, -12, 142)}), (3, {**stand, 'shoulder_l': (0, 12, 142), 'shoulder_r': (0, -12, 142)})]) + ride, code=2); assert '--carried "Ben=Ann@0.00-3.00"' in out, out; ask('on the shoulders', open(os.path.join(d, 'on the shoulders.csv')).read().splitlines()[1:], '--carried', 'Ben=Ann@0.00-3.00', code=0)
+    slow = film([(0, stand), (2, stand)], at=(0, 53.5, 0), who='Ben', fps=30); ask('other rate', film([(0, stand), (2, stand)]) + slow, *touch, code=0); late = [f'{float(a) + 3:.4f},{b}' for a, b in (r.split(',', 1) for r in slow)]
+    assert 'never there at the same time' in ask('late', film([(0, stand), (2, stand)]) + late, *touch); assert 'INCOMPLETE' in ask('late', film([(0, stand), (2, stand)]) + late, code=2); ask('late', film([(0, stand), (2, stand)]) + late, *touch, '--shift', 'Ben=-3', code=0)
+    half = [f'{float(a) + 1:.4f},{b}' for a, b in (r.split(',', 1) for r in slow)]; assert 'both are there only from 1.00' in ask('window', film([(0, stand), (2, stand)]) + half, '--touch', 'Ann.hand_l=Ben.hand_r@0-2'); assert '1.00 to 2.00 s' in ask('window', film([(0, stand), (2, stand)]) + half, *touch, code=0)
+    one = film([(0, stand), (3, stand)]); assert 'nothing was recorded' in ask('hole', [r for r in one if not 1 < float(r.split(',')[0]) < 2]); assert 'broken number' in ask('nan', one[:20] + [one[20].rsplit(',', 1)[0] + ',nan'] + one[21:]); assert 'there twice' in ask('double', one + one)
+
+
+@test
+def a_thing_is_held_and_not_only_near_the_hand(d):
+    need('numpy'); import numpy as np; sys.path.insert(0, path('playtest', 'scripts')); import bodies
+    base = dict(head=(0, 0, 160), chest=(0, 0, 130), hips=(0, 0, 95), foot_l=(0, 12, 7), foot_r=(0, -12, 7), toe_l=(14, 12, 3), toe_r=(14, -12, 3), knee_l=(2, 11, 50), knee_r=(2, -11, 50)); up = np.array([.5, 0, .866]); out_ = np.array([.866, 0, -.5]); G = np.array([32., -10, 105])
+    def ask(name, *rules, code=0, bat=None, hold=up, second=12., leave=(), spin=None, turns=False):
+        rows = []
+        for i in range(120):
+            t = i / 60; s = np.sin(t * 2); a = .5 * s; R = np.array([[np.cos(a), 0, np.sin(a)], [0, 1, 0], [-np.sin(a), 0, np.cos(a)]]); P = {k: np.array(v, float) + [0, 0, .4 * s] for k, v in base.items()}; T = {}
+            for side, at in (('_r', 0.), ('_l', second)):
+                c = up * at; P['palm' + side] = c - out_ * 2; P['hand' + side] = c - out_ * 9; P['index_01' + side] = c + hold * 3.5 + out_; P['pinky_01' + side] = c - hold * 3.5 + out_
+            T = {'grip': 0 * up, 'grip2': up * 12, 'tip': up * 75, 'mark': up * 40 + np.array([0, 6, 0])}
+            if spin: w = spin(t); T['mark'] = up * 40 + 6 * (np.array([0, np.cos(w), 0]) + np.cross(up, [0, 1, 0]) * np.sin(w))
+            for k in P: P[k] = R @ P[k] + G if k[:4] in ('palm', 'hand', 'inde', 'pink') else P[k]
+            T = {k: R @ (v + (bat(t) if bat else 0)) + G for k, v in T.items()}; q = f',0,{np.sin(a / 2):.6f},0,{np.cos(a / 2):.6f}' if turns else ',,,,'
+            rows += [f'{t:.4f},{w},{k},' + ','.join(f'{x:.3f}' for x in v) + (q if w == 'Bat' or k == 'palm_r' else ',,,,') for w, D in (('Ann', P), ('Bat', T)) for k, v in D.items() if k not in leave]
+        return inside(bodies, put(os.path.join(d, name + '.csv'), 'time,who,part,x,y,z,qx,qy,qz,qw\n' + '\n'.join(rows)), *[x for r in rules for x in ('--grip', r)], code=code)
+    one, two = 'Ann.palm_r=Bat.grip', 'Ann.palm_l=Bat.grip2'; assert 'ALL GOOD' in ask('good', one, two); assert 'ALL GOOD' in ask('turned', one, leave=('mark',), turns=True)
+    assert 'DOESN\'T HOLD' in ask('near', one, bat=lambda t: up * 0 + [0, 14, 0], code=1); assert 'SLIPS' in ask('slips', one, bat=lambda t: up * 4 * (t > 1), code=1); assert 'TURNS IN THE HAND' in ask('spins', one, spin=lambda t: t, code=1)
+    assert 'HELD ACROSS' in ask('across', one, hold=np.array([0, 1., 0]), code=1); assert 'UPSIDE DOWN' in ask('down', one, hold=-up, code=1); ask('meant', one + ' reverse', hold=-up); assert 'TWO HANDS IN ONE PLACE' in ask('stacked', one, 'Ann.palm_l=Bat.grip', second=3., code=1)
+    assert 'INCOMPLETE' in ask('poor', one, leave=('tip', 'mark', 'grip2'), code=2); assert 'whether it turns' in ask('line', one, leave=('mark',), code=2); assert 'which way round' in ask('fingers', one, leave=('index_01_r',), code=2); assert 'is not in the file' in ask('none', 'Ann.palm_r=Bat.handle', code=1)
 
 
 @test

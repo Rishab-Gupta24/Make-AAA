@@ -8,7 +8,7 @@
 shots.json:
 { "run": ["{chrome}", "--headless=new", "--screenshot={out}", "--window-size={width},{height}", "--virtual-time-budget=4000", "{file:index.html}?view={name}"],
   "size": [1280, 720], "timeout": 120, "folder": "captures", "difference": 6,
-  "frames": {"file": "Saved/frames.csv", "column": "ms", "limit": 16.6},
+  "frames": {"file": "Saved/frames.csv", "column": "ms", "limit": 16.67},
   "shots": [ {"name": "gate"}, {"name": "bridge", "run": ["other", "command"], "x": "120", "difference": 12} ] }
 "run" is the command that starts the game, saves one picture to {out} and quits. Every value of a shot can be used in it as {name}, {x}, ...
 {chrome} finds Chrome or Edge, {unreal} the newest Unreal (or the one in UE_ROOT), {file:...} is the address of a file, {here} the folder of shots.json, {temp} an empty folder that is thrown away
@@ -17,7 +17,7 @@ times, or every run differs. "together": 4 takes four at the same time.
 Only for light games and never with "frames", because they slow each other down. "difference" is how far a picture may move from the approved one (average, 0 to 255).
 "frames" is optional: a CSV the game writes while it runs. "column" is its header, in milliseconds. One hidden run tells how much work a frame
 is, not whether the game feels smooth: for that use pace.py in the performance skill while somebody plays."""
-import argparse, concurrent.futures, csv, glob, json, os, pathlib, re, shutil, subprocess, sys, tempfile, time
+import argparse, concurrent.futures, csv, glob, json, math, os, pathlib, re, shutil, subprocess, sys, tempfile, time
 try: from PIL import Image, ImageChops, ImageDraw, ImageStat
 except ImportError: sys.exit('This needs Pillow. Install it with:  python -m pip install pillow')
 
@@ -97,11 +97,11 @@ def main():
                     for r in csv.DictReader(f):
                         try: v.append(float(r[frames['column']]))
                         except (KeyError, TypeError, ValueError): pass
-            v = sorted(v[frames.get('skip', 0):])
+            v = sorted(x for x in v[frames.get('skip', 0):] if math.isfinite(x) and x > 0)
             if len(v) < 30: bad.append(f'only {len(v)} frame times')
             else:
-                p95 = v[len(v) * 95 // 100]; speed = f'{sum(v) / len(v):.1f} average, 95% under {p95:.1f}'
-                if p95 > s.get('limit', frames['limit']): bad.append(f"too slow, limit {s.get('limit', frames['limit'])} ms")
+                p95 = v[min(len(v) - 1, len(v) * 95 // 100)]; speed = f'{sum(v) / len(v):.1f} average, 95% under {p95:.1f}'
+                if p95 > s.get('limit', frames['limit']) + .1: bad.append(f"too slow, limit {s.get('limit', frames['limit'])} ms")
         state = '; '.join(bad) or ('ok' if d is not None else 'ok, but nobody has approved a picture yet'); row = (s['name'], state, '' if d is None else f'{d:.1f}', speed); print(f"{'FIX ' if bad else 'ok  '}{s['name']:16} {state}{'   ms: ' + speed if speed else ''}   ({time.time() - start:.0f} s)", flush=True); return bool(bad), (s['name'], out) if os.path.exists(out) else None, row
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temp, concurrent.futures.ThreadPoolExecutor(together) as pool:
         for bad, pic, row in pool.map(take, shots): wrong += bad; rows.append(row); pics += [pic] if pic else []

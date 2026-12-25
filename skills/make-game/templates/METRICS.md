@@ -35,7 +35,7 @@ Units: <cm, seconds, m/s>. Times are never written in frames.
 
 | | Limit | Last measured |
 | :--- | ---: | :--- |
-| Whole frame, 95% of frames | 16.6 ms for 60 fps | |
+| Whole frame, 95% of frames | 16.67 ms for 60 fps | |
 | Graphics card | | |
 | Game code | | |
 | Video memory | | |

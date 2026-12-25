@@ -48,7 +48,7 @@ If a number is terrible but the picture is fine, check the measurement first. If
 
 `${CLAUDE_SKILL_DIR}/scripts/feet.py` measures sliding feet from a simple table, and only counts steady walking. Starting, stopping and turning give false alarms.
 
-`${CLAUDE_SKILL_DIR}/scripts/bodies.py` finds bodies that float, sink, would tip over, fall like a board, snap or twitch, hands that miss, and people or walls gone through. Run it on every scene with a fall or a touch, **before** anybody shows the picture to the person.
+`${CLAUDE_SKILL_DIR}/scripts/bodies.py` finds bodies that float, sink, would tip over, fall like a board, snap or twitch, hands that miss, people or walls gone through, and with `--grip` things that slip, turn or sit wrongly in the hand. INCOMPLETE (exit code 2) is not a pass. Run it on every scene with a fall or a touch, **before** anybody shows the picture to the person.
 
 ## With people
 

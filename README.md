@@ -147,7 +147,7 @@ Python 3 is needed. Those with a star also need `pip install -r requirements.txt
 | `animation-from-footage/scripts/strip.py` * | Puts every frame of a move on one sheet |
 | `playtest/scripts/contact_sheet.py` * | Joins screenshots |
 | `playtest/scripts/feet.py` * | Measures sliding feet |
-| `playtest/scripts/bodies.py` * | **Finds bodies that float, sink, tip over or snap,** hands that miss, and arms in walls or in other people |
+| `playtest/scripts/bodies.py` * | **Finds bodies that float, sink, tip over or snap,** hands that miss, weapons that slip or sit wrongly in the hand, and arms in walls or in other people |
 | `performance/scripts/unreal_csv_report.py` | Compares an Unreal profile with your limits |
 
 ## What runs on your computer
