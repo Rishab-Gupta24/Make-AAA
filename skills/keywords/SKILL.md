@@ -1,6 +1,6 @@
 ---
 name: keywords
-description: Library of 171 build words (global illumination, noise, subsurface scattering, foot locking, hit stop and more), found by what looks wrong, each with how to build it, start values, proof, cost and when it is not the answer. Use when something doesn't look, move or sound realistic enough, when a texture or light doesn't give the right result, when a wish is vague ("make it look better"), or when a technique is named.
+description: Library of 174 build words (global illumination, noise, subsurface scattering, foot locking, hit stop and more), found by what looks wrong, each with how to build it, start values, proof, cost and when it is not the answer. Use when something doesn't look, move or sound realistic enough, when a texture or light doesn't give the right result, when a wish is vague ("make it look better"), or when a technique is named.
 ---
 
 # From "it doesn't look real" to the word that fixes it
@@ -19,7 +19,7 @@ gives the three best entries: what looks wrong, **when it is not the answer,** h
 
 **Flat picture, no depth, or several words at once?** `${CLAUDE_SKILL_DIR}/references/depth-and-order.md`: which word gives which sign of depth, the order, pairs that only work together, short lists for each kind of scene. `${CLAUDE_SKILL_DIR}/scripts/depth.py` measures near and far after each step.
 
-**Grass that moves in waves?** `${CLAUDE_SKILL_DIR}/references/grass.md`.
+**Grass that moves in waves?** `${CLAUDE_SKILL_DIR}/references/grass.md`. **Thousands of trees, or slow although little is to be seen?** `${CLAUDE_SKILL_DIR}/references/far-things.md`. **Feet that float or sink on slopes and steps?** `${CLAUDE_SKILL_DIR}/references/feet.md`.
 
 **A whole place, before anyone builds it?** `python "${CLAUDE_SKILL_DIR}/scripts/environment.py" sheet street night rain --out docs/env/NAME.md` gives one control sheet with every factor for it. `list` shows the places and conditions, `state docs/env` what is still open.
 

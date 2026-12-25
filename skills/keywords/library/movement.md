@@ -33,7 +33,7 @@ cost: free
 ## Foot locking
 also: foot IK, foot sliding, planted feet, foot placement
 wrong: feet slide like on ice; feet float over steps or sink in; knees jitter on slopes
-do: Match playing speed to walking speed first. Then hold the foot that carries weight, and put it on the ground under it
+do: Match playing speed to walking speed first. Then hold the foot that carries weight, and put it on the ground under it: ray down, foot up by the difference, tilt, hips down to the lower foot. In order, with limits: `feet.md` in references
 unreal: `FAnimNode_FootPlacement`, `FAnimNode_StrideWarping`, `FAnimNode_OrientationWarping`
 start: speed may differ 10 to 15%, the rest is made with stride length
 proof: `feet.py`: less than 5% slide. Camera at ankle height

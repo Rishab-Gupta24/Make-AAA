@@ -162,8 +162,8 @@ cost: medium
 
 ## Flicker with a cause
 also: light flicker, broken lamp, fire light, moving light
-wrong: fire or broken tube shines steadily; night scene is dead still
-do: Fire: three uneven waves of different speed, small shifts of place. Tube: long steady, then a few hard drops with a click. Never plain random every frame
+wrong: fire or broken tube shines steadily; night scene is dead still; a light flashes for a moment without reason
+do: Fire: three uneven waves of different speed, small shifts of place. Tube: long steady, then a few hard drops with a click. Never plain random every frame. A light that follows a state (brake, reverse gear, alarm) switches only when the state has lasted 0.2 to 0.3 s, or it flashes with every short change
 unreal: Curve or `LightFunctionMaterial`, and the same value drives the sound
 start: fire plus and minus 10 to 20%, 2 to 8 times a second
 proof: Film five seconds, sound off: you say "fire" without seeing it

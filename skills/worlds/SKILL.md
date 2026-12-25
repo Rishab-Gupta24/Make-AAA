@@ -56,7 +56,7 @@ Take three pictures from the player's eye height: down the path, across the open
 | **Reasons** | Wet and green where water gathers, bare where people walk, rubble below cliffs, moss on the shaded side |
 
 - **Dense where it is seen:** full within 20 to 30 m, half to 60 m, then ground colour that matches the grass. Leave places empty on purpose, or nothing stands out.
-- Leaf pictures need gaps as wide as the shoots, and smaller versions that **keep the same share of leaf.** Otherwise distant trees turn into solid blobs or vanish.
+- Leaf pictures need gaps as wide as the shoots, and smaller versions that **keep the same share of leaf.** Otherwise distant trees turn into solid blobs or vanish. Forests of thousands: `${CLAUDE_SKILL_DIR}/../keywords/references/far-things.md`.
 - Check in the darkest mood of the game. A dark picture hides an unfinished land from you, not from the player.
 
 ## Buildings

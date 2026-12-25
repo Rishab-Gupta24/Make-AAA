@@ -48,7 +48,7 @@ They run on while the fighters are slowed. Never cover the enemy's next warning.
 ## Cheap enough
 
 - The cost is **see-through layers on top of each other,** not the number of particles. Few large soft pictures over the whole screen cost more than a thousand sparks. Use the overdraw view.
-- Cut the empty corners of the pictures. Fewer, better pictures with 8 × 8 frames.
+- Cut the empty corners of the pictures. Work out fog at the corners of small particles, not at every pixel, and don't draw those too faint to see. Fewer, better pictures with 8 × 8 frames.
 - Nearer than 15 m everything, then no haze and half the smoke, far away one flat moving picture.
 - Pools: nothing is made or loaded at the moment of the first hit. **Play each effect once behind the loading screen,** or the first one stutters.
 - Springs and shakes run in small fixed steps. With one big step at a low frame rate they fly off the screen.

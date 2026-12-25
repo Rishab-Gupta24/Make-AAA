@@ -39,6 +39,25 @@ If a slow frame shows normal game, drawing and graphics times and only the whole
 
 The two can differ by half. Before you say "it runs at 60", have the second one. Print the size that was really drawn too: engines shrink windows without a word. And run nothing heavy yourself while the person plays.
 
+## Who eats the time: switch one thing off
+
+The quickest honest way to find the cause. Same camera, same path, **fixed picture size,** the worst place.
+
+1. Measure as it is, twice. The difference between the two is your noise. Smaller gains don't count.
+2. Switch off **one** thing: fog, particles, shadows, grass, bounce, reflections. Measure. Switch it on again. Next one.
+3. Write the table, with "no measurable gain" where there was none. These lines are worth as much: nobody works on them for nothing.
+4. Start with the largest. A share turns into speed like this: something that takes 30% of the picture's time gives 43% more pictures when it is gone (1 / 0.7), but only 18% more when you halve it (1 / 0.85).
+
+In a published example of a night drive, the fog took 25 to 31%, flying sand 8 to 14%, shadows and grass nothing measurable. By feeling everybody would have started with the shadows.
+
+## More pictures a second, but of what size?
+
+**Never report a gain without the size that was drawn.** In the same example the new version ran 25% faster, and also drew 21% fewer pixels, because the automatic size had been changed too. At a fixed full size, by its own table, nothing measurable was left: 36.1 against 37.0. It is fine to win by size, if it looks as good. But say so.
+
+- Compare versions with `r.DynamicRes.OperationMode=0` and a fixed `r.ScreenPercentage`. Then once more as the player gets it.
+- Also write down the slowest 1%. It showed 29 while the average said 54.
+- On the same power setting, straight after each other. Twenty minutes later a laptop is warmer and slower.
+
 ## Read the numbers carefully
 
 - **Exactly 16.7 or 33.3 ms while the graphics card is half idle** is a frame cap, not your game. Look for vertical sync, a laptop on battery or a driver setting.
