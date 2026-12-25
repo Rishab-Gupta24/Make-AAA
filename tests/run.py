@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """All checks of the toolkit, side by side, in under a minute.   python tests/run.py [--all] [--only name]
 --all makes a missing program (node, sh, numpy, pillow) a failure instead of a skip. That is what GitHub uses."""
-import concurrent.futures, json, os, random, re, shutil, subprocess, sys, tempfile, time
+import concurrent.futures, json, os, random, re, shutil, subprocess, sys, tempfile, time, threading
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); PY = sys.executable; S = os.path.join(ROOT, 'skills'); TESTS = []
 class Skip(Exception): pass
 def test(f): TESTS.append(f); return f
@@ -201,8 +201,15 @@ def the_blind_test_hides_and_counts(d):
     n = run(PY, tool, 'numbers', made[0], '--with', *photo); assert re.search(r'LOOK .*fine structure', n); assert not re.search(r'LOOK .*fine structure', run(PY, tool, 'numbers', photo[2], '--with', *photo)); run(PY, tool, 'crops', made[0], '--out', os.path.join(d, 'near')); assert len(os.listdir(os.path.join(d, 'near'))) == 10; run(PY, tool, 'blind', made[0], code=1)
 
 
+ONE = threading.RLock()
+
+
 def inside(tool, *a, code=0):
-    """Runs a tool in this process: fifty starts of Python would take minutes."""
+    """Runs a tool in this process: fifty starts of Python would take minutes. One at a time, because the output is shared by all tests."""
+    with ONE: return _inside(tool, *a, code=code)
+
+
+def _inside(tool, *a, code):
     import contextlib, io; out, was = io.TextIOWrapper(io.BytesIO(), 'utf-8'), sys.argv; sys.argv = [tool.__name__ + '.py', *a]; end = 0
     with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
         try: end = tool.main()
@@ -352,7 +359,8 @@ def one(f):
 
 
 if __name__ == '__main__':
+    OUT = sys.stdout                                    # the real one: a tool inside a test may have borrowed sys.stdout at that moment
     only = sys.argv[sys.argv.index('--only') + 1] if '--only' in sys.argv else ''; todo = [t for t in TESTS if only in t.__name__]; bad = not todo
     with concurrent.futures.ThreadPoolExecutor(4) as pool:
-        for name, state, why in pool.map(one, todo): bad |= state == 'FAIL'; print(state, name.replace('_', ' ') + (':  ' + why if why else ''), flush=True)
-    print('FAILED' if bad else 'ALL GOOD'); sys.exit(bad)
+        for name, state, why in pool.map(one, todo): bad |= state == 'FAIL'; print(state, name.replace('_', ' ') + (':  ' + why if why else ''), flush=True, file=OUT)
+    print('FAILED' if bad else f'ALL GOOD, {len(todo)} tests', flush=True, file=OUT); sys.exit(bad)
