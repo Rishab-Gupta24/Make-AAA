@@ -37,6 +37,8 @@ Stay on one side of the line between two people. Match where they look. Cut on a
 
 ## Faces and light
 
+**Bodies before faces:** nobody floats, nobody stands in the other, each touch is answered. `bodies.md` in `make-aaa:animation-from-footage`, measured with `bodies.py`. Important deaths are animated whole, not left to physics.
+
 Eyes jump and blink with thought. Hands stay locked to objects, feet to the ground. Close shots get their own small lights that touch only the person: main, fill, edge, and a dot in the eye, from a direction that makes sense in the place. Fix the exposure.
 
 ## In, out, skip

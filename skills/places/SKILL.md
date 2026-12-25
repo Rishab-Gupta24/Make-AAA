@@ -20,6 +20,8 @@ description: Builds a scene, room, street or landscape in eight fixed steps (mod
 
 For procedural architecture, instanced foliage, world dressing, flow maps and mist, signed distance fields, global illumination, god rays, volumetric clouds and the cinematic finish: `${CLAUDE_SKILL_DIR}/references/techniques.md`.
 
+**A street, house fronts, windows, rain on them:** `${CLAUDE_SKILL_DIR}/references/walls-windows-rain.md`, with starting values for shine, depth, wetness, lamps and texture memory.
+
 ## Light: map it out before placing it
 
 1. Draw the place from above. Mark every **real** source: window, lamp, fire, sky, sign. No light without a source.

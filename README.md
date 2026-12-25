@@ -90,7 +90,7 @@ You choose how to work. **Together:** Claude stops at every gate. **Build it for
 | `game-code` | Structure, enemies, level flow, saving, tests |
 | `game-ui` | Screen, menus, settings, teaching, accessibility |
 | `action-feel` | Attacks, shots and jumps that feel heavy and quick, the camera in a fight. With a **playable room** to feel the difference |
-| `keywords` | **174 build words, found by what looks wrong:** "skin looks like plastic" leads to subsurface scattering, with how to build it, start values, proof and cost |
+| `keywords` | **180 build words, found by what looks wrong:** "skin looks like plastic" leads to subsurface scattering, with how to build it, start values, proof and cost |
 | `realism` | **Real or a game?** Blind comparison with real photos, 11 zones to check, and a memory of what you called fake |
 | `enemies` | Who may attack, distance, flanking, warnings, groups, bosses |
 | `effects` | Fire, smoke, embers, hits, weather |
@@ -147,6 +147,7 @@ Python 3 is needed. Those with a star also need `pip install -r requirements.txt
 | `animation-from-footage/scripts/strip.py` * | Puts every frame of a move on one sheet |
 | `playtest/scripts/contact_sheet.py` * | Joins screenshots |
 | `playtest/scripts/feet.py` * | Measures sliding feet |
+| `playtest/scripts/bodies.py` * | **Finds bodies that float, sink, tip over or snap,** hands that miss, and arms in walls or in other people |
 | `performance/scripts/unreal_csv_report.py` | Compares an Unreal profile with your limits |
 
 ## What runs on your computer

@@ -103,7 +103,7 @@ cost: low
 ## Living fall
 also: ragdoll, active ragdoll, physics death, falling body
 wrong: dead body drops like a sack or twitches; falls through the floor; everyone dies the same way
-do: Begin with a recorded fall, hand over to physics as it hits the ground, keep the speed. Hands reach, knees give in first
+do: Begin with a recorded fall, hand over to physics as it hits the ground, keep the speed. Hands reach, the head lands last. About half of all people go limp at the knees, the others tip over stiffly: use both. `bodies.md` in `make-aaa:animation-from-footage`
 unreal: `UPhysicsAsset` with real joint limits, physics mixed in over 0.1 to 0.3 seconds
 start: weight 75 kg, spread over the parts, strong damping in the joints
 proof: Ten deaths: no elbow backwards, no twitching after two seconds
@@ -139,3 +139,33 @@ start: start anywhere, speed plus and minus 6%, three or more idle clips
 proof: Eight people in a row, ten seconds: no wave, no twin
 not: Soldiers on parade
 cost: free
+
+## Resting weight
+also: lying body, dead weight, floating body, settle, body on the ground
+wrong: dead body floats above the street; torso hangs in the air; lying person looks weightless; head hovers over the ground
+do: Shoulder, hip and a leg press on the ground, the head lies down last, then everything sinks a little. Correct the end of the clip, not the height of the whole figure. More: `bodies.md` in `make-aaa:animation-from-footage`
+unreal: Hips and targets in the clip with `UControlRigComponent`, checked on the dressed person
+start: no large part more than 2 cm above or below the ground, still after 0.5 to 1.5 s
+proof: `bodies.py`: nothing lies on nothing, nothing would tip over
+not: It does touch, but looks pasted on. Then the shadow at the contact is missing
+cost: free
+
+## Paired movement
+also: paired animation, two person animation, synced takedown, contextual animation, grab, hug
+wrong: two people fight beside each other; characters go through each other; hands miss the other person; grab has no answer
+do: One movement for two bodies, made together from one common point. A list of touches with times, places first, hands last, and each touch moves the other one
+unreal: Sequencer for scenes, `UContextualAnimSceneAsset` or `UMotionWarpingComponent` in play
+start: both within 2 cm and 2 degrees of their marks before the first touch
+proof: `bodies.py --touch`: under 2 cm of air, under 3 cm deep, for the whole time
+not: A single blow on an enemy who moves freely. Hit reaction and contact that fits
+cost: medium
+
+## Limbs stop at walls
+also: wall collision, arm through wall, penetration, limb collision, solid walls
+wrong: arm goes through the wall; fist disappears in the brick; back sinks into the wall; walking on the spot against a wall
+do: Look ahead with a ball along the limb and choose another movement in time. Correct only the last centimetres, a hit wall answers with recoil and sound
+unreal: `SweepSingleByChannel`, walls with the profile `BlockAll`, then `UIKRigFBIKSolver`. The mesh of a person doesn't stop at walls by itself
+start: look 0.15 s ahead, elbows in from 50 cm, shorter moves below an arm's length
+proof: Corner and corridor of 1.2 m: every attack, stopped at the furthest point
+not: The whole person walks through. Then the collision of the wall is missing
+cost: low

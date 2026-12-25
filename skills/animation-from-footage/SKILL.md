@@ -52,6 +52,10 @@ Players see the joins more than the clips.
 
 Test strip: start, run, sharp turn, stop, stairs, slope. Take a picture every 0.05 s and look at each. `feet.py` in `playtest` measures sliding.
 
+## Falling, lying, touching, walls
+
+**Read `${CLAUDE_SKILL_DIR}/references/bodies.md` before a fall, a death, two people who touch, or a fight in a narrow place.** It has the order of a fall, contacts, solid walls and how feelings sit in the body. `bodies.py` in `make-aaa:playtest` measures it: hanging, sinking, tipping, snapping, missing hands, arms in walls. A body that floats is a fault, however good the skin looks.
+
 ## Keep speed adjustable
 
 Store the times as data, separate from the clip. Offer live control in the test room, 50 to 150%, with the value on screen.

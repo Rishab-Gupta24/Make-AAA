@@ -309,3 +309,13 @@ start: bends of about 15 degrees, 3 to 5 flashes within 0.2 to 0.5 s, white with
 proof: Freeze the brightest picture: everything has a hard shadow away from the bolt
 not: Often. One in 20 to 60 s, otherwise nobody believes it. Offer a switch for people who can't bear flashes
 cost: low
+
+## Whole window
+also: window frame, window sill, window reveal, recessed window, facade detail
+wrong: windows look painted on the wall; glass is flush with the wall; house front looks like a drawing; all panes reflect as one mirror
+do: Build it in layers: opening set back, lintel, sill with drip edge, frame, dark seal, pane, curtain, room. Tilt each pane a tiny bit differently
+unreal: Frame and wall as Nanite pieces, pane apart with `MSM_ThinTranslucent` or opaque with a false room. All of it: `walls-windows-rain.md` in `make-aaa:places`
+start: 8 to 20 cm set back, sill 3 to 5 cm out, panes tilted by 0.1 to 0.5 degrees
+proof: Lamp from the side: the reveal throws a shadow on the pane. Walk past: the reflection breaks at each frame
+not: Modern glass front. There the panes are flush and only the reflection breaks
+cost: low

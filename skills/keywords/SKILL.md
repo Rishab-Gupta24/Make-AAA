@@ -1,6 +1,6 @@
 ---
 name: keywords
-description: Library of 174 build words (global illumination, noise, subsurface scattering, foot locking, hit stop and more), found by what looks wrong, each with how to build it, start values, proof, cost and when it is not the answer. Use when something doesn't look, move or sound realistic enough, when a texture or light doesn't give the right result, when a wish is vague ("make it look better"), or when a technique is named.
+description: Library of 180 build words (global illumination, noise, subsurface scattering, foot locking, hit stop and more), found by what looks wrong, each with how to build it, start values, proof, cost and when it is not the answer. Use when something doesn't look, move or sound realistic enough, when a texture or light doesn't give the right result, when a wish is vague ("make it look better"), or when a technique is named.
 ---
 
 # From "it doesn't look real" to the word that fixes it

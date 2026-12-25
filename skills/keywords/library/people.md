@@ -179,3 +179,13 @@ start: teeth colour 0.5 to 0.6, never white
 proof: Say "la, th, oh" in a close shot with lamp from above
 not: The mouth is always closed or far away
 cost: medium
+
+## Body acting
+also: posture, emotional acting, body language, physical performance
+wrong: only the face shows the feeling; stiff acting; everyone stands the same way although they are afraid
+do: The feeling sits in weight, shoulders, hands and breath: fear leans back, anger forward, grief falls in, shock stands still. A second feeling hides below the first
+unreal: Posture as a layer on top of each clip, breath with its own speed, `UControlRigComponent` in the scene
+start: chest 5 to 15 degrees, shoulders 2 to 4 cm, an answer after 0.3 s, in shock after 1 to 2 s
+proof: Face covered, sound off: three people name the same feeling
+not: The scene doesn't need it. Somebody hiding a feeling moves less, not more
+cost: free

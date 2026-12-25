@@ -379,3 +379,13 @@ start: thin flag or curtain 0.4 to 0.6, sail or tent 0.2 to 0.3, jacket 0
 proof: Turn it from front light to back light: it lights up, and the shadow of the pole shows through
 not: Thick or lined cloth. Also needs a strong light behind it and working shadows
 cost: low
+
+## Rain on glass
+also: raindrops on window, droplets, condensation, windscreen rain, water trails
+wrong: it rains and the window stays dry; drops on the glass look like bubbles; all drops run down at the same speed
+do: Small drops stand still, big ones run in jerks, swallow others and leave a trail that breaks up into beads. Each drop shows the lamps behind it upside down
+unreal: In the material: two layers of cells with their own time, `UMaterialExpressionFrac` for the way down, bumps only where a drop is. Near the camera only
+start: drops 1 to 4 mm, one in ten runs, in jerks of 2 to 10 cm
+proof: Film ten seconds against a street lamp: no repeat, no two trails alike
+not: Glass below a deep roof, or seen from more than 5 m. A slight blur is enough
+cost: low
